@@ -50,6 +50,7 @@ public:
     // Instance and model used, empty when language model is not loaded
     [[nodiscard]] QString engineName() const;
     [[nodiscard]] QString modelName() const;
+    [[nodiscard]] bool hasAtLeastOneLocalEngine() const;
 
     [[nodiscard]] QByteArray newConversation();
     [[nodiscard]] QList<Conversation> conversations();

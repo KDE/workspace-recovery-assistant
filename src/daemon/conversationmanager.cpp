@@ -20,6 +20,7 @@
 #include <TextAutoGenerateText/TextAutoGenerateManager>
 #include <TextAutoGenerateText/TextAutoGenerateMcpToolsManager>
 #include <TextAutoGenerateText/TextAutoGenerateMessagesModel>
+#include <TextAutoGenerateText/TextAutoGenerateTextInstancesManager>
 #include <TextAutoGenerateText/TextAutoGenerateTextInstancesManagerDialog>
 #include <TextAutoGenerateText/TextAutoGenerateTextPlugin>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequestFormParams>
@@ -128,6 +129,14 @@ QString ConversationManager::modelName() const
         return {};
     }
     return mManager->textAutoGeneratePlugin()->currentModel();
+}
+
+bool ConversationManager::hasAtLeastOneLocalEngine() const
+{
+    if (!mManager) {
+        return false;
+    }
+    return mManager->textAutoGenerateTextInstancesManager()->hasAtLeastALocalInstance();
 }
 
 void ConversationManager::ensureManager()
