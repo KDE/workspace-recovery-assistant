@@ -27,7 +27,7 @@ PlasmoidItem {
     // Changes page is shown on home page
     property bool showChanges: false
 
-    toolTipMainText: i18n("Plasma Assist")
+    toolTipMainText: i18n("KDE Workspace Assist")
     toolTipSubText: Plasmoid.answerInProgress ? i18n("Assistant is answering…") : i18n("Diagnose and fix common problems")
 
     onExpandedChanged: {

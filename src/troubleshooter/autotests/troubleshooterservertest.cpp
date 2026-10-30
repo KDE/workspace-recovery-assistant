@@ -116,7 +116,7 @@ void TroubleshooterServerTest::shouldAnswerInitialize()
     QVERIFY(doc.isObject());
     const QJsonObject answer = doc.object();
     QCOMPARE(answer.value("id"_L1).toInt(), 1);
-    QCOMPARE(answer.value("result"_L1).toObject().value("serverInfo"_L1).toObject().value("name"_L1).toString(), u"plasma-assist-troubleshooter"_s);
+    QCOMPARE(answer.value("result"_L1).toObject().value("serverInfo"_L1).toObject().value("name"_L1).toString(), u"kde-workspace-assist-troubleshooter"_s);
 
     process.closeWriteChannel();
     QVERIFY(process.waitForFinished());

@@ -13,11 +13,11 @@
 
 class ConversationModel;
 class KNotification;
-class OrgKdePlasmaAssistAssistantInterface;
+class OrgKdeWorkspaceAssistAssistantInterface;
 class QDBusServiceWatcher;
 class ScenarioModel;
 
-// Applet: user interface of plasma-assistd (D-Bus)
+// Applet: user interface of kde-workspace-assistd (D-Bus)
 class AssistApplet : public Plasma::Applet
 {
     Q_OBJECT
@@ -109,7 +109,7 @@ private:
     void updateConfirmationPending();
     void notifyConfirmation(const QString &requestId, const QString &summary, const QString &risk);
 
-    OrgKdePlasmaAssistAssistantInterface *const mInterface;
+    OrgKdeWorkspaceAssistAssistantInterface *const mInterface;
     QDBusServiceWatcher *const mServiceWatcher;
     ScenarioModel *const mScenarioModel;
     ConversationModel *const mConversationModel;

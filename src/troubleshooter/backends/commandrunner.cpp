@@ -5,7 +5,7 @@
 */
 
 #include "commandrunner.h"
-#include "plasmaassist_troubleshooter_debug.h"
+#include "kdeworkspaceassist_troubleshooter_debug.h"
 #include <QProcess>
 #include <QStandardPaths>
 #include <QTimer>
@@ -54,7 +54,7 @@ void ProcessCommandRunner::run(Command command, const QStringList &arguments, QO
     auto timer = new QTimer(process);
     timer->setSingleShot(true);
     QObject::connect(timer, &QTimer::timeout, process, [process]() {
-        qCWarning(PLASMA_ASSIST_TROUBLESHOOTER_LOG) << "Command does not answer, stop it:" << process->program();
+        qCWarning(KDE_WORKSPACE_ASSIST_TROUBLESHOOTER_LOG) << "Command does not answer, stop it:" << process->program();
         process->kill();
     });
     auto output = std::make_shared<QByteArray>();

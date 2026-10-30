@@ -7,7 +7,7 @@
 #include "assistapplet.h"
 #include "assistantinterface.h"
 #include "conversationmodel.h"
-#include "plasmaassist_applet_debug.h"
+#include "kdeworkspaceassist_applet_debug.h"
 #include "scenariomodel.h"
 #include <KLocalizedString>
 #include <KNotification>
@@ -25,7 +25,7 @@
 using namespace Qt::Literals::StringLiterals;
 namespace
 {
-constexpr QLatin1StringView serviceName{"org.kde.plasma.assist"};
+constexpr QLatin1StringView serviceName{"org.kde.workspace.assist"};
 constexpr int maximumRecentConversations = 5;
 
 // Calls \a callback with reply of \a call, or logs error
@@ -42,7 +42,7 @@ void onReply(QObject *context, const QDBusPendingCall &call, const std::type_ide
 
 AssistApplet::AssistApplet(QObject *parent, const KPluginMetaData &data, const QVariantList &args)
     : Plasma::Applet(parent, data, args)
-    , mInterface(new OrgKdePlasmaAssistAssistantInterface(serviceName, u"/Assistant"_s, QDBusConnection::sessionBus(), this))
+    , mInterface(new OrgKdeWorkspaceAssistAssistantInterface(serviceName, u"/Assistant"_s, QDBusConnection::sessionBus(), this))
     , mServiceWatcher(new QDBusServiceWatcher(serviceName, QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this))
     , mScenarioModel(new ScenarioModel(this))
     , mConversationModel(new ConversationModel(this))
@@ -55,24 +55,24 @@ AssistApplet::AssistApplet(QObject *parent, const KPluginMetaData &data, const Q
     connect(mServiceWatcher, &QDBusServiceWatcher::serviceUnregistered, this, [this]() {
         setDaemonAvailable(false);
     });
-    connect(mInterface, &OrgKdePlasmaAssistAssistantInterface::StatusChanged, this, &AssistApplet::setDaemonStatus);
-    connect(mInterface, &OrgKdePlasmaAssistAssistantInterface::ConversationsChanged, this, &AssistApplet::refreshConversations);
+    connect(mInterface, &OrgKdeWorkspaceAssistAssistantInterface::StatusChanged, this, &AssistApplet::setDaemonStatus);
+    connect(mInterface, &OrgKdeWorkspaceAssistAssistantInterface::ConversationsChanged, this, &AssistApplet::refreshConversations);
     connect(mInterface,
-            &OrgKdePlasmaAssistAssistantInterface::MessageChunk,
+            &OrgKdeWorkspaceAssistAssistantInterface::MessageChunk,
             this,
             [this](const QString &conversation, const QString &messageId, const QString &text) {
                 if (conversation == mConversationId) {
                     mConversationModel->setAnswer(messageId, text);
                 }
             });
-    connect(mInterface, &OrgKdePlasmaAssistAssistantInterface::MessageFinished, this, [this](const QString &conversation) {
+    connect(mInterface, &OrgKdeWorkspaceAssistAssistantInterface::MessageFinished, this, [this](const QString &conversation) {
         if (conversation == mConversationId) {
             mScenario.clear();
             setAnswerInProgress(false);
         }
     });
     connect(mInterface,
-            &OrgKdePlasmaAssistAssistantInterface::ToolCallStarted,
+            &OrgKdeWorkspaceAssistAssistantInterface::ToolCallStarted,
             this,
             [this](const QString &conversation, const QString &callId, const QString &tool, const QString &arguments) {
                 if (conversation == mConversationId) {
@@ -80,7 +80,7 @@ AssistApplet::AssistApplet(QObject *parent, const KPluginMetaData &data, const Q
                 }
             });
     connect(mInterface,
-            &OrgKdePlasmaAssistAssistantInterface::ToolCallFinished,
+            &OrgKdeWorkspaceAssistAssistantInterface::ToolCallFinished,
             this,
             [this](const QString &conversation, const QString &callId, const QString &result, bool isError) {
                 if (conversation == mConversationId) {
@@ -88,7 +88,7 @@ AssistApplet::AssistApplet(QObject *parent, const KPluginMetaData &data, const Q
                 }
             });
     connect(mInterface,
-            &OrgKdePlasmaAssistAssistantInterface::ConfirmationRequested,
+            &OrgKdeWorkspaceAssistAssistantInterface::ConfirmationRequested,
             this,
             [this](const QString &requestId,
                    const QString &conversation,
@@ -104,20 +104,20 @@ AssistApplet::AssistApplet(QObject *parent, const KPluginMetaData &data, const Q
                     }
                 }
             });
-    connect(mInterface, &OrgKdePlasmaAssistAssistantInterface::ConfirmationFinished, this, [this](const QString &requestId, bool allowed) {
+    connect(mInterface, &OrgKdeWorkspaceAssistAssistantInterface::ConfirmationFinished, this, [this](const QString &requestId, bool allowed) {
         if (const QPointer<KNotification> notification = mNotifications.take(requestId); notification) {
             notification->close();
         }
         mConversationModel->finishConfirmation(requestId, allowed);
         updateConfirmationPending();
     });
-    connect(mInterface, &OrgKdePlasmaAssistAssistantInterface::ConversationNotice, this, [this](const QString &conversation, const QString &text) {
+    connect(mInterface, &OrgKdeWorkspaceAssistAssistantInterface::ConversationNotice, this, [this](const QString &conversation, const QString &text) {
         if (conversation == mConversationId) {
             mConversationModel->addNotice(text);
         }
     });
-    connect(mInterface, &OrgKdePlasmaAssistAssistantInterface::ChangesChanged, this, &AssistApplet::refreshChanges);
-    connect(mInterface, &OrgKdePlasmaAssistAssistantInterface::ConversationError, this, [this](const QString &conversation, const QString &error) {
+    connect(mInterface, &OrgKdeWorkspaceAssistAssistantInterface::ChangesChanged, this, &AssistApplet::refreshChanges);
+    connect(mInterface, &OrgKdeWorkspaceAssistAssistantInterface::ConversationError, this, [this](const QString &conversation, const QString &error) {
         if (conversation != mConversationId) {
             return;
         }
@@ -197,7 +197,7 @@ void AssistApplet::confirm(const QString &requestId, int answer)
     // Daemon answers with ConfirmationFinished
     onReply<bool>(this, mInterface->Confirm(requestId, answer), [](const QDBusPendingReply<bool> &reply) {
         if (reply.isError() || !reply.value()) {
-            qCWarning(PLASMA_ASSIST_APPLET_LOG) << "Confirmation was not accepted:" << reply.error().message();
+            qCWarning(KDE_WORKSPACE_ASSIST_APPLET_LOG) << "Confirmation was not accepted:" << reply.error().message();
         }
     });
 }
@@ -212,7 +212,7 @@ void AssistApplet::refreshChanges()
 {
     onReply<QString>(this, mInterface->ListChanges(), [this](const QDBusPendingReply<QString> &reply) {
         if (reply.isError()) {
-            qCWarning(PLASMA_ASSIST_APPLET_LOG) << "Impossible to list changes:" << reply.error().message();
+            qCWarning(KDE_WORKSPACE_ASSIST_APPLET_LOG) << "Impossible to list changes:" << reply.error().message();
             return;
         }
         mChanges = QJsonDocument::fromJson(reply.value().toUtf8()).array().toVariantList();
@@ -267,7 +267,7 @@ void AssistApplet::showConfigureDialog()
 void AssistApplet::notifyConfirmation(const QString &requestId, const QString &summary, const QString &risk)
 {
     auto notification = new KNotification(u"confirmationRequested"_s, KNotification::Persistent);
-    notification->setComponentName(u"plasma_assist"_s);
+    notification->setComponentName(u"kde_workspace_assist"_s);
     notification->setText(summary);
     notification->setIconName(u"help-browser"_s);
     mNotifications.insert(requestId, notification);
@@ -316,7 +316,7 @@ void AssistApplet::startDaemon()
                   QDBusConnection::sessionBus().interface()->asyncCall(u"StartServiceByName"_s, serviceName, 0U),
                   [](const QDBusPendingReply<uint> &reply) {
                       if (reply.isError()) {
-                          qCWarning(PLASMA_ASSIST_APPLET_LOG) << "Impossible to start daemon:" << reply.error().message();
+                          qCWarning(KDE_WORKSPACE_ASSIST_APPLET_LOG) << "Impossible to start daemon:" << reply.error().message();
                       }
                   });
 }
@@ -396,7 +396,7 @@ void AssistApplet::refreshScenarios()
 {
     onReply<QString>(this, mInterface->ListScenarios(), [this](const QDBusPendingReply<QString> &reply) {
         if (reply.isError()) {
-            qCWarning(PLASMA_ASSIST_APPLET_LOG) << "Impossible to list scenarios:" << reply.error().message();
+            qCWarning(KDE_WORKSPACE_ASSIST_APPLET_LOG) << "Impossible to list scenarios:" << reply.error().message();
             return;
         }
         mScenarioModel->setScenarios(reply.value());
@@ -456,7 +456,7 @@ void AssistApplet::refreshConversations()
     }
     onReply<QString>(this, mInterface->ListConversations(), [this](const QDBusPendingReply<QString> &reply) {
         if (reply.isError()) {
-            qCWarning(PLASMA_ASSIST_APPLET_LOG) << "Impossible to list conversations:" << reply.error().message();
+            qCWarning(KDE_WORKSPACE_ASSIST_APPLET_LOG) << "Impossible to list conversations:" << reply.error().message();
             return;
         }
         QVariantList conversations = QJsonDocument::fromJson(reply.value().toUtf8()).array().toVariantList();
@@ -514,7 +514,7 @@ void AssistApplet::fetchStatus()
 {
     onReply<QString>(this, mInterface->Status(), [this](const QDBusPendingReply<QString> &reply) {
         if (reply.isError()) {
-            qCWarning(PLASMA_ASSIST_APPLET_LOG) << "Impossible to get daemon status:" << reply.error().message();
+            qCWarning(KDE_WORKSPACE_ASSIST_APPLET_LOG) << "Impossible to get daemon status:" << reply.error().message();
         } else {
             setDaemonStatus(reply.value());
         }

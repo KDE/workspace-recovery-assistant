@@ -1,27 +1,27 @@
 # SPDX-FileCopyrightText: 2026 Laurent Montel <montel@kde.org>
 # SPDX-License-Identifier: BSD-3-Clause
 cmake_minimum_required(VERSION 3.29.0)
-set(PLASMA_ASSIST_VERSION "0.2.0")
-project(plasma-assist VERSION ${PLASMA_ASSIST_VERSION})
+set(KDE_WORKSPACE_ASSIST_VERSION "0.2.0")
+project(kde-workspace-assist VERSION ${KDE_WORKSPACE_ASSIST_VERSION})
 
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    message(FATAL_ERROR "plasma-assist only supports Linux for the moment.")
+    message(FATAL_ERROR "kde-workspace-assist only supports Linux for the moment.")
 endif()
 
 # TODO: update it in each release version
-set(PLASMA_ASSIST_RELEASE_VERSION "26.11.22") # yy.MM.dd
+set(KDE_WORKSPACE_ASSIST_RELEASE_VERSION "26.11.22") # yy.MM.dd
 
 # Use true if stable version => we will check specific version
-set(PLASMA_ASSIST_STABLE_VERSION false)
+set(KDE_WORKSPACE_ASSIST_STABLE_VERSION false)
 
 # Do NOT add quote
-set(PLASMA_ASSIST_DEV_VERSION "alpha")
+set(KDE_WORKSPACE_ASSIST_DEV_VERSION "alpha")
 # add an extra space
-if(DEFINED PLASMA_ASSIST_DEV_VERSION)
-    set(PLASMA_ASSIST_DEV_VERSION " ${PLASMA_ASSIST_DEV_VERSION}")
+if(DEFINED KDE_WORKSPACE_ASSIST_DEV_VERSION)
+    set(KDE_WORKSPACE_ASSIST_DEV_VERSION " ${KDE_WORKSPACE_ASSIST_DEV_VERSION}")
 endif()
 
-set(PLASMA_ASSIST_VERSION_STRING "${PLASMA_ASSIST_VERSION}${PLASMA_ASSIST_DEV_VERSION}")
+set(KDE_WORKSPACE_ASSIST_VERSION_STRING "${KDE_WORKSPACE_ASSIST_VERSION}${KDE_WORKSPACE_ASSIST_DEV_VERSION}")
 
 set(QT_REQUIRED_VERSION "6.10.0")
 set(KF_MIN_VERSION "6.30.0")
@@ -201,7 +201,7 @@ set_package_properties(
             "Language model library (ktextaddons)"
 )
 
-add_definitions(-DTRANSLATION_DOMAIN="plasma_assist")
+add_definitions(-DTRANSLATION_DOMAIN="kde_workspace_assist")
 add_definitions(-DQT_NO_CONTEXTLESS_CONNECT)
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 ecm_set_disabled_deprecation_versions(QT 6.13.0
@@ -223,7 +223,7 @@ if(BUILD_TESTING)
     add_definitions(-DBUILD_TESTING)
 endif()
 
-configure_file(config-plasma-assist.h.in ${CMAKE_CURRENT_BINARY_DIR}/config-plasma-assist.h)
+configure_file(config-kde-workspace-assist.h.in ${CMAKE_CURRENT_BINARY_DIR}/config-kde-workspace-assist.h)
 
 option(USE_UNITY_CMAKE_SUPPORT "Use UNITY cmake support (speedup compile time)" OFF)
 
@@ -259,8 +259,8 @@ if(GIT_SOURCE_TARBALL)
     endif()
 endif()
 ecm_qt_install_logging_categories(
-    EXPORT PLASMA_ASSIST
-    FILE plasma-assist.categories
+    EXPORT KDE_WORKSPACE_ASSIST
+    FILE kde-workspace-assist.categories
     DESTINATION ${KDE_INSTALL_LOGGINGCATEGORIESDIR}
 )
 feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)

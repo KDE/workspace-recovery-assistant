@@ -6,7 +6,7 @@
 
 #include "conversationmanager.h"
 #include "confirmationmanager.h"
-#include "plasmaassist_daemon_debug.h"
+#include "kdeworkspaceassist_daemon_debug.h"
 #include "troubleshooterclient.h"
 #include <KConfigGroup>
 #include <KLocalizedString>
@@ -49,7 +49,7 @@ TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitResult elicitResult(bool a
 
 QString systemPrompt()
 {
-    return u"You are Plasma Assist, a troubleshooting assistant for the KDE Plasma desktop on Linux. "
+    return u"You are KDE Workspace Assist, a troubleshooting assistant for the KDE Plasma desktop on Linux. "
            "Use the available tools to diagnose the problem before answering: don't guess the state of the system. "
            "Hints returned by tools point to likely causes. "
            "Values like <ip-1>, <mac-1>, <name-1>, <user> or <hostname> are personal data masked on purpose: use them as they are. "
@@ -95,7 +95,7 @@ ConversationManager::~ConversationManager() = default;
 
 bool ConversationManager::remoteLanguageModelAllowed()
 {
-    const KConfigGroup group(KSharedConfig::openConfig(u"plasma-assistrc"_s), u"General"_s);
+    const KConfigGroup group(KSharedConfig::openConfig(u"kde-workspace-assistrc"_s), u"General"_s);
     return group.readEntry("AllowRemoteLanguageModel", false);
 }
 
@@ -147,7 +147,7 @@ void ConversationManager::ensureManager()
         [this](const TextAutoGenerateMcpToolsManager::ToolConfirmationInfo &info,
                const std::function<void(TextAutoGenerateMcpToolsManager::ToolConfirmation)> &answer) {
             if (!mConfirmationManager) {
-                qCWarning(PLASMA_ASSIST_DAEMON_LOG) << "Refuse tool which modifies system:" << info.tool.name;
+                qCWarning(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Refuse tool which modifies system:" << info.tool.name;
                 answer(TextAutoGenerateMcpToolsManager::ToolConfirmation::Deny);
                 return;
             }
@@ -175,7 +175,7 @@ void ConversationManager::ensureManager()
             const TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ElicitRequestParams params = info.request.params();
             const auto *form = std::get_if<TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitRequestFormParams>(&params);
             if (!mConfirmationManager || info.serverName != TroubleshooterClient::server().name() || !form || !form->requestedSchema().properties().isEmpty()) {
-                qCWarning(PLASMA_ASSIST_DAEMON_LOG) << "Unsupported elicitation from" << info.serverName;
+                qCWarning(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Unsupported elicitation from" << info.serverName;
                 answer(elicitResult(false));
                 return;
             }
@@ -268,7 +268,7 @@ void ConversationManager::slotEngineLoaded()
 void ConversationManager::setEngineStatus(EngineStatus status, const QString &errorString)
 {
     if (status == EngineStatus::Error) {
-        qCWarning(PLASMA_ASSIST_DAEMON_LOG) << "Language model error:" << errorString;
+        qCWarning(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Language model error:" << errorString;
     }
     const bool changed = mEngineStatus != status || mErrorString != errorString;
     mEngineStatus = status;
@@ -323,7 +323,7 @@ QByteArray ConversationManager::newConversation()
         return !previousConversations.contains(conversation);
     });
     if (it == conversations.cend()) {
-        qCWarning(PLASMA_ASSIST_DAEMON_LOG) << "Impossible to create conversation";
+        qCWarning(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Impossible to create conversation";
         return {};
     }
     Q_EMIT conversationsChanged();

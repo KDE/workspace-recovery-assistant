@@ -81,7 +81,8 @@ struct ReportRequest {
 
 QString ReportModule::reportToMarkdown(const QList<Section> &sections, const QString &dateTime)
 {
-    QString report = u"# System Report\n\nGenerated on %1 by Plasma Assist. Personal data (addresses, user name, network names) are masked.\n"_s.arg(dateTime);
+    QString report =
+        u"# System Report\n\nGenerated on %1 by KDE Workspace Assist. Personal data (addresses, user name, network names) are masked.\n"_s.arg(dateTime);
     for (const Section &section : sections) {
         report += u"\n## %1\n\n"_s.arg(section.title);
         const QJsonArray content = section.result.value("content"_L1).toArray();

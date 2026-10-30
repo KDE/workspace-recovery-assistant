@@ -4,7 +4,7 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#include "config-plasma-assist.h"
+#include "config-kde-workspace-assist.h"
 #include "troubleshooterserver.h"
 #include <KAboutData>
 #include <KLocalizedString>
@@ -18,11 +18,11 @@ int main(int argc, char *argv[])
     // QGuiApplication (not widgets): libkscreen Wayland backend needs it
     QGuiApplication app(argc, argv);
 
-    KLocalizedString::setApplicationDomain("plasma_assist"_ba);
+    KLocalizedString::setApplicationDomain("kde_workspace_assist"_ba);
 
-    KAboutData aboutData(u"plasma-assist-troubleshooter"_s,
-                         i18n("Plasma Assist Troubleshooter"),
-                         QStringLiteral(PLASMA_ASSIST_VERSION),
+    KAboutData aboutData(u"kde-workspace-assist-troubleshooter"_s,
+                         i18n("KDE Workspace Assist Troubleshooter"),
+                         QStringLiteral(KDE_WORKSPACE_ASSIST_VERSION),
                          i18n("MCP server to diagnose and fix KDE Plasma desktop"),
                          KAboutLicense::GPL_V2,
                          i18n("Copyright © 2026 Laurent Montel"));

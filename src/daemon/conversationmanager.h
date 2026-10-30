@@ -75,7 +75,7 @@ public:
     void showConfigureDialog();
     [[nodiscard]] bool isConfigureDialogVisible() const;
 
-    // Language models which send data to a remote server are refused unless allowed in plasma-assistrc
+    // Language models which send data to a remote server are refused unless allowed in kde-workspace-assistrc
     [[nodiscard]] static bool remoteLanguageModelAllowed();
 
 Q_SIGNALS:

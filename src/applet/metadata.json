@@ -11,8 +11,8 @@
         "EnabledByDefault": false,
         "Icon": "help-browser",
         "License": "GPL",
-        "Name": "Plasma Assist",
-        "Website": "https://invent.kde.org/mlaurent/plasma-assist"
+        "Name": "KDE Workspace Assist",
+        "Website": "https://invent.kde.org/mlaurent/kde-workspace-assist"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-NotificationAreaCategory": "SystemServices"

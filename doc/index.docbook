@@ -5,13 +5,13 @@
 -->
 <!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN"
 "dtd/kdedbx45.dtd" [
-  <!ENTITY i18n-kapplication "<application>Plasma Assist</application>">
+  <!ENTITY i18n-kapplication "<application>KDE Workspace Assist</application>">
   <!ENTITY kappname "&i18n-kapplication;">
   <!ENTITY % addindex "IGNORE">
   <!ENTITY % English "INCLUDE">
 ]>
 
-<book id="plasma-assist" lang="&language;">
+<book id="kde-workspace-assist" lang="&language;">
 
 <bookinfo>
 <title>The &kappname; Handbook</title>
@@ -63,9 +63,9 @@ sleep or crashing applications.
 </para>
 
 <itemizedlist>
-<listitem><para><command>plasma-assist-troubleshooter</command>, a Model Context Protocol
+<listitem><para><command>kde-workspace-assist-troubleshooter</command>, a Model Context Protocol
 (<acronym>MCP</acronym>) server which provides tools to diagnose and fix the desktop;</para></listitem>
-<listitem><para><command>plasma-assistd</command>, a daemon which hosts the conversations with the language model;</para></listitem>
+<listitem><para><command>kde-workspace-assistd</command>, a daemon which hosts the conversations with the language model;</para></listitem>
 <listitem><para>a &plasma; applet which is the user interface.</para></listitem>
 </itemizedlist>
 
@@ -81,7 +81,7 @@ confirmation and can be undone.
 <sect1 id="adding-applet">
 <title>Adding the Applet</title>
 <para>
-Add the <guilabel>Plasma Assist</guilabel> widget to a panel or to the system tray. It stays
+Add the <guilabel>KDE Workspace Assist</guilabel> widget to a panel or to the system tray. It stays
 hidden in the system tray until it is used, and it is shown while the assistant answers or
 needs a confirmation. A global shortcut can be assigned in the <guilabel>Keyboard Shortcuts</guilabel>
 page of the applet settings.
@@ -173,7 +173,7 @@ example with <ulink url="https://ollama.com">Ollama</ulink>.
 <title>Configuration</title>
 <para>
 The language model is chosen in the dialog of the text generation framework, shared with other
-&kde; applications. Other settings are saved in <filename>~/.config/plasma-assistrc</filename>:
+&kde; applications. Other settings are saved in <filename>~/.config/kde-workspace-assistrc</filename>:
 </para>
 <variablelist>
 <varlistentry>
@@ -194,7 +194,7 @@ The language model is chosen in the dialog of the text generation framework, sha
 </varlistentry>
 </variablelist>
 <para>
-Changes are saved in <filename>~/.local/state/plasma-assist/changes.json</filename> (50 last changes).
+Changes are saved in <filename>~/.local/state/kde-workspace-assist/changes.json</filename> (50 last changes).
 </para>
 </chapter>
 

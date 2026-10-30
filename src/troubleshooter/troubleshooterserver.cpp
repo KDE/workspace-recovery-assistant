@@ -10,7 +10,7 @@
 #include "backends/networkmanagerbackend.h"
 #include "backends/pulseaudiobackend.h"
 #include "backends/systempowerbackend.h"
-#include "config-plasma-assist.h"
+#include "config-kde-workspace-assist.h"
 #include "core/actions.h"
 #include "core/changejournal.h"
 #include "core/privacyfilter.h"
@@ -45,8 +45,8 @@ TroubleshooterServer::TroubleshooterServer(QObject *parent)
     , mActionRunner(std::make_unique<ActionRunner>(mChangeJournal.get()))
 {
     McpProtocolImplementation serverInfo;
-    serverInfo.setName(u"plasma-assist-troubleshooter"_s);
-    serverInfo.setVersion(QStringLiteral(PLASMA_ASSIST_VERSION));
+    serverInfo.setName(u"kde-workspace-assist-troubleshooter"_s);
+    serverInfo.setVersion(QStringLiteral(KDE_WORKSPACE_ASSIST_VERSION));
     setServerInfo(serverInfo);
     setInstructions(
         u"Tools to diagnose and fix problems on KDE Plasma desktop. Always diagnose before proposing an action. "
@@ -54,7 +54,7 @@ TroubleshooterServer::TroubleshooterServer(QObject *parent)
 
     // Personal data are masked in results: language model can be a cloud provider
     PrivacyFilter *filter = PrivacyFilter::instance();
-    filter->setEnabled(KSharedConfig::openConfig(u"plasma-assistrc"_s)->group(u"Privacy"_s).readEntry("FilterPersonalData", true));
+    filter->setEnabled(KSharedConfig::openConfig(u"kde-workspace-assistrc"_s)->group(u"Privacy"_s).readEntry("FilterPersonalData", true));
     filter->addWordsProvider([backend = mNetworkBackend.get()]() {
         return backend->isAvailable() ? backend->sensitiveNames() : QStringList();
     });

@@ -4,7 +4,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 -->
 <node>
-  <interface name="org.kde.plasma.assist.Assistant">
+  <interface name="org.kde.workspace.assist.Assistant">
     <!-- JSON object: version, ready, actionsAllowed, languageModel (status, error, name, model), troubleshooter (status, error, tools) -->
     <method name="Status">
       <arg type="s" direction="out"/>

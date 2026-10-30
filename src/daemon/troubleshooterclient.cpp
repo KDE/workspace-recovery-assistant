@@ -5,7 +5,7 @@
 */
 
 #include "troubleshooterclient.h"
-#include "plasmaassist_daemon_debug.h"
+#include "kdeworkspaceassist_daemon_debug.h"
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
@@ -17,7 +17,7 @@ using namespace TextAutoGenerateTextMcpProtocolCore;
 
 namespace
 {
-constexpr QLatin1StringView serverBinaryName{"plasma-assist-troubleshooter"};
+constexpr QLatin1StringView serverBinaryName{"kde-workspace-assist-troubleshooter"};
 
 QJsonObject errorAnswer(const QString &message)
 {
@@ -34,19 +34,19 @@ TroubleshooterClient::~TroubleshooterClient() = default;
 
 QString TroubleshooterClient::serverPath()
 {
-    if (const QString path = qEnvironmentVariable("PLASMA_ASSIST_TROUBLESHOOTER"); !path.isEmpty()) {
+    if (const QString path = qEnvironmentVariable("KDE_WORKSPACE_ASSIST_TROUBLESHOOTER"); !path.isEmpty()) {
         return path;
     }
     // Not installed (build directory): use server built with daemon
     if (const QFileInfo sibling(QDir(QCoreApplication::applicationDirPath()).filePath(serverBinaryName)); sibling.isExecutable()) {
         return sibling.absoluteFilePath();
     }
-    return QStringLiteral(PLASMA_ASSIST_TROUBLESHOOTER_BINARY);
+    return QStringLiteral(KDE_WORKSPACE_ASSIST_TROUBLESHOOTER_BINARY);
 }
 
 QByteArray TroubleshooterClient::serverIdentifier()
 {
-    return "plasma-assist-troubleshooter"_ba;
+    return "kde-workspace-assist-troubleshooter"_ba;
 }
 
 McpServer TroubleshooterClient::server()
@@ -55,7 +55,7 @@ McpServer TroubleshooterClient::server()
     settings.setCommand(serverPath());
     McpServer server;
     server.setIdentifier(serverIdentifier());
-    server.setName(u"Plasma Assist Troubleshooter"_s);
+    server.setName(u"KDE Workspace Assist Troubleshooter"_s);
     server.setTransportType(McpProtocolPlugin::TransportType::Stdio);
     server.setSettings(settings);
     server.setEnabled(true);
@@ -147,7 +147,7 @@ void TroubleshooterClient::start()
 {
     if (!mClient) {
         mClient = new McpProtocolClientProtocolManager(server(), this);
-        mClient->setClientName(u"plasma-assistd"_s);
+        mClient->setClientName(u"kde-workspace-assistd"_s);
         connect(mClient, &McpProtocolClientProtocolManager::initialized, this, [this]() {
             // Server is ready when tools and prompts are known
             mListToolsRequestId = mClient->executeAction(McpProtocolClientProtocolManager::MethodType::ListTools);
@@ -155,7 +155,7 @@ void TroubleshooterClient::start()
         });
         connect(mClient, &McpProtocolClientProtocolManager::received, this, &TroubleshooterClient::slotReceived);
         connect(mClient, &McpProtocolClientProtocolManager::error, this, [this](const QString &error) {
-            qCWarning(PLASMA_ASSIST_DAEMON_LOG) << "Troubleshooter error:" << error;
+            qCWarning(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Troubleshooter error:" << error;
             setStatus(Status::Error, error);
             failPendingRequests(error);
         });

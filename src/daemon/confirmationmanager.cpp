@@ -5,7 +5,7 @@
 */
 
 #include "confirmationmanager.h"
-#include "plasmaassist_daemon_debug.h"
+#include "kdeworkspaceassist_daemon_debug.h"
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KSharedConfig>
@@ -24,12 +24,12 @@ namespace
 {
 KConfigGroup generalGroup()
 {
-    return KSharedConfig::openConfig(u"plasma-assistrc"_s)->group(u"General"_s);
+    return KSharedConfig::openConfig(u"kde-workspace-assistrc"_s)->group(u"General"_s);
 }
 
 KConfigGroup confirmationGroup()
 {
-    return KSharedConfig::openConfig(u"plasma-assistrc"_s)->group(u"Confirmation"_s);
+    return KSharedConfig::openConfig(u"kde-workspace-assistrc"_s)->group(u"Confirmation"_s);
 }
 
 // Same rules as server: language models often send numbers and booleans as strings.
@@ -250,7 +250,7 @@ void ConfirmationManager::request(const Request &request, const AnswerCallback &
     }
     if (!request.client.isEmpty()) {
         if (!QDBusConnection::sessionBus().interface()->isServiceRegistered(request.client)) {
-            qCDebug(PLASMA_ASSIST_DAEMON_LOG) << "No client to confirm" << request.tool;
+            qCDebug(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "No client to confirm" << request.tool;
             callback(false);
             return;
         }
@@ -260,7 +260,7 @@ void ConfirmationManager::request(const Request &request, const AnswerCallback &
     auto timer = new QTimer(this);
     timer->setSingleShot(true);
     connect(timer, &QTimer::timeout, this, [this, identifier]() {
-        qCDebug(PLASMA_ASSIST_DAEMON_LOG) << "Confirmation was not answered:" << identifier;
+        qCDebug(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Confirmation was not answered:" << identifier;
         finish(identifier, false);
     });
     mPendingRequests.insert(identifier, PendingRequest{.request = request, .callback = callback, .timer = timer});
@@ -282,7 +282,7 @@ bool ConfirmationManager::confirm(const QString &requestIdentifier, Answer answe
     const Request &request = it->request;
     // Another process can't answer instead of user
     if (!request.client.isEmpty() && caller != request.client) {
-        qCWarning(PLASMA_ASSIST_DAEMON_LOG) << "Confirmation answered by another client:" << caller;
+        qCWarning(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Confirmation answered by another client:" << caller;
         return false;
     }
     if (answer == Answer::AlwaysAllow && request.risk == Risk::Modify && !mAlwaysAllowedTools.contains(request.tool)) {

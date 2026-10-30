@@ -44,7 +44,7 @@ void ChangeJournalTest::shouldAddChanges()
 void ChangeJournalTest::shouldKeepChangesAfterRestart()
 {
     const QTemporaryDir directory;
-    const QString filePath = directory.filePath(u"plasma-assist/changes.json"_s);
+    const QString filePath = directory.filePath(u"kde-workspace-assist/changes.json"_s);
     QString identifier;
     {
         ChangeJournal journal(filePath);

@@ -1,7 +1,7 @@
 version = 1
-SPDX-PackageName = "plasma-assist"
+SPDX-PackageName = "kde-workspace-assist"
 SPDX-PackageSupplier = "Laurent Montel <montel@kde.org>"
-SPDX-PackageDownloadLocation = "https://invent.kde.org/mlaurent/plasma-assist"
+SPDX-PackageDownloadLocation = "https://invent.kde.org/mlaurent/kde-workspace-assist"
 
 [[annotations]]
 path = ["po/**"]

@@ -50,7 +50,7 @@ public:
     explicit ConfirmationManager(QObject *parent = nullptr);
     ~ConfirmationManager() override;
 
-    // Saved in plasma-assistrc ([General] AllowActions), false by default
+    // Saved in kde-workspace-assistrc ([General] AllowActions), false by default
     [[nodiscard]] bool actionsAllowed() const;
     void setActionsAllowed(bool allowed);
 

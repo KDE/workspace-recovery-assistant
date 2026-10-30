@@ -53,7 +53,7 @@ void ConfirmationManagerTest::initTestCase()
 
 void ConfirmationManagerTest::init()
 {
-    QFile::remove(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + u"/plasma-assistrc"_s);
+    QFile::remove(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + u"/kde-workspace-assistrc"_s);
 }
 
 void ConfirmationManagerTest::shouldRefuseWhenActionsAreDisabled()

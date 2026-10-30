@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC0-1.0
 [Global]
 IconName=help-browser
-Name=Plasma Assist
+Name=KDE Workspace Assist
 Comment=Assistant to diagnose and fix problems
 
 [Event/confirmationRequested]

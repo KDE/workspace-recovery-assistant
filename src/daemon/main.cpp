@@ -5,7 +5,7 @@
 */
 
 #include "assistant.h"
-#include "config-plasma-assist.h"
+#include "config-kde-workspace-assist.h"
 #include <KAboutData>
 #include <KLocalizedString>
 #include <QApplication>
@@ -19,12 +19,12 @@ int main(int argc, char *argv[])
     // Daemon has no main window: closing configuration dialog must not quit it
     app.setQuitOnLastWindowClosed(false);
 
-    KLocalizedString::setApplicationDomain("plasma_assist"_ba);
+    KLocalizedString::setApplicationDomain("kde_workspace_assist"_ba);
 
-    KAboutData aboutData(u"plasma-assistd"_s,
-                         i18n("Plasma Assist Daemon"),
-                         QStringLiteral(PLASMA_ASSIST_VERSION),
-                         i18n("Daemon which hosts Plasma Assist conversations"),
+    KAboutData aboutData(u"kde-workspace-assistd"_s,
+                         i18n("KDE Workspace Assist Daemon"),
+                         QStringLiteral(KDE_WORKSPACE_ASSIST_VERSION),
+                         i18n("Daemon which hosts KDE Workspace Assist conversations"),
                          KAboutLicense::GPL_V2,
                          i18n("Copyright © 2026 Laurent Montel"));
     aboutData.addAuthor(i18nc("@info:credit", "Laurent Montel"), i18n("Maintainer"), u"montel@kde.org"_s);

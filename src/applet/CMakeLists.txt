@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 # Plasma loads applet translations from this domain
-remove_definitions(-DTRANSLATION_DOMAIN="plasma_assist")
-add_definitions(-DTRANSLATION_DOMAIN="plasma_applet_org.kde.plasma.assist")
+remove_definitions(-DTRANSLATION_DOMAIN="kde_workspace_assist")
+add_definitions(-DTRANSLATION_DOMAIN="plasma_applet_org.kde.workspace.assist")
 
 # Models are in a static library to be tested
-add_library(plasmaassistappletmodels STATIC)
+add_library(kdeworkspaceassistappletmodels STATIC)
 target_sources(
-    plasmaassistappletmodels
+    kdeworkspaceassistappletmodels
     PRIVATE
         conversationmodel.h
         conversationmodel.cpp
@@ -16,20 +16,20 @@ target_sources(
         scenariomodel.cpp
 )
 set_target_properties(
-    plasmaassistappletmodels
+    kdeworkspaceassistappletmodels
     PROPERTIES
         POSITION_INDEPENDENT_CODE
             ON
 )
-target_include_directories(plasmaassistappletmodels PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(kdeworkspaceassistappletmodels PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(
-    plasmaassistappletmodels
+    kdeworkspaceassistappletmodels
     PUBLIC
         Qt::Core
         KF6::I18n
 )
 
-plasma_add_applet(org.kde.plasma.assist
+plasma_add_applet(org.kde.workspace.assist
     QML_SOURCES
         qml/main.qml
         qml/HomePage.qml
@@ -42,18 +42,18 @@ plasma_add_applet(org.kde.plasma.assist
         assistapplet.cpp
 )
 
-ecm_qt_declare_logging_category(org.kde.plasma.assist HEADER plasmaassist_applet_debug.h IDENTIFIER PLASMA_ASSIST_APPLET_LOG
-    CATEGORY_NAME org.kde.plasma.assist.applet DESCRIPTION "plasma-assist (applet)" EXPORT PLASMA_ASSIST
+ecm_qt_declare_logging_category(org.kde.workspace.assist HEADER kdeworkspaceassist_applet_debug.h IDENTIFIER KDE_WORKSPACE_ASSIST_APPLET_LOG
+    CATEGORY_NAME org.kde.workspace.assist.applet DESCRIPTION "kde-workspace-assist (applet)" EXPORT KDE_WORKSPACE_ASSIST
 )
 
-set(plasmaassistapplet_dbus_SRCS)
-qt_add_dbus_interface(plasmaassistapplet_dbus_SRCS ../daemon/org.kde.plasma.assist.Assistant.xml assistantinterface)
-target_sources(org.kde.plasma.assist PRIVATE ${plasmaassistapplet_dbus_SRCS})
+set(kdeworkspaceassistapplet_dbus_SRCS)
+qt_add_dbus_interface(kdeworkspaceassistapplet_dbus_SRCS ../daemon/org.kde.workspace.assist.Assistant.xml assistantinterface)
+target_sources(org.kde.workspace.assist PRIVATE ${kdeworkspaceassistapplet_dbus_SRCS})
 
 target_link_libraries(
-    org.kde.plasma.assist
+    org.kde.workspace.assist
     PRIVATE
-        plasmaassistappletmodels
+        kdeworkspaceassistappletmodels
         Qt::DBus
         Qt::Quick
         Plasma::Plasma
@@ -62,7 +62,7 @@ target_link_libraries(
         KF6::Notifications
 )
 
-install(FILES plasma_assist.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})
+install(FILES kde_workspace_assist.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})
 
 if(BUILD_TESTING)
     add_subdirectory(autotests)

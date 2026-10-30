@@ -6,10 +6,10 @@
 
 #include "assistant.h"
 #include "assistantadaptor.h"
-#include "config-plasma-assist.h"
+#include "config-kde-workspace-assist.h"
 #include "confirmationmanager.h"
 #include "conversationmanager.h"
-#include "plasmaassist_daemon_debug.h"
+#include "kdeworkspaceassist_daemon_debug.h"
 #include "troubleshooterclient.h"
 #include <KLocalizedString>
 #include <QDBusConnection>
@@ -112,11 +112,11 @@ bool Assistant::registerOnSessionBus()
 {
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (!bus.registerObject(u"/Assistant"_s, this)) {
-        qCWarning(PLASMA_ASSIST_DAEMON_LOG) << "Impossible to register object:" << bus.lastError().message();
+        qCWarning(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Impossible to register object:" << bus.lastError().message();
         return false;
     }
-    if (!bus.registerService(u"org.kde.plasma.assist"_s)) {
-        qCWarning(PLASMA_ASSIST_DAEMON_LOG) << "Impossible to register service (already running?):" << bus.lastError().message();
+    if (!bus.registerService(u"org.kde.workspace.assist"_s)) {
+        qCWarning(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Impossible to register service (already running?):" << bus.lastError().message();
         return false;
     }
     return true;
@@ -140,7 +140,7 @@ ConfirmationManager *Assistant::confirmationManager() const
 QString Assistant::Status() const
 {
     const QJsonObject status{
-        {u"version"_s, QStringLiteral(PLASMA_ASSIST_VERSION)},
+        {u"version"_s, QStringLiteral(KDE_WORKSPACE_ASSIST_VERSION)},
         {u"ready"_s, mConversationManager->engineStatus() == ConversationManager::EngineStatus::Ready},
         {u"actionsAllowed"_s, mConfirmationManager->actionsAllowed()},
         {u"languageModel"_s,
@@ -525,7 +525,7 @@ void Assistant::slotIdleTimeout()
         restartIdleTimer();
         return;
     }
-    qCDebug(PLASMA_ASSIST_DAEMON_LOG) << "Daemon is not used anymore";
+    qCDebug(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Daemon is not used anymore";
     Q_EMIT idleTimeout();
 }
 

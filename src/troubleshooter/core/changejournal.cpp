@@ -5,7 +5,7 @@
 */
 
 #include "changejournal.h"
-#include "plasmaassist_troubleshooter_debug.h"
+#include "kdeworkspaceassist_troubleshooter_debug.h"
 #include <QDir>
 #include <QFileInfo>
 #include <QJsonArray>
@@ -20,7 +20,7 @@ namespace
 {
 QString defaultFilePath()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + u"/plasma-assist/changes.json"_s;
+    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + u"/kde-workspace-assist/changes.json"_s;
 }
 }
 
@@ -143,7 +143,7 @@ void ChangeJournal::save() const
     QDir().mkpath(QFileInfo(mFilePath).absolutePath());
     QSaveFile file(mFilePath);
     if (!file.open(QIODevice::WriteOnly)) {
-        qCWarning(PLASMA_ASSIST_TROUBLESHOOTER_LOG) << "Impossible to save changes:" << file.errorString();
+        qCWarning(KDE_WORKSPACE_ASSIST_TROUBLESHOOTER_LOG) << "Impossible to save changes:" << file.errorString();
         return;
     }
     QJsonArray changes;
@@ -152,6 +152,6 @@ void ChangeJournal::save() const
     }
     file.write(QJsonDocument(changes).toJson(QJsonDocument::Indented));
     if (!file.commit()) {
-        qCWarning(PLASMA_ASSIST_TROUBLESHOOTER_LOG) << "Impossible to save changes:" << file.errorString();
+        qCWarning(KDE_WORKSPACE_ASSIST_TROUBLESHOOTER_LOG) << "Impossible to save changes:" << file.errorString();
     }
 }

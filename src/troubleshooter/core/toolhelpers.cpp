@@ -32,7 +32,7 @@ public:
     }
     [[nodiscard]] static QString name()
     {
-        return u"plasma-assist-tool-registry"_s;
+        return u"kde-workspace-assist-tool-registry"_s;
     }
     [[nodiscard]] static ToolRegistry *registry(McpProtocolServerProtocolManager *manager)
     {

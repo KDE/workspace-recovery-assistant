@@ -17,7 +17,7 @@ class ConfirmationManager;
 class ConversationManager;
 class TroubleshooterClient;
 
-// Object exported on D-Bus (org.kde.plasma.assist.Assistant)
+// Object exported on D-Bus (org.kde.workspace.assist.Assistant)
 class Assistant : public QObject, protected QDBusContext
 {
     Q_OBJECT

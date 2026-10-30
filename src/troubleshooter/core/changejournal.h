@@ -34,7 +34,7 @@ public:
     // Number of changes kept
     static constexpr int maximumChanges = 50;
 
-    // \a filePath: empty for default location (~/.local/state/plasma-assist/changes.json)
+    // \a filePath: empty for default location (~/.local/state/kde-workspace-assist/changes.json)
     explicit ChangeJournal(const QString &filePath = {});
     ~ChangeJournal();
 

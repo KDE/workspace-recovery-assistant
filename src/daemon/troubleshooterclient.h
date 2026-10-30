@@ -13,7 +13,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpServer>
 #include <functional>
 
-// MCP client of plasma-assist-troubleshooter (stdio): server is started on first request
+// MCP client of kde-workspace-assist-troubleshooter (stdio): server is started on first request
 class TroubleshooterClient : public QObject
 {
     Q_OBJECT
@@ -32,7 +32,7 @@ public:
     explicit TroubleshooterClient(QObject *parent = nullptr);
     ~TroubleshooterClient() override;
 
-    // PLASMA_ASSIST_TROUBLESHOOTER environment variable, binary next to daemon (build directory) or installed binary
+    // KDE_WORKSPACE_ASSIST_TROUBLESHOOTER environment variable, binary next to daemon (build directory) or installed binary
     [[nodiscard]] static QString serverPath();
     [[nodiscard]] static QByteArray serverIdentifier();
     // Stdio server which starts serverPath()

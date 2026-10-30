@@ -27,7 +27,7 @@ public:
     // Filter used for tool results
     [[nodiscard]] static PrivacyFilter *instance();
 
-    // Enabled by default, can be disabled in plasma-assistrc ([Privacy] FilterPersonalData=false)
+    // Enabled by default, can be disabled in kde-workspace-assistrc ([Privacy] FilterPersonalData=false)
     [[nodiscard]] bool isEnabled() const;
     void setEnabled(bool enabled);
 
