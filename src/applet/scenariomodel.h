@@ -7,7 +7,7 @@
 
 #include <QAbstractListModel>
 
-// Common problems shown on home page: guided scenarios of troubleshooter server (ListScenarios).
+// Common problems shown on home page: guided scenarios of troubleshooter server (listScenarios).
 // Built-in list is used until daemon answers.
 class ScenarioModel : public QAbstractListModel
 {
@@ -28,7 +28,7 @@ public:
     [[nodiscard]] QVariant data(const QModelIndex &index, int role) const override;
     [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
 
-    // JSON array returned by ListScenarios()
+    // JSON array returned by listScenarios()
     void setScenarios(const QString &json);
     [[nodiscard]] QString title(const QString &identifier) const;
 

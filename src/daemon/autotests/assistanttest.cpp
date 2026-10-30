@@ -64,7 +64,7 @@ void AssistantTest::initTestCase()
 void AssistantTest::shouldHaveDefaultStatus()
 {
     const Assistant assistant;
-    const QJsonObject status = statusObject(assistant.Status());
+    const QJsonObject status = statusObject(assistant.status());
     QVERIFY(!status.value("version"_L1).toString().isEmpty());
     QVERIFY(!status.value("ready"_L1).toBool());
     QCOMPARE(status.value("languageModel"_L1).toObject().value("status"_L1).toString(), u"notloaded"_s);
@@ -73,31 +73,31 @@ void AssistantTest::shouldHaveDefaultStatus()
 void AssistantTest::shouldCreateConversation()
 {
     Assistant assistant;
-    QSignalSpy conversationsChanged(&assistant, &Assistant::ConversationsChanged);
-    const QString first = assistant.NewConversation();
-    const QString second = assistant.NewConversation();
+    QSignalSpy conversationsChanged(&assistant, &Assistant::conversationsChanged);
+    const QString first = assistant.newConversation();
+    const QString second = assistant.newConversation();
     QVERIFY(!first.isEmpty());
     QVERIFY(first != second);
     QCOMPARE(conversationsChanged.count(), 2);
 
     QStringList identifiers;
-    const QJsonArray conversations = QJsonDocument::fromJson(assistant.ListConversations().toUtf8()).array();
+    const QJsonArray conversations = QJsonDocument::fromJson(assistant.listConversations().toUtf8()).array();
     for (const QJsonValue &conversation : conversations) {
         identifiers.append(conversation["id"_L1].toString());
     }
     QVERIFY(identifiers.contains(first));
     QVERIFY(identifiers.contains(second));
-    QCOMPARE(QJsonDocument::fromJson(assistant.GetMessages(first).toUtf8()).array().count(), 0);
+    QCOMPARE(QJsonDocument::fromJson(assistant.getMessages(first).toUtf8()).array().count(), 0);
 }
 
 void AssistantTest::shouldClearConversations()
 {
     Assistant assistant;
-    (void)assistant.NewConversation();
-    QSignalSpy conversationsChanged(&assistant, &Assistant::ConversationsChanged);
-    assistant.ClearConversations();
+    (void)assistant.newConversation();
+    QSignalSpy conversationsChanged(&assistant, &Assistant::conversationsChanged);
+    assistant.clearConversations();
     QCOMPARE(conversationsChanged.count(), 1);
-    QVERIFY(QJsonDocument::fromJson(assistant.ListConversations().toUtf8()).array().isEmpty());
+    QVERIFY(QJsonDocument::fromJson(assistant.listConversations().toUtf8()).array().isEmpty());
 }
 
 void AssistantTest::shouldKeepConversations()
@@ -105,7 +105,7 @@ void AssistantTest::shouldKeepConversations()
     QString identifier;
     {
         Assistant assistant;
-        identifier = assistant.NewConversation();
+        identifier = assistant.newConversation();
     }
     Assistant assistant;
     QVERIFY(assistant.conversationManager()->hasConversation(identifier.toLatin1()));
@@ -115,7 +115,7 @@ void AssistantTest::shouldRejectMessageForUnknownConversation()
 {
     Assistant assistant;
     QVERIFY(!assistant.conversationManager()->sendMessage("unknown", u"No sound"_s).isEmpty());
-    const QByteArray conversation = assistant.NewConversation().toLatin1();
+    const QByteArray conversation = assistant.newConversation().toLatin1();
     QVERIFY(!assistant.conversationManager()->sendMessage(conversation, u"  "_s).isEmpty());
     QCOMPARE(assistant.conversationManager()->engineStatus(), ConversationManager::EngineStatus::NotLoaded);
 }
@@ -123,14 +123,14 @@ void AssistantTest::shouldRejectMessageForUnknownConversation()
 void AssistantTest::shouldReportErrorWithoutLanguageModel()
 {
     Assistant assistant;
-    QSignalSpy conversationError(&assistant, &Assistant::ConversationError);
-    const QString conversation = assistant.NewConversation();
-    assistant.SendMessage(conversation, u"No sound"_s);
+    QSignalSpy conversationError(&assistant, &Assistant::conversationError);
+    const QString conversation = assistant.newConversation();
+    assistant.sendMessage(conversation, u"No sound"_s);
     QTRY_COMPARE_WITH_TIMEOUT(conversationError.count(), 1, 10000);
     QCOMPARE(conversationError.at(0).at(0).toString(), conversation);
     QVERIFY(!conversationError.at(0).at(1).toString().isEmpty());
 
-    const QJsonObject languageModel = statusObject(assistant.Status()).value("languageModel"_L1).toObject();
+    const QJsonObject languageModel = statusObject(assistant.status()).value("languageModel"_L1).toObject();
     QCOMPARE(languageModel.value("status"_L1).toString(), u"error"_s);
     QVERIFY(!languageModel.value("error"_L1).toString().isEmpty());
     QVERIFY(!assistant.conversationManager()->hasConversationInProgress());
@@ -141,7 +141,7 @@ void AssistantTest::shouldStartTroubleshooterOnDemand()
     Assistant assistant;
     TroubleshooterClient *client = assistant.troubleshooterClient();
     QCOMPARE(client->status(), TroubleshooterClient::Status::Stopped);
-    QCOMPARE(statusObject(assistant.Status()).value("troubleshooter"_L1).toObject().value("status"_L1).toString(), u"stopped"_s);
+    QCOMPARE(statusObject(assistant.status()).value("troubleshooter"_L1).toObject().value("status"_L1).toString(), u"stopped"_s);
 
     bool ready = false;
     client->whenReady(&assistant, [&ready](const QString &error) {
@@ -153,13 +153,13 @@ void AssistantTest::shouldStartTroubleshooterOnDemand()
     QCOMPARE(client->status(), TroubleshooterClient::Status::Ready);
 
     QStringList names;
-    const QJsonArray tools = QJsonDocument::fromJson(assistant.ListTools().toUtf8()).array();
+    const QJsonArray tools = QJsonDocument::fromJson(assistant.listTools().toUtf8()).array();
     for (const QJsonValue &tool : tools) {
         names.append(tool["name"_L1].toString());
     }
     QVERIFY(names.contains(u"get_system_info"_s));
     QVERIFY(names.contains(u"list_audio_devices"_s));
-    QCOMPARE(statusObject(assistant.Status()).value("troubleshooter"_L1).toObject().value("tools"_L1).toInt(), tools.count());
+    QCOMPARE(statusObject(assistant.status()).value("troubleshooter"_L1).toObject().value("tools"_L1).toInt(), tools.count());
 }
 
 void AssistantTest::shouldCallToolWithoutLanguageModel()
@@ -195,7 +195,7 @@ void AssistantTest::shouldRefuseActionWithoutLanguageModel()
     const QJsonObject result = callTool(assistant, u"set_audio_mute"_s, u"{\"muted\": true}"_s);
     QVERIFY(result.value("isError"_L1).toBool());
     QVERIFY(result.value("content"_L1).toArray().first().toObject().value("text"_L1).toString().contains("confirmation"_L1));
-    QVERIFY(!statusObject(assistant.Status()).value("actionsAllowed"_L1).toBool());
+    QVERIFY(!statusObject(assistant.status()).value("actionsAllowed"_L1).toBool());
 }
 
 #include "moc_assistanttest.cpp"

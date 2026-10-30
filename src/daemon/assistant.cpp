@@ -55,50 +55,50 @@ Assistant::Assistant(QObject *parent)
                    const QString &summary,
                    const QString &argumentsJson,
                    const QString &risk) {
-                Q_EMIT ConfirmationRequested(requestId, QString::fromLatin1(conversation), tool, summary, argumentsJson, risk);
+                Q_EMIT confirmationRequested(requestId, QString::fromLatin1(conversation), tool, summary, argumentsJson, risk);
             });
-    connect(mConfirmationManager, &ConfirmationManager::confirmationFinished, this, &Assistant::ConfirmationFinished);
+    connect(mConfirmationManager, &ConfirmationManager::confirmationFinished, this, &Assistant::confirmationFinished);
     connect(mConfirmationManager, &ConfirmationManager::actionRefused, this, [this](const QByteArray &conversation, const QString &title) {
-        Q_EMIT ConversationNotice(QString::fromLatin1(conversation), i18n("The assistant wanted to use \"%1\", but actions are disabled in settings.", title));
+        Q_EMIT conversationNotice(QString::fromLatin1(conversation), i18n("The assistant wanted to use \"%1\", but actions are disabled in settings.", title));
     });
     connect(mConfirmationManager, &ConfirmationManager::actionsAllowedChanged, this, [this]() {
-        Q_EMIT StatusChanged(Status());
+        Q_EMIT statusChanged(status());
     });
     const auto emitStatusChanged = [this]() {
-        Q_EMIT StatusChanged(Status());
+        Q_EMIT statusChanged(status());
     };
     connect(mTroubleshooterClient, &TroubleshooterClient::statusChanged, this, emitStatusChanged);
     connect(mConversationManager, &ConversationManager::engineStatusChanged, this, emitStatusChanged);
-    connect(mConversationManager, &ConversationManager::conversationsChanged, this, &Assistant::ConversationsChanged);
+    connect(mConversationManager, &ConversationManager::conversationsChanged, this, &Assistant::conversationsChanged);
     connect(mConversationManager,
             &ConversationManager::messageChunk,
             this,
             [this](const QByteArray &conversation, const QByteArray &messageId, const QString &text) {
                 restartIdleTimer();
-                Q_EMIT MessageChunk(QString::fromLatin1(conversation), QString::fromLatin1(messageId), text);
+                Q_EMIT messageChunk(QString::fromLatin1(conversation), QString::fromLatin1(messageId), text);
             });
     connect(mConversationManager, &ConversationManager::messageFinished, this, [this](const QByteArray &conversation, const QByteArray &messageId) {
         restartIdleTimer();
-        Q_EMIT MessageFinished(QString::fromLatin1(conversation), QString::fromLatin1(messageId));
+        Q_EMIT messageFinished(QString::fromLatin1(conversation), QString::fromLatin1(messageId));
     });
     connect(mConversationManager,
             &ConversationManager::toolCallStarted,
             this,
             [this](const QByteArray &conversation, const QString &callId, const QString &tool, const QString &argumentsJson) {
                 mToolCalls.insert(callId, tool);
-                Q_EMIT ToolCallStarted(QString::fromLatin1(conversation), callId, tool, argumentsJson);
+                Q_EMIT toolCallStarted(QString::fromLatin1(conversation), callId, tool, argumentsJson);
             });
     connect(mConversationManager,
             &ConversationManager::toolCallFinished,
             this,
             [this](const QByteArray &conversation, const QString &callId, const QString &result, bool isError) {
-                Q_EMIT ToolCallFinished(QString::fromLatin1(conversation), callId, result, isError);
+                Q_EMIT toolCallFinished(QString::fromLatin1(conversation), callId, result, isError);
                 if (!isReadOnlyTool(mToolCalls.take(callId))) {
-                    Q_EMIT ChangesChanged();
+                    Q_EMIT changesChanged();
                 }
             });
     connect(mConversationManager, &ConversationManager::errorOccurred, this, [this](const QByteArray &conversation, const QString &error) {
-        Q_EMIT ConversationError(QString::fromLatin1(conversation), error);
+        Q_EMIT conversationError(QString::fromLatin1(conversation), error);
     });
     mIdleTimer.setSingleShot(true);
     mIdleTimer.setInterval(10min);
@@ -137,7 +137,7 @@ ConfirmationManager *Assistant::confirmationManager() const
     return mConfirmationManager;
 }
 
-QString Assistant::Status() const
+QString Assistant::status() const
 {
     const QJsonObject status{
         {u"version"_s, QStringLiteral(KDE_WORKSPACE_ASSIST_VERSION)},
@@ -160,13 +160,13 @@ QString Assistant::Status() const
     return toJson(status);
 }
 
-QString Assistant::NewConversation()
+QString Assistant::newConversation()
 {
     restartIdleTimer();
     return QString::fromLatin1(mConversationManager->newConversation());
 }
 
-QString Assistant::ListConversations()
+QString Assistant::listConversations()
 {
     restartIdleTimer();
     QJsonArray conversations;
@@ -181,13 +181,13 @@ QString Assistant::ListConversations()
     return QString::fromUtf8(QJsonDocument(conversations).toJson(QJsonDocument::Compact));
 }
 
-void Assistant::ClearConversations()
+void Assistant::clearConversations()
 {
     restartIdleTimer();
     mConversationManager->clearConversations();
 }
 
-QString Assistant::GetMessages(const QString &conversation)
+QString Assistant::getMessages(const QString &conversation)
 {
     restartIdleTimer();
     if (!mConversationManager->hasConversation(conversation.toLatin1())) {
@@ -199,7 +199,7 @@ QString Assistant::GetMessages(const QString &conversation)
     return QString::fromUtf8(QJsonDocument(mConversationManager->messages(conversation.toLatin1())).toJson(QJsonDocument::Compact));
 }
 
-void Assistant::SendMessage(const QString &conversation, const QString &text)
+void Assistant::sendMessage(const QString &conversation, const QString &text)
 {
     restartIdleTimer();
     // Only client which sent message can confirm actions
@@ -209,13 +209,13 @@ void Assistant::SendMessage(const QString &conversation, const QString &text)
     }
 }
 
-void Assistant::Cancel(const QString &conversation)
+void Assistant::cancel(const QString &conversation)
 {
     restartIdleTimer();
     mConversationManager->cancel(conversation.toLatin1());
 }
 
-QString Assistant::ListTools()
+QString Assistant::listTools()
 {
     restartIdleTimer();
     if (mTroubleshooterClient->status() == TroubleshooterClient::Status::Ready || !calledFromDBus()) {
@@ -233,10 +233,10 @@ QString Assistant::ListTools()
     return {};
 }
 
-QString Assistant::CallTool(const QString &name, const QString &argumentsJson)
+QString Assistant::callTool(const QString &name, const QString &argumentsJson)
 {
     if (!calledFromDBus()) {
-        return toJson(errorResult(u"CallTool must be called by D-Bus, use callTool()"_s));
+        return toJson(errorResult(u"callTool(name, argumentsJson) must be called by D-Bus, use asynchronous callTool()"_s));
     }
     setDelayedReply(true);
     callTool(name, argumentsJson, this, [request = message(), bus = connection()](const QString &result) {
@@ -298,7 +298,7 @@ bool Assistant::isReadOnlyTool(const QString &name) const
     return true;
 }
 
-bool Assistant::Confirm(const QString &requestId, int answer)
+bool Assistant::confirm(const QString &requestId, int answer)
 {
     restartIdleTimer();
     if (answer < static_cast<int>(ConfirmationManager::Answer::Deny) || answer > static_cast<int>(ConfirmationManager::Answer::AlwaysAllow)) {
@@ -307,12 +307,12 @@ bool Assistant::Confirm(const QString &requestId, int answer)
     return mConfirmationManager->confirm(requestId, static_cast<ConfirmationManager::Answer>(answer), calledFromDBus() ? message().service() : QString());
 }
 
-void Assistant::SetActionsAllowed(bool allowed)
+void Assistant::setActionsAllowed(bool allowed)
 {
     mConfirmationManager->setActionsAllowed(allowed);
 }
 
-QString Assistant::ListChanges()
+QString Assistant::listChanges()
 {
     restartIdleTimer();
     if (!calledFromDBus()) {
@@ -330,13 +330,13 @@ QString Assistant::ListChanges()
     return {};
 }
 
-void Assistant::ShowConfigureDialog()
+void Assistant::showConfigureDialog()
 {
     restartIdleTimer();
     mConversationManager->showConfigureDialog();
 }
 
-QString Assistant::ListScenarios()
+QString Assistant::listScenarios()
 {
     restartIdleTimer();
     if (!calledFromDBus()) {
@@ -366,7 +366,7 @@ QString Assistant::ListScenarios()
     return {};
 }
 
-void Assistant::StartScenario(const QString &conversation, const QString &scenario, const QString &details)
+void Assistant::startScenario(const QString &conversation, const QString &scenario, const QString &details)
 {
     restartIdleTimer();
     if (!calledFromDBus()) {
@@ -393,7 +393,7 @@ void Assistant::StartScenario(const QString &conversation, const QString &scenar
             for (const QJsonValue &value : messages) {
                 texts.append(value.toObject().value("content"_L1).toObject().value("text"_L1).toString());
             }
-            // Errors are sent with ConversationError, like answers
+            // Errors are sent with conversationError, like answers
             bus.send(request.createReply());
             // Diagnostic tools are called first: small language models often fail to call them
             collectToolResults(diagnosticTools(scenario),
@@ -445,7 +445,7 @@ void Assistant::collectToolResults(const QStringList &tools, const QString &resu
     });
 }
 
-QString Assistant::QuickDiagnostic(const QString &scenario)
+QString Assistant::quickDiagnostic(const QString &scenario)
 {
     restartIdleTimer();
     if (!calledFromDBus()) {
@@ -498,7 +498,7 @@ QString Assistant::toolTitle(const QString &name) const
     return name;
 }
 
-QString Assistant::UndoChange(const QString &changeId)
+QString Assistant::undoChange(const QString &changeId)
 {
     restartIdleTimer();
     if (!calledFromDBus()) {
@@ -508,7 +508,7 @@ QString Assistant::UndoChange(const QString &changeId)
     setDelayedReply(true);
     callServerTool(u"undo_change"_s, {{u"id"_s, changeId}}, this, [this, request = message(), bus = connection()](const QJsonObject &result) {
         bus.send(request.createReply(toJson(result)));
-        Q_EMIT ChangesChanged();
+        Q_EMIT changesChanged();
     });
     return {};
 }

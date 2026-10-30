@@ -33,7 +33,7 @@ void ScenarioModelTest::shouldHaveScenarios()
 void ScenarioModelTest::shouldUseScenariosOfServer()
 {
     ScenarioModel model;
-    // Format of ListScenarios()
+    // Format of listScenarios()
     model.setScenarios(
         uR"([{"name":"no_sound","title":"Pas de son","description":"Diagnose sound","icon":"audio-volume-muted","diagnosticTools":[]},
                              {"name":"custom","title":"","description":"","icon":""}])"_s);

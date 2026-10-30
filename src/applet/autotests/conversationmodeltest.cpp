@@ -38,7 +38,7 @@ void ConversationModelTest::shouldBeEmptyByDefault()
 void ConversationModelTest::shouldLoadMessages()
 {
     ConversationModel model;
-    // Format of GetMessages()
+    // Format of getMessages()
     model.setMessages(
         uR"([{"id":"1","role":"user","text":"No sound","toolCalls":[]},
              {"id":"2","role":"assistant","text":"Output is muted.",

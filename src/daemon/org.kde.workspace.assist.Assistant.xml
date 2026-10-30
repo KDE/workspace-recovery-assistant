@@ -6,104 +6,104 @@
 <node>
   <interface name="org.kde.workspace.assist.Assistant">
     <!-- JSON object: version, ready, actionsAllowed, languageModel (status, error, name, model), troubleshooter (status, error, tools) -->
-    <method name="Status">
+    <method name="status">
       <arg type="s" direction="out"/>
     </method>
     <!-- Returns identifier of the new conversation -->
-    <method name="NewConversation">
+    <method name="newConversation">
       <arg type="s" direction="out"/>
     </method>
     <!-- JSON array of conversations: id, title, dateTime -->
-    <method name="ListConversations">
+    <method name="listConversations">
       <arg type="s" direction="out"/>
     </method>
     <!-- Removes all conversations, except those whose answer is in progress -->
-    <method name="ClearConversations"/>
+    <method name="clearConversations"/>
     <!-- JSON array of messages: id, role (user, assistant), text, dateTime, inProgress, toolCalls (id, name, arguments, result) -->
-    <method name="GetMessages">
+    <method name="getMessages">
       <arg name="conversation" type="s" direction="in"/>
       <arg type="s" direction="out"/>
     </method>
-    <!-- Sends message to language model, which can call tools. Answer is sent with MessageChunk and MessageFinished,
-         or ConversationError -->
-    <method name="SendMessage">
+    <!-- Sends message to language model, which can call tools. Answer is sent with messageChunk and messageFinished,
+         or conversationError -->
+    <method name="sendMessage">
       <arg name="conversation" type="s" direction="in"/>
       <arg name="text" type="s" direction="in"/>
     </method>
     <!-- Stops answer in progress -->
-    <method name="Cancel">
+    <method name="cancel">
       <arg name="conversation" type="s" direction="in"/>
     </method>
     <!-- JSON array: tools of troubleshooter server (MCP tools/list) -->
-    <method name="ListTools">
+    <method name="listTools">
       <arg type="s" direction="out"/>
     </method>
     <!-- Calls tool without language model (quick diagnostic): only tools which don't change system. argumentsJson: JSON object.
          Returns MCP tool result (JSON): content, structuredContent, isError -->
-    <method name="CallTool">
+    <method name="callTool">
       <arg name="name" type="s" direction="in"/>
       <arg name="argumentsJson" type="s" direction="in"/>
       <arg type="s" direction="out"/>
     </method>
-    <!-- Answer to ConfirmationRequested: 0 = Deny, 1 = Allow, 2 = Always allow this tool (never for destructive tools).
+    <!-- Answer to confirmationRequested: 0 = Deny, 1 = Allow, 2 = Always allow this tool (never for destructive tools).
          Only client which sent message can answer. Returns false when request is unknown -->
-    <method name="Confirm">
+    <method name="confirm">
       <arg name="requestId" type="s" direction="in"/>
       <arg name="answer" type="i" direction="in"/>
       <arg type="b" direction="out"/>
     </method>
     <!-- Actions (tools which change system) are disabled by default -->
-    <method name="SetActionsAllowed">
+    <method name="setActionsAllowed">
       <arg name="allowed" type="b" direction="in"/>
     </method>
     <!-- JSON array of changes made by assistant (most recent first): id, dateTime, tool, summary, undoable, undone -->
-    <method name="ListChanges">
+    <method name="listChanges">
       <arg type="s" direction="out"/>
     </method>
     <!-- Restores state before change: refused when system has changed since. Returns MCP tool result (JSON) -->
-    <method name="UndoChange">
+    <method name="undoChange">
       <arg name="changeId" type="s" direction="in"/>
       <arg type="s" direction="out"/>
     </method>
     <!-- Opens dialog of ktextaddons to choose language model (provider and model) -->
-    <method name="ShowConfigureDialog"/>
+    <method name="showConfigureDialog"/>
     <!-- JSON array of guided scenarios (prompts of server): name, title, description, icon, diagnosticTools -->
-    <method name="ListScenarios">
+    <method name="listScenarios">
       <arg type="s" direction="out"/>
     </method>
     <!-- Sends scenario to language model in conversation. details: description of user (can be empty).
-         Answer is sent like SendMessage -->
-    <method name="StartScenario">
+         Answer is sent like sendMessage -->
+    <method name="startScenario">
       <arg name="conversation" type="s" direction="in"/>
       <arg name="scenario" type="s" direction="in"/>
       <arg name="details" type="s" direction="in"/>
     </method>
     <!-- Runs diagnostic tools of scenario without language model. Returns summaries (Markdown list) -->
-    <method name="QuickDiagnostic">
+    <method name="quickDiagnostic">
       <arg name="scenario" type="s" direction="in"/>
       <arg type="s" direction="out"/>
     </method>
-    <signal name="StatusChanged">
+    <signal name="statusChanged">
       <arg name="status" type="s" direction="out"/>
     </signal>
-    <signal name="ConversationsChanged"/>
+    <signal name="conversationsChanged"/>
     <!-- text: whole answer received so far -->
-    <signal name="MessageChunk">
+    <signal name="messageChunk">
       <arg name="conversation" type="s" direction="out"/>
       <arg name="messageId" type="s" direction="out"/>
       <arg name="text" type="s" direction="out"/>
     </signal>
-    <signal name="MessageFinished">
+    <signal name="messageFinished">
       <arg name="conversation" type="s" direction="out"/>
       <arg name="messageId" type="s" direction="out"/>
     </signal>
-    <signal name="ToolCallStarted">
+    <signal name="toolCallStarted">
       <arg name="conversation" type="s" direction="out"/>
       <arg name="callId" type="s" direction="out"/>
       <arg name="tool" type="s" direction="out"/>
       <arg name="argumentsJson" type="s" direction="out"/>
     </signal>
-    <signal name="ToolCallFinished">
+    <signal name="toolCallFinished">
       <arg name="conversation" type="s" direction="out"/>
       <arg name="callId" type="s" direction="out"/>
       <arg name="result" type="s" direction="out"/>
@@ -112,8 +112,8 @@
     <!-- Assistant needs a confirmation before changing system. risk: modify or destructive.
          Request is denied after 120 seconds.
          risk keep: change was applied (display settings), summary asks to keep it, argumentsJson contains timeoutSeconds:
-         change is reverted when it's not kept (Confirm 1) before this timeout -->
-    <signal name="ConfirmationRequested">
+         change is reverted when it's not kept (confirm 1) before this timeout -->
+    <signal name="confirmationRequested">
       <arg name="requestId" type="s" direction="out"/>
       <arg name="conversation" type="s" direction="out"/>
       <arg name="tool" type="s" direction="out"/>
@@ -121,17 +121,17 @@
       <arg name="argumentsJson" type="s" direction="out"/>
       <arg name="risk" type="s" direction="out"/>
     </signal>
-    <signal name="ConfirmationFinished">
+    <signal name="confirmationFinished">
       <arg name="requestId" type="s" direction="out"/>
       <arg name="allowed" type="b" direction="out"/>
     </signal>
-    <signal name="ChangesChanged"/>
+    <signal name="changesChanged"/>
     <!-- Information shown in conversation (e.g. an action was refused because actions are disabled) -->
-    <signal name="ConversationNotice">
+    <signal name="conversationNotice">
       <arg name="conversation" type="s" direction="out"/>
       <arg name="text" type="s" direction="out"/>
     </signal>
-    <signal name="ConversationError">
+    <signal name="conversationError">
       <arg name="conversation" type="s" direction="out"/>
       <arg name="error" type="s" direction="out"/>
     </signal>

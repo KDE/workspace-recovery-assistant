@@ -39,7 +39,7 @@ public:
     [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
 
     void clear();
-    // JSON array returned by GetMessages()
+    // JSON array returned by getMessages()
     void setMessages(const QString &json);
     void addUserMessage(const QString &text);
     // \a text is the whole answer received so far

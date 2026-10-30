@@ -37,41 +37,41 @@ public:
     void callTool(const QString &name, const QString &argumentsJson, QObject *context, const std::function<void(const QString &result)> &callback);
 
     // D-Bus API
-    [[nodiscard]] QString Status() const;
-    [[nodiscard]] QString NewConversation();
-    [[nodiscard]] QString ListConversations();
-    void ClearConversations();
-    [[nodiscard]] QString GetMessages(const QString &conversation);
-    void SendMessage(const QString &conversation, const QString &text);
-    void Cancel(const QString &conversation);
-    [[nodiscard]] QString ListTools();
-    QString CallTool(const QString &name, const QString &argumentsJson);
-    bool Confirm(const QString &requestId, int answer);
-    void SetActionsAllowed(bool allowed);
-    QString ListChanges();
-    QString ListScenarios();
-    void ShowConfigureDialog();
-    void StartScenario(const QString &conversation, const QString &scenario, const QString &details);
-    QString QuickDiagnostic(const QString &scenario);
-    QString UndoChange(const QString &changeId);
+    [[nodiscard]] QString status() const;
+    [[nodiscard]] QString newConversation();
+    [[nodiscard]] QString listConversations();
+    void clearConversations();
+    [[nodiscard]] QString getMessages(const QString &conversation);
+    void sendMessage(const QString &conversation, const QString &text);
+    void cancel(const QString &conversation);
+    [[nodiscard]] QString listTools();
+    QString callTool(const QString &name, const QString &argumentsJson);
+    bool confirm(const QString &requestId, int answer);
+    void setActionsAllowed(bool allowed);
+    QString listChanges();
+    QString listScenarios();
+    void showConfigureDialog();
+    void startScenario(const QString &conversation, const QString &scenario, const QString &details);
+    QString quickDiagnostic(const QString &scenario);
+    QString undoChange(const QString &changeId);
 
 Q_SIGNALS:
-    void StatusChanged(const QString &status);
-    void ConversationsChanged();
-    void MessageChunk(const QString &conversation, const QString &messageId, const QString &text);
-    void MessageFinished(const QString &conversation, const QString &messageId);
-    void ToolCallStarted(const QString &conversation, const QString &callId, const QString &tool, const QString &argumentsJson);
-    void ToolCallFinished(const QString &conversation, const QString &callId, const QString &result, bool isError);
-    void ConversationError(const QString &conversation, const QString &error);
-    void ConversationNotice(const QString &conversation, const QString &text);
-    void ConfirmationRequested(const QString &requestId,
+    void statusChanged(const QString &status);
+    void conversationsChanged();
+    void messageChunk(const QString &conversation, const QString &messageId, const QString &text);
+    void messageFinished(const QString &conversation, const QString &messageId);
+    void toolCallStarted(const QString &conversation, const QString &callId, const QString &tool, const QString &argumentsJson);
+    void toolCallFinished(const QString &conversation, const QString &callId, const QString &result, bool isError);
+    void conversationError(const QString &conversation, const QString &error);
+    void conversationNotice(const QString &conversation, const QString &text);
+    void confirmationRequested(const QString &requestId,
                                const QString &conversation,
                                const QString &tool,
                                const QString &summary,
                                const QString &argumentsJson,
                                const QString &risk);
-    void ConfirmationFinished(const QString &requestId, bool allowed);
-    void ChangesChanged();
+    void confirmationFinished(const QString &requestId, bool allowed);
+    void changesChanged();
     // Daemon is not used anymore: application can quit
     void idleTimeout();
 

@@ -54,9 +54,9 @@ The D-Bus API can be used without the applet:
 
 ```bash
 SERVICE="org.kde.workspace.assist /Assistant org.kde.workspace.assist.Assistant"
-busctl --user call $SERVICE Status
-busctl --user call $SERVICE CallTool ss list_audio_devices '{}'
-busctl --user call $SERVICE QuickDiagnostic s no_sound
+busctl --user call $SERVICE status
+busctl --user call $SERVICE callTool ss list_audio_devices '{}'
+busctl --user call $SERVICE quickDiagnostic s no_sound
 ```
 
 ## Test the MCP server
