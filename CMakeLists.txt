@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Laurent Montel <montel@kde.org>
 # SPDX-License-Identifier: BSD-3-Clause
 cmake_minimum_required(VERSION 3.29.0)
-set(KDE_WORKSPACE_ASSIST_VERSION "0.2.0")
+set(KDE_WORKSPACE_ASSIST_VERSION "0.3.0")
 project(kde-workspace-assist VERSION ${KDE_WORKSPACE_ASSIST_VERSION})
 
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
@@ -115,7 +115,7 @@ set_package_properties(
             OPTIONAL
 )
 
-set(KTEXTADDONS_WITH_MCPPROTOCOL_VERSION "2.2.57")
+set(KTEXTADDONS_WITH_MCPPROTOCOL_VERSION "2.2.60")
 set(KTEXTADDONS_MIN_VERSION ${KTEXTADDONS_WITH_MCPPROTOCOL_VERSION})
 set(PLASMA_MIN_VERSION "6.5.0")
 
