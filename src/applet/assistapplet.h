@@ -13,6 +13,7 @@
 
 class ConversationModel;
 class KNotification;
+class QDBusPendingCall;
 class OrgKdeWorkspaceAssistAssistantInterface;
 class QDBusServiceWatcher;
 class ScenarioModel;
@@ -43,6 +44,12 @@ class AssistApplet : public Plasma::Applet
     Q_PROPERTY(QString changesError READ changesError NOTIFY changesChanged)
     // Popup of applet is shown (set by QML): confirmations are notified when it's closed
     Q_PROPERTY(bool popupOpen READ popupOpen WRITE setPopupOpen NOTIFY popupOpenChanged)
+    // Configuration sent by daemon: currentInstance, remoteAllowed, instances (id, name, local, model), models (identifier, name)
+    Q_PROPERTY(QVariantMap languageModelConfiguration READ languageModelConfiguration NOTIFY languageModelConfigurationChanged)
+    // Error of last change of language model configuration
+    Q_PROPERTY(QString languageModelConfigurationError READ languageModelConfigurationError NOTIFY languageModelConfigurationChanged)
+    // Settings page of language model is shown (set by QML): configuration is refreshed while it's shown
+    Q_PROPERTY(bool languageModelSettingsOpen READ languageModelSettingsOpen WRITE setLanguageModelSettingsOpen NOTIFY languageModelSettingsOpenChanged)
 public:
     AssistApplet(QObject *parent, const KPluginMetaData &data, const QVariantList &args);
     ~AssistApplet() override;
@@ -62,6 +69,10 @@ public:
     [[nodiscard]] QString changesError() const;
     [[nodiscard]] bool popupOpen() const;
     void setPopupOpen(bool open);
+    [[nodiscard]] QVariantMap languageModelConfiguration() const;
+    [[nodiscard]] QString languageModelConfigurationError() const;
+    [[nodiscard]] bool languageModelSettingsOpen() const;
+    void setLanguageModelSettingsOpen(bool open);
 
     // Starts daemon by D-Bus activation
     Q_INVOKABLE void startDaemon();
@@ -83,6 +94,12 @@ public:
     Q_INVOKABLE void undoChange(const QString &changeId);
     // Dialog of ktextaddons to choose language model (shown by daemon)
     Q_INVOKABLE void showConfigureDialog();
+    Q_INVOKABLE void setCurrentLanguageModelInstance(const QString &instance);
+    Q_INVOKABLE void removeLanguageModelInstance(const QString &instance);
+    // Model of current instance
+    Q_INVOKABLE void setCurrentLanguageModel(const QString &model);
+    // Dialog of instance (server URL, options…) shown by daemon
+    Q_INVOKABLE void configureLanguageModelInstance(const QString &instance);
 
 Q_SIGNALS:
     void daemonAvailableChanged();
@@ -93,6 +110,8 @@ Q_SIGNALS:
     void confirmationPendingChanged();
     void changesChanged();
     void popupOpenChanged();
+    void languageModelConfigurationChanged();
+    void languageModelSettingsOpenChanged();
 
 private:
     void setDaemonAvailable(bool available);
@@ -108,6 +127,9 @@ private:
     void showError(const QString &error);
     void updateConfirmationPending();
     void notifyConfirmation(const QString &requestId, const QString &summary, const QString &risk);
+    void refreshLanguageModelConfiguration();
+    // \a call returns an error, empty on success
+    void changeLanguageModelConfiguration(const QDBusPendingCall &call);
 
     OrgKdeWorkspaceAssistAssistantInterface *const mInterface;
     QDBusServiceWatcher *const mServiceWatcher;
@@ -120,11 +142,14 @@ private:
     QVariantList mRecentConversations;
     QVariantList mChanges;
     QString mChangesError;
+    QVariantMap mLanguageModelConfiguration;
+    QString mLanguageModelConfigurationError;
     bool mDaemonAvailable = false;
     bool mConversationOpen = false;
     bool mAnswerInProgress = false;
     bool mConfirmationPending = false;
     bool mPopupOpen = false;
+    bool mLanguageModelSettingsOpen = false;
     // Notifications of confirmations, by request
     QHash<QString, QPointer<KNotification>> mNotifications;
 };

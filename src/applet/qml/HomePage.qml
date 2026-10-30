@@ -17,6 +17,7 @@ PlasmaComponents3.ScrollView {
     id: page
 
     signal changesRequested()
+    signal languageModelRequested()
 
     contentWidth: availableWidth
 
@@ -43,6 +44,15 @@ PlasmaComponents3.ScrollView {
                 PlasmaComponents3.ToolTip.visible: hovered
                 onClicked: page.changesRequested()
             }
+
+            PlasmaComponents3.ToolButton {
+                icon.name: "configure"
+                text: i18nc("@action:button", "Language Model")
+                display: PlasmaComponents3.AbstractButton.IconOnly
+                PlasmaComponents3.ToolTip.text: i18n("Configure language model")
+                PlasmaComponents3.ToolTip.visible: hovered
+                onClicked: page.languageModelRequested()
+            }
         }
 
         // Quick diagnostic of scenarios still works without language model
@@ -58,7 +68,7 @@ PlasmaComponents3.ScrollView {
                 Kirigami.Action {
                     icon.name: "configure"
                     text: i18nc("@action:button", "Configure Language Model…")
-                    onTriggered: Plasmoid.showConfigureDialog()
+                    onTriggered: page.languageModelRequested()
                 },
                 Kirigami.Action {
                     icon.name: "internet-services"

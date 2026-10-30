@@ -117,6 +117,11 @@ AssistApplet::AssistApplet(QObject *parent, const KPluginMetaData &data, const Q
         }
     });
     connect(mInterface, &OrgKdeWorkspaceAssistAssistantInterface::changesChanged, this, &AssistApplet::refreshChanges);
+    connect(mInterface, &OrgKdeWorkspaceAssistAssistantInterface::languageModelConfigurationChanged, this, [this]() {
+        if (mLanguageModelSettingsOpen) {
+            refreshLanguageModelConfiguration();
+        }
+    });
     connect(mInterface, &OrgKdeWorkspaceAssistAssistantInterface::conversationError, this, [this](const QString &conversation, const QString &error) {
         if (conversation != mConversationId) {
             return;
@@ -262,6 +267,76 @@ void AssistApplet::setPopupOpen(bool open)
 void AssistApplet::showConfigureDialog()
 {
     mInterface->showConfigureDialog();
+}
+
+QVariantMap AssistApplet::languageModelConfiguration() const
+{
+    return mLanguageModelConfiguration;
+}
+
+QString AssistApplet::languageModelConfigurationError() const
+{
+    return mLanguageModelConfigurationError;
+}
+
+bool AssistApplet::languageModelSettingsOpen() const
+{
+    return mLanguageModelSettingsOpen;
+}
+
+void AssistApplet::setLanguageModelSettingsOpen(bool open)
+{
+    if (mLanguageModelSettingsOpen == open) {
+        return;
+    }
+    mLanguageModelSettingsOpen = open;
+    Q_EMIT languageModelSettingsOpenChanged();
+    if (mLanguageModelSettingsOpen) {
+        mLanguageModelConfigurationError.clear();
+        refreshLanguageModelConfiguration();
+    }
+}
+
+void AssistApplet::setCurrentLanguageModelInstance(const QString &instance)
+{
+    changeLanguageModelConfiguration(mInterface->setCurrentLanguageModelInstance(instance));
+}
+
+void AssistApplet::removeLanguageModelInstance(const QString &instance)
+{
+    changeLanguageModelConfiguration(mInterface->removeLanguageModelInstance(instance));
+}
+
+void AssistApplet::setCurrentLanguageModel(const QString &model)
+{
+    changeLanguageModelConfiguration(mInterface->setCurrentLanguageModel(model));
+}
+
+void AssistApplet::configureLanguageModelInstance(const QString &instance)
+{
+    changeLanguageModelConfiguration(mInterface->configureLanguageModelInstance(instance));
+}
+
+void AssistApplet::refreshLanguageModelConfiguration()
+{
+    // Daemon is started when it's not running
+    onReply<QString>(this, mInterface->languageModelConfiguration(), [this](const QDBusPendingReply<QString> &reply) {
+        if (reply.isError()) {
+            qCWarning(KDE_WORKSPACE_ASSIST_APPLET_LOG) << "Impossible to get language model configuration:" << reply.error().message();
+            return;
+        }
+        mLanguageModelConfiguration = QJsonDocument::fromJson(reply.value().toUtf8()).object().toVariantMap();
+        Q_EMIT languageModelConfigurationChanged();
+    });
+}
+
+void AssistApplet::changeLanguageModelConfiguration(const QDBusPendingCall &call)
+{
+    onReply<QString>(this, call, [this](const QDBusPendingReply<QString> &reply) {
+        mLanguageModelConfigurationError = reply.isError() ? reply.error().message() : reply.value();
+        // Daemon sends languageModelConfigurationChanged when configuration is changed
+        Q_EMIT languageModelConfigurationChanged();
+    });
 }
 
 void AssistApplet::notifyConfirmation(const QString &requestId, const QString &summary, const QString &risk)

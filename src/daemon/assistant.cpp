@@ -336,6 +336,36 @@ void Assistant::showConfigureDialog()
     mConversationManager->showConfigureDialog();
 }
 
+QString Assistant::languageModelConfiguration()
+{
+    restartIdleTimer();
+    return toJson(mConversationManager->languageModelConfiguration());
+}
+
+QString Assistant::setCurrentLanguageModelInstance(const QString &instance)
+{
+    restartIdleTimer();
+    return mConversationManager->setCurrentInstance(instance.toLatin1());
+}
+
+QString Assistant::removeLanguageModelInstance(const QString &instance)
+{
+    restartIdleTimer();
+    return mConversationManager->removeInstance(instance.toLatin1());
+}
+
+QString Assistant::setCurrentLanguageModel(const QString &model)
+{
+    restartIdleTimer();
+    return mConversationManager->setCurrentModel(model);
+}
+
+QString Assistant::configureLanguageModelInstance(const QString &instance)
+{
+    restartIdleTimer();
+    return mConversationManager->configureInstance(instance.toLatin1());
+}
+
 QString Assistant::listScenarios()
 {
     restartIdleTimer();

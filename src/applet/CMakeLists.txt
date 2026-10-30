@@ -37,6 +37,7 @@ plasma_add_applet(org.kde.workspace.assist
         qml/ToolCallCard.qml
         qml/ConfirmationCard.qml
         qml/ChangesPage.qml
+        qml/LanguageModelPage.qml
     CPP_SOURCES
         assistapplet.h
         assistapplet.cpp

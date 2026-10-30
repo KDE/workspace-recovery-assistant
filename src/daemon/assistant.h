@@ -51,6 +51,11 @@ public:
     QString listChanges();
     QString listScenarios();
     void showConfigureDialog();
+    QString languageModelConfiguration();
+    QString setCurrentLanguageModelInstance(const QString &instance);
+    QString removeLanguageModelInstance(const QString &instance);
+    QString setCurrentLanguageModel(const QString &model);
+    QString configureLanguageModelInstance(const QString &instance);
     void startScenario(const QString &conversation, const QString &scenario, const QString &details);
     QString quickDiagnostic(const QString &scenario);
     QString undoChange(const QString &changeId);
@@ -58,6 +63,7 @@ public:
 Q_SIGNALS:
     void statusChanged(const QString &status);
     void conversationsChanged();
+    void languageModelConfigurationChanged();
     void messageChunk(const QString &conversation, const QString &messageId, const QString &text);
     void messageFinished(const QString &conversation, const QString &messageId);
     void toolCallStarted(const QString &conversation, const QString &callId, const QString &tool, const QString &argumentsJson);

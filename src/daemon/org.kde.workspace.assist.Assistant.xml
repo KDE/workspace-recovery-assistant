@@ -67,6 +67,32 @@
     </method>
     <!-- Opens dialog of ktextaddons to choose language model (provider and model) -->
     <method name="showConfigureDialog"/>
+    <!-- JSON object: currentInstance, remoteAllowed (remote language models are allowed), instances (id, name, local, model),
+         models (identifier, name): models of current instance, known when it's loaded (languageModelConfigurationChanged is emitted).
+         Language model is loaded when it was not loaded yet -->
+    <method name="languageModelConfiguration">
+      <arg type="s" direction="out"/>
+    </method>
+    <!-- Following methods return an error, empty on success. They are refused while assistant is answering.
+         Language model is loaded again (languageModelConfigurationChanged is emitted) -->
+    <method name="setCurrentLanguageModelInstance">
+      <arg name="instance" type="s" direction="in"/>
+      <arg type="s" direction="out"/>
+    </method>
+    <method name="removeLanguageModelInstance">
+      <arg name="instance" type="s" direction="in"/>
+      <arg type="s" direction="out"/>
+    </method>
+    <!-- Model of current instance -->
+    <method name="setCurrentLanguageModel">
+      <arg name="model" type="s" direction="in"/>
+      <arg type="s" direction="out"/>
+    </method>
+    <!-- Opens configuration dialog of instance (server URL, options…) -->
+    <method name="configureLanguageModelInstance">
+      <arg name="instance" type="s" direction="in"/>
+      <arg type="s" direction="out"/>
+    </method>
     <!-- JSON array of guided scenarios (prompts of server): name, title, description, icon, diagnosticTools -->
     <method name="listScenarios">
       <arg type="s" direction="out"/>
@@ -87,6 +113,8 @@
       <arg name="status" type="s" direction="out"/>
     </signal>
     <signal name="conversationsChanged"/>
+    <!-- Emitted when instances change and when language model is loaded -->
+    <signal name="languageModelConfigurationChanged"/>
     <!-- text: whole answer received so far -->
     <signal name="messageChunk">
       <arg name="conversation" type="s" direction="out"/>

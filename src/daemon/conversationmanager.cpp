@@ -20,6 +20,7 @@
 #include <TextAutoGenerateText/TextAutoGenerateManager>
 #include <TextAutoGenerateText/TextAutoGenerateMcpToolsManager>
 #include <TextAutoGenerateText/TextAutoGenerateMessagesModel>
+#include <TextAutoGenerateText/TextAutoGenerateTextInstance>
 #include <TextAutoGenerateText/TextAutoGenerateTextInstancesManager>
 #include <TextAutoGenerateText/TextAutoGenerateTextInstancesManagerDialog>
 #include <TextAutoGenerateText/TextAutoGenerateTextPlugin>
@@ -318,7 +319,160 @@ void ConversationManager::showConfigureDialog()
 
 bool ConversationManager::isConfigureDialogVisible() const
 {
-    return mConfigureDialog && mConfigureDialog->isVisible();
+    return mInstanceDialogVisible || (mConfigureDialog && mConfigureDialog->isVisible());
+}
+
+QJsonObject ConversationManager::languageModelConfiguration()
+{
+    ensureManager();
+    // Instances are known when language model is loaded
+    if (mEngineStatus == EngineStatus::NotLoaded) {
+        loadEngine();
+    }
+    const TextAutoGenerateTextInstancesManager *instancesManager = mManager->textAutoGenerateTextInstancesManager();
+
+    QJsonArray instances;
+    const QList<TextAutoGenerateTextInstance *> instanceList = instancesManager->instances();
+    for (const TextAutoGenerateTextInstance *instance : instanceList) {
+        const TextAutoGenerateTextPlugin *plugin = instance->plugin();
+        if (!plugin || !instance->enabled()) {
+            continue;
+        }
+        instances.append(QJsonObject{
+            {u"id"_s, QString::fromLatin1(instance->instanceUuid())},
+            {u"name"_s, plugin->displayName()},
+            {u"local"_s, plugin->isLocalServer()},
+            {u"model"_s, plugin->currentModel()},
+        });
+    }
+
+    QJsonArray models;
+    if (const TextAutoGenerateTextPlugin *plugin = mManager->textAutoGeneratePlugin(); plugin && plugin->ready()) {
+        const QList<TextAutoGenerateTextPlugin::ModelInfoNameAndIdentifier> modelList = plugin->models();
+        for (const TextAutoGenerateTextPlugin::ModelInfoNameAndIdentifier &model : modelList) {
+            // Embedding models can't answer messages
+            if (!model.isValid() || !model.chat) {
+                continue;
+            }
+            models.append(QJsonObject{
+                {u"identifier"_s, model.identifier},
+                {u"name"_s, model.modelName},
+            });
+        }
+    }
+
+    return QJsonObject{
+        {u"currentInstance"_s, QString::fromLatin1(instancesManager->currentInstance())},
+        {u"remoteAllowed"_s, remoteLanguageModelAllowed()},
+        {u"instances"_s, instances},
+        {u"models"_s, models},
+    };
+}
+
+QString ConversationManager::removeInstance(const QByteArray &instance)
+{
+    ensureManager();
+    if (const QString error = instancesError(); !error.isEmpty()) {
+        return error;
+    }
+    if (!findInstance(instance)) {
+        return i18n("Unknown language model.");
+    }
+    mManager->textAutoGenerateTextInstancesManager()->deleteInstance(instance);
+    reloadEngine();
+    return {};
+}
+
+QString ConversationManager::setCurrentInstance(const QByteArray &instance)
+{
+    ensureManager();
+    if (const QString error = instancesError(); !error.isEmpty()) {
+        return error;
+    }
+    if (!findInstance(instance)) {
+        return i18n("Unknown language model.");
+    }
+    mManager->textAutoGenerateTextInstancesManager()->setCurrentinstance(instance);
+    reloadEngine();
+    return {};
+}
+
+QString ConversationManager::setCurrentModel(const QString &model)
+{
+    ensureManager();
+    if (const QString error = instancesError(); !error.isEmpty()) {
+        return error;
+    }
+    TextAutoGenerateTextPlugin *plugin = mManager->textAutoGeneratePlugin();
+    if (!plugin) {
+        return i18n("No language model is configured.");
+    }
+    const QList<TextAutoGenerateTextPlugin::ModelInfoNameAndIdentifier> modelList = plugin->models();
+    if (std::ranges::none_of(modelList, [&model](const TextAutoGenerateTextPlugin::ModelInfoNameAndIdentifier &info) noexcept {
+            return info.identifier == model;
+        })) {
+        return i18n("Model \"%1\" is not installed.", model);
+    }
+    plugin->setCurrentModel(model);
+    reloadEngine();
+    return {};
+}
+
+QString ConversationManager::configureInstance(const QByteArray &instance)
+{
+    ensureManager();
+    if (const QString error = instancesError(); !error.isEmpty()) {
+        return error;
+    }
+    const TextAutoGenerateTextInstance *textInstance = findInstance(instance);
+    if (!textInstance || !textInstance->plugin()) {
+        return i18n("Unknown language model.");
+    }
+    // Dialog is modal: D-Bus caller receives its answer first
+    QTimer::singleShot(0, this, [this, plugin = QPointer<TextAutoGenerateTextPlugin>(textInstance->plugin())]() {
+        if (!plugin || mInstanceDialogVisible) {
+            return;
+        }
+        mInstanceDialogVisible = true;
+        plugin->showConfigureDialog(nullptr);
+        mInstanceDialogVisible = false;
+        // Server URL can have changed
+        if (plugin) {
+            reloadEngine();
+        }
+    });
+    return {};
+}
+
+QString ConversationManager::instancesError() const
+{
+    if (hasConversationInProgress()) {
+        return i18n("Language model can't be changed while assistant is answering.");
+    }
+    if (isConfigureDialogVisible()) {
+        return i18n("Language model is being configured in another window.");
+    }
+    return {};
+}
+
+void ConversationManager::reloadEngine()
+{
+    mManager->textAutoGenerateTextInstancesManager()->saveInstances();
+    if (mEngineStatus == EngineStatus::Loading) {
+        mEngineTimer.stop();
+        disconnect(mManager, &TextAutoGenerateManager::pluginsInitializedDone, this, &ConversationManager::slotEngineLoaded);
+    }
+    loadEngine();
+    Q_EMIT languageModelConfigurationChanged();
+}
+
+TextAutoGenerateTextInstance *ConversationManager::findInstance(const QByteArray &instance) const
+{
+    const QList<TextAutoGenerateTextInstance *> instanceList = mManager->textAutoGenerateTextInstancesManager()->instances();
+    const auto it = std::ranges::find_if(instanceList, [&instance](const TextAutoGenerateTextInstance *textInstance) noexcept {
+        return textInstance->instanceUuid() == instance;
+    });
+    return it == instanceList.cend() ? nullptr : *it;
 }
 
 QByteArray ConversationManager::newConversation()

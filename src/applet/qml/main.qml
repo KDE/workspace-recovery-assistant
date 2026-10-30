@@ -26,6 +26,8 @@ PlasmoidItem {
 
     // Changes page is shown on home page
     property bool showChanges: false
+    // Settings of language model are shown on home page
+    property bool showLanguageModel: false
 
     toolTipMainText: i18n("KDE Workspace Assist")
     toolTipSubText: Plasmoid.answerInProgress ? i18n("Assistant is answering…") : i18n("Diagnose and fix common problems")
@@ -51,6 +53,9 @@ PlasmoidItem {
                 if (Plasmoid.conversationOpen) {
                     return conversationPage;
                 }
+                if (root.showLanguageModel) {
+                    return languageModelPage;
+                }
                 return root.showChanges ? changesPage : homePage;
             }
         }
@@ -59,6 +64,14 @@ PlasmoidItem {
             id: homePage
             HomePage {
                 onChangesRequested: root.showChanges = true
+                onLanguageModelRequested: root.showLanguageModel = true
+            }
+        }
+
+        Component {
+            id: languageModelPage
+            LanguageModelPage {
+                onCloseRequested: root.showLanguageModel = false
             }
         }
 

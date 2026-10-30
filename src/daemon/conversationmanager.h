@@ -8,6 +8,7 @@
 #include <QDialog>
 #include <QHash>
 #include <QJsonArray>
+#include <QJsonObject>
 #include <QObject>
 #include <QPointer>
 #include <QSet>
@@ -19,6 +20,7 @@ namespace TextAutoGenerateText
 {
 class TextAutoGenerateManager;
 class TextAutoGenerateMessagesModel;
+class TextAutoGenerateTextInstance;
 }
 
 // Conversations with language model, which uses tools of troubleshooter server.
@@ -76,6 +78,18 @@ public:
     void showConfigureDialog();
     [[nodiscard]] bool isConfigureDialogVisible() const;
 
+    // JSON object: currentInstance, remoteAllowed, instances (id, name, local, model),
+    // models (identifier, name): models of current instance, known when it's loaded.
+    // Instances are added in dialog of ktextaddons (showConfigureDialog())
+    [[nodiscard]] QJsonObject languageModelConfiguration();
+    // Following methods return an error, empty on success
+    [[nodiscard]] QString removeInstance(const QByteArray &instance);
+    [[nodiscard]] QString setCurrentInstance(const QByteArray &instance);
+    // Model of current instance
+    [[nodiscard]] QString setCurrentModel(const QString &model);
+    // Opens configuration dialog of plugin of \a instance (server URL, options…)
+    [[nodiscard]] QString configureInstance(const QByteArray &instance);
+
     // Language models which send data to a remote server are refused unless allowed in kde-workspace-assistrc
     [[nodiscard]] static bool remoteLanguageModelAllowed();
 
@@ -88,6 +102,7 @@ Q_SIGNALS:
     void toolCallStarted(const QByteArray &conversation, const QString &callId, const QString &tool, const QString &argumentsJson);
     void toolCallFinished(const QByteArray &conversation, const QString &callId, const QString &result, bool isError);
     void errorOccurred(const QByteArray &conversation, const QString &error);
+    void languageModelConfigurationChanged();
 
 private:
     struct PendingMessage {
@@ -102,6 +117,11 @@ private:
     // Error when no model can be used (known when language model is initialized)
     [[nodiscard]] QString modelError() const;
     void setEngineStatus(EngineStatus status, const QString &errorString = {});
+    // Instances can't be changed while language model answers
+    [[nodiscard]] QString instancesError() const;
+    // Saves instances and loads them again: models of current instance are fetched
+    void reloadEngine();
+    [[nodiscard]] TextAutoGenerateText::TextAutoGenerateTextInstance *findInstance(const QByteArray &instance) const;
     void send(const PendingMessage &message);
     void watchConversation(const QByteArray &conversation);
     void slotMessageChanged(const QByteArray &conversation, const QByteArray &messageId);
@@ -112,6 +132,8 @@ private:
 
     TextAutoGenerateText::TextAutoGenerateManager *mManager = nullptr;
     QPointer<QDialog> mConfigureDialog;
+    // Configuration dialog of a plugin is modal (exec())
+    bool mInstanceDialogVisible = false;
     QTimer mEngineTimer;
     QList<PendingMessage> mPendingMessages;
     QSet<QByteArray> mWatchedConversations;
