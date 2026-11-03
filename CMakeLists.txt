@@ -115,8 +115,7 @@ set_package_properties(
             OPTIONAL
 )
 
-set(KTEXTADDONS_WITH_MCPPROTOCOL_VERSION "2.2.60")
-set(KTEXTADDONS_MIN_VERSION ${KTEXTADDONS_WITH_MCPPROTOCOL_VERSION})
+set(KTEXTADDONS_MIN_VERSION "2.2.61")
 set(PLASMA_MIN_VERSION "6.5.0")
 
 find_package(
@@ -177,7 +176,7 @@ set_package_properties(
             "Required to diagnose display problems"
 )
 
-find_package(KF6TextAutoGenerateTextMcpProtocolCore ${KTEXTADDONS_WITH_MCPPROTOCOL_VERSION} CONFIG)
+find_package(KF6TextAutoGenerateTextMcpProtocolCore ${KTEXTADDONS_MIN_VERSION} CONFIG)
 set_package_properties(
     KF6TextAutoGenerateTextMcpProtocolCore
     PROPERTIES

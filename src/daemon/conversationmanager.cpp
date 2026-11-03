@@ -16,7 +16,6 @@
 #include <QJsonObject>
 #include <QMetaEnum>
 #include <TextAutoGenerateText/TextAutoGenerateChatsModel>
-#include <TextAutoGenerateText/TextAutoGenerateLocalDatabaseManager>
 #include <TextAutoGenerateText/TextAutoGenerateManager>
 #include <TextAutoGenerateText/TextAutoGenerateMcpToolsManager>
 #include <TextAutoGenerateText/TextAutoGenerateMessagesModel>
@@ -147,8 +146,8 @@ void ConversationManager::ensureManager()
     }
     mManager = new TextAutoGenerateManager(this);
     mManager->setSystemPrompt(systemPrompt());
-    // Don't use loadHistory(): it creates an empty chat
-    mManager->textAutoGenerateChatsModel()->setChats(mManager->databaseManager()->loadChats());
+    // Conversations are created by clients: don't create an empty chat
+    mManager->loadHistory(TextAutoGenerateManager::EmptyHistory::KeepEmpty);
 
     // Server is only known by daemon: it's not saved in configuration of MCP servers
     mManager->textAutoGenerateTextMcpServerManager()->mcpServerModel()->addMcpServer(TroubleshooterClient::server());
@@ -478,19 +477,13 @@ TextAutoGenerateTextInstance *ConversationManager::findInstance(const QByteArray
 QByteArray ConversationManager::newConversation()
 {
     ensureManager();
-    const QList<QByteArray> previousConversations = mManager->textAutoGenerateChatsModel()->chatsId();
-    // New chat becomes current chat only when language model is initialized: look for it in chats
-    mManager->createNewChat({}, TextAutoGenerateChat::Persistence::Persisted);
-    const QList<QByteArray> conversations = mManager->textAutoGenerateChatsModel()->chatsId();
-    const auto it = std::ranges::find_if(conversations, [&previousConversations](const QByteArray &conversation) noexcept {
-        return !previousConversations.contains(conversation);
-    });
-    if (it == conversations.cend()) {
+    const QByteArray conversation = mManager->createNewChat({}, TextAutoGenerateChat::Persistence::Persisted);
+    if (conversation.isEmpty()) {
         qCWarning(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Impossible to create conversation";
         return {};
     }
     Q_EMIT conversationsChanged();
-    return *it;
+    return conversation;
 }
 
 QList<ConversationManager::Conversation> ConversationManager::conversations()
@@ -650,11 +643,7 @@ bool ConversationManager::cancel(const QByteArray &conversation)
         mConversationsInProgress.remove(conversation);
         return true;
     }
-    TextAutoGenerateMessagesModel *model = messagesModel(conversation);
-    if (!model) {
-        return false;
-    }
-    return mManager->cancelRequest(conversation, model->indexForUuid(model->lastMessageUuid()));
+    return mManager->cancelRequest(conversation);
 }
 
 bool ConversationManager::hasConversationInProgress() const
