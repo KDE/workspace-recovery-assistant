@@ -127,6 +127,9 @@ private:
     void slotMessageChanged(const QByteArray &conversation, const QByteArray &messageId);
     void slotConversationInProgressChanged(const QByteArray &conversation, bool inProgress);
     void setTitleIfEmpty(const QByteArray &conversation, const QString &text);
+    // Conversation whose answer leads to a request (confirmation, elicitation) of \a chatId given by ktextaddons.
+    // Empty when it's unknown: request must be refused, any D-Bus client could answer it
+    [[nodiscard]] QByteArray requestConversation(const QByteArray &chatId) const;
     [[nodiscard]] QString toolName(const QString &exposedName) const;
     [[nodiscard]] TextAutoGenerateText::TextAutoGenerateMessagesModel *messagesModel(const QByteArray &conversation);
 

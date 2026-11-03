@@ -115,7 +115,7 @@ set_package_properties(
             OPTIONAL
 )
 
-set(KTEXTADDONS_MIN_VERSION "2.2.62")
+set(KTEXTADDONS_MIN_VERSION "2.2.63")
 set(PLASMA_MIN_VERSION "6.5.0")
 
 find_package(

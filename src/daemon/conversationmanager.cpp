@@ -155,13 +155,12 @@ void ConversationManager::ensureManager()
     mManager->textAutoGenerateMcpToolsManager()->setConfirmationHandler(
         [this](const TextAutoGenerateMcpToolsManager::ToolConfirmationInfo &info,
                const std::function<void(TextAutoGenerateMcpToolsManager::ToolConfirmation)> &answer) {
-            if (!mConfirmationManager) {
+            const QByteArray conversation = requestConversation(info.chatId);
+            if (!mConfirmationManager || conversation.isEmpty()) {
                 qCWarning(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Refuse tool which modifies system:" << info.tool.name;
                 answer(TextAutoGenerateMcpToolsManager::ToolConfirmation::Deny);
                 return;
             }
-            // Handler doesn't know conversation: it's the one which waits for an answer
-            const QByteArray conversation = mConversationsInProgress.isEmpty() ? QByteArray() : *mConversationsInProgress.cbegin();
             const ConfirmationManager::Request request{
                 .tool = info.tool.name,
                 .title = info.tool.displayName.isEmpty() ? info.tool.name : info.tool.displayName,
@@ -188,12 +187,18 @@ void ConversationManager::ensureManager()
                 answer(elicitResult(false));
                 return;
             }
+            const QByteArray conversation = requestConversation(info.chatId);
+            if (conversation.isEmpty()) {
+                // Change is reverted by server
+                qCWarning(KDE_WORKSPACE_ASSIST_DAEMON_LOG) << "Unknown conversation of elicitation from" << info.serverName;
+                answer(elicitResult(false));
+                return;
+            }
             qint64 seconds = defaultKeepSeconds;
             if (const auto meta = form->meta(); meta) {
                 seconds = meta->additionalProperties().value("org.kde/timeoutSeconds"_L1).toInteger(defaultKeepSeconds);
             }
             seconds = std::clamp<qint64>(seconds, 1, maximumKeepSeconds);
-            const QByteArray conversation = mConversationsInProgress.isEmpty() ? QByteArray() : *mConversationsInProgress.cbegin();
             const ConfirmationManager::Request request{
                 .tool = {},
                 .title = form->message(),
@@ -733,6 +738,15 @@ void ConversationManager::slotConversationInProgressChanged(const QByteArray &co
     // Last chunk can be received after progress status
     slotMessageChanged(conversation, messageId);
     Q_EMIT messageFinished(conversation, messageId);
+}
+
+QByteArray ConversationManager::requestConversation(const QByteArray &chatId) const
+{
+    if (!chatId.isEmpty()) {
+        return mConversationsInProgress.contains(chatId) ? chatId : QByteArray();
+    }
+    // ktextaddons doesn't know chat when tools of server are called for several chats
+    return mConversationsInProgress.size() == 1 ? *mConversationsInProgress.cbegin() : QByteArray();
 }
 
 QString ConversationManager::toolName(const QString &exposedName) const
