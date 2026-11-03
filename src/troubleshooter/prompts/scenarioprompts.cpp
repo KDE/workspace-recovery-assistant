@@ -121,6 +121,21 @@ QList<ScenarioPrompts::Scenario> ScenarioPrompts::scenarios()
             .diagnosticTools = {u"list_recent_crashes"_s},
         },
         {
+            .name = u"desktop_problem"_s,
+            .title = i18nc("@title scenario", "Desktop or Panel"),
+            .description = u"Diagnose a frozen or missing panel or desktop, missing window effects or a slow desktop"_s,
+            .iconName = u"preferences-desktop"_s,
+            .request = u"My desktop or panel does not work correctly."_s,
+            .steps = {u"get_desktop_status: Plasma services, their restarts after crashes, and KWin compositor"_s,
+                      u"list_recent_crashes: when plasmashell or kwin crashed"_s,
+                      u"read_journal with unit of the failing service: recent errors"_s},
+            .fixes = {u"restart_plasmashell when panels or desktop are frozen or missing (explain that applets are closed during restart)"_s,
+                      u"When OpenGL compositing is disabled after a crash: explain how to enable it again in System Settings > Display & Monitor "
+                      "> Compositor (X11), or update the graphic driver"_s,
+                      u"prepare_bug_report with pid of the crash when plasmashell or kwin crashes often"_s},
+            .diagnosticTools = {u"get_desktop_status"_s, u"list_recent_crashes"_s},
+        },
+        {
             .name = u"system_report"_s,
             .title = i18nc("@title scenario", "System Report"),
             .description = u"Summarize the system: versions, hardware, disks"_s,

@@ -33,6 +33,7 @@ const QList<ReportTool> &reportTools()
         {u"get_system_info"_s, u"System"_s},
         {u"get_disk_usage"_s, u"Disks"_s},
         {u"list_outputs"_s, u"Screens"_s},
+        {u"get_desktop_status"_s, u"Desktop"_s},
         {u"list_audio_devices"_s, u"Audio Devices"_s},
         {u"list_audio_cards"_s, u"Audio Cards"_s},
         {u"get_network_status"_s, u"Network"_s},
@@ -111,7 +112,7 @@ void ReportModule::registerTools(McpProtocolServerProtocolManager *manager)
         manager,
         ToolHelpers::createTool(u"get_system_report"_s,
                                 i18nc("@title tool", "System Report"),
-                                u"Generate a Markdown report about system, disks, screens, audio, network, power and recent crashes, with "
+                                u"Generate a Markdown report about system, disks, screens, desktop, audio, network, power and recent crashes, with "
                                 "personal data masked. Use it when user wants to attach system information to a bug report, not to diagnose "
                                 "a problem (use specific tools instead: the report is long)."_s,
                                 ToolHelpers::ToolKind::Diagnostic,

@@ -294,7 +294,7 @@ void TroubleshooterServerTest::shouldProvideScenarios()
         // Used without language model: tools exist and are read only
         QVERIFY(!prompt.value("_meta"_L1).toObject().value("org.kde/diagnosticTools"_L1).toArray().isEmpty());
     }
-    for (const QString &scenario : {u"no_sound"_s, u"external_display"_s, u"network_problem"_s, u"no_sleep"_s, u"app_crash"_s}) {
+    for (const QString &scenario : {u"no_sound"_s, u"external_display"_s, u"network_problem"_s, u"no_sleep"_s, u"app_crash"_s, u"desktop_problem"_s}) {
         QVERIFY2(names.contains(scenario), qPrintable(scenario));
     }
 

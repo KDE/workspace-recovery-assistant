@@ -1,7 +1,8 @@
 # KDE Workspace Assist
 
 Assistant which helps to diagnose and fix common problems on KDE Plasma desktop
-(no sound, external display, network, sleep, crashing applications).
+(no sound, external display, network, sleep, crashing applications, frozen
+desktop or panel).
 
 ## Components
 

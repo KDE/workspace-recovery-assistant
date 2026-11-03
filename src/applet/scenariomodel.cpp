@@ -46,6 +46,12 @@ ScenarioModel::ScenarioModel(QObject *parent)
               .description = {},
           },
           {
+              .identifier = u"desktop_problem"_s,
+              .title = i18nc("@action:button scenario", "Desktop or Panel"),
+              .iconName = u"preferences-desktop"_s,
+              .description = {},
+          },
+          {
               .identifier = u"system_report"_s,
               .title = i18nc("@action:button scenario", "System Report"),
               .iconName = u"document-properties"_s,

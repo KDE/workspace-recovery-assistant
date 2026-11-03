@@ -19,7 +19,7 @@ public:
     enum class Command : uint8_t {
         Coredumpctl,
         Journalctl,
-        // Only to restart services of user session
+        // Only for services of user session (show, restart)
         Systemctl,
     };
     // \a output is standard output, \a error is empty when command succeeded

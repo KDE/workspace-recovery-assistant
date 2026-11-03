@@ -49,6 +49,8 @@ target_sources(
         modules/powermodule.cpp
         modules/crashmodule.h
         modules/crashmodule.cpp
+        modules/desktopmodule.h
+        modules/desktopmodule.cpp
         modules/logmodule.h
         modules/logmodule.cpp
         modules/reportmodule.h
@@ -92,12 +94,7 @@ target_link_libraries(
         KF6::Screen
 )
 
-add_executable(
-    kde-workspace-assist-troubleshooter
-    main.cpp
-    modules/desktopmodule.h
-    modules/desktopmodule.cpp
-)
+add_executable(kde-workspace-assist-troubleshooter main.cpp)
 target_link_libraries(
     kde-workspace-assist-troubleshooter
     kdeworkspaceassisttroubleshooter

@@ -93,7 +93,8 @@ page of the applet settings.
 <para>
 The home page lists common problems: <guilabel>No Sound</guilabel>, <guilabel>External Screen</guilabel>,
 <guilabel>Internet or Wi-Fi</guilabel>, <guilabel>Computer Does Not Sleep</guilabel>,
-<guilabel>Application Crashes</guilabel> and <guilabel>System Report</guilabel>. Click one of them to
+<guilabel>Application Crashes</guilabel>, <guilabel>Desktop or Panel</guilabel> and
+<guilabel>System Report</guilabel>. Click one of them to
 start a conversation: the assistant first runs the diagnostic tools of the scenario, then explains
 the cause and proposes a fix.
 </para>

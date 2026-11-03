@@ -18,6 +18,7 @@
 #include "modules/audiomodule.h"
 #include "modules/bugreportmodule.h"
 #include "modules/crashmodule.h"
+#include "modules/desktopmodule.h"
 #include "modules/displayactions.h"
 #include "modules/displaymodule.h"
 #include "modules/logmodule.h"
@@ -65,6 +66,7 @@ TroubleshooterServer::TroubleshooterServer(QObject *parent)
     NetworkModule::registerTools(this, mNetworkBackend.get());
     PowerModule::registerTools(this, mPowerBackend.get());
     CrashModule::registerTools(this, mCommandRunner.get());
+    DesktopModule::registerTools(this, mCommandRunner.get());
     LogModule::registerTools(this, mCommandRunner.get());
     // Use tools above
     ReportModule::registerTools(this);
