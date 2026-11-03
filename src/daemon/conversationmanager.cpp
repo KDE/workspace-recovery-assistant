@@ -342,6 +342,9 @@ QJsonObject ConversationManager::languageModelConfiguration()
         if (!plugin || !instance->enabled()) {
             continue;
         }
+        if (!plugin->isLocalServer()) {
+            continue;
+        }
         instances.append(QJsonObject{
             {u"id"_s, QString::fromLatin1(instance->instanceUuid())},
             {u"name"_s, plugin->displayName()},
