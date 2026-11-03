@@ -13,6 +13,7 @@
 #include <KLocalizedString>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerProtocolManager>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerTool>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerToolArguments>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerToolCall>
 
 using namespace Qt::Literals::StringLiterals;
@@ -31,7 +32,7 @@ Action SystemActions::wifiAction(NetworkBackend *backend)
             },
         .targetState =
             [](const QJsonObject &arguments, const QJsonObject &, QString *error) {
-                const std::optional<bool> enabled = ToolHelpers::booleanArgument(arguments.value("enabled"_L1));
+                const std::optional<bool> enabled = McpProtocolServerToolArguments::boolean(arguments.value("enabled"_L1));
                 if (!enabled) {
                     *error = u"enabled must be true or false"_s;
                     return QJsonObject();

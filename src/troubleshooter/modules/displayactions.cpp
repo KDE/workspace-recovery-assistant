@@ -11,6 +11,7 @@
 #include <QRegularExpression>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerProtocolManager>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerTool>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerToolArguments>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateTextMcpProtocolCore;
@@ -168,7 +169,7 @@ QJsonObject outputTargetState(const QList<DisplayOutput> &outputs, const QJsonOb
     }
     std::optional<bool> enabled;
     if (hasArgument(arguments, "enabled"_L1)) {
-        enabled = ToolHelpers::booleanArgument(arguments.value("enabled"_L1));
+        enabled = McpProtocolServerToolArguments::boolean(arguments.value("enabled"_L1));
         if (!enabled) {
             *error = u"enabled must be true or false"_s;
             return {};
@@ -208,7 +209,7 @@ QJsonObject outputTargetState(const QList<DisplayOutput> &outputs, const QJsonOb
         }
         std::optional<double> refreshRate;
         if (hasArgument(arguments, "refresh_rate"_L1)) {
-            refreshRate = ToolHelpers::numberArgument(arguments.value("refresh_rate"_L1));
+            refreshRate = McpProtocolServerToolArguments::number(arguments.value("refresh_rate"_L1));
             if (!refreshRate || *refreshRate <= 0) {
                 *error = u"refresh_rate must be a number of Hz, e.g. 60"_s;
                 return {};
@@ -221,7 +222,7 @@ QJsonObject outputTargetState(const QList<DisplayOutput> &outputs, const QJsonOb
         target.insert(u"mode"_s, modeId);
     }
     if (hasArgument(arguments, "scale"_L1)) {
-        const std::optional<double> scale = ToolHelpers::numberArgument(arguments.value("scale"_L1));
+        const std::optional<double> scale = McpProtocolServerToolArguments::number(arguments.value("scale"_L1));
         if (!scale || *scale < minimumScale || *scale > maximumScale) {
             *error = u"scale must be between %1 and %2, e.g. 1.25 for 125%"_s.arg(minimumScale).arg(maximumScale);
             return {};
@@ -231,7 +232,7 @@ QJsonObject outputTargetState(const QList<DisplayOutput> &outputs, const QJsonOb
     }
     for (const QLatin1StringView coordinate : {"x"_L1, "y"_L1}) {
         if (hasArgument(arguments, coordinate)) {
-            const std::optional<qint64> value = ToolHelpers::integerArgument(arguments.value(coordinate));
+            const std::optional<qint64> value = McpProtocolServerToolArguments::integer(arguments.value(coordinate));
             if (!value) {
                 *error = u"%1 must be an integer"_s.arg(coordinate);
                 return {};

@@ -10,6 +10,7 @@
 #include <KLocalizedString>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerProtocolManager>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerTool>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerToolArguments>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateTextMcpProtocolCore;
@@ -150,7 +151,7 @@ Action volumeAction(AudioBackend *backend)
                                }),
         .targetState =
             [](const QJsonObject &arguments, const QJsonObject &current, QString *error) {
-                const int volume = static_cast<int>(ToolHelpers::integerArgument(arguments.value("volume_percent"_L1)).value_or(-1));
+                const int volume = static_cast<int>(McpProtocolServerToolArguments::integer(arguments.value("volume_percent"_L1)).value_or(-1));
                 if (volume < 0 || volume > maximumVolumePercent) {
                     *error = u"volume_percent must be between 0 and %1"_s.arg(maximumVolumePercent);
                     return QJsonObject();
@@ -190,7 +191,7 @@ Action muteAction(AudioBackend *backend)
                                }),
         .targetState =
             [](const QJsonObject &arguments, const QJsonObject &current, QString *error) {
-                const std::optional<bool> muted = ToolHelpers::booleanArgument(arguments.value("muted"_L1));
+                const std::optional<bool> muted = McpProtocolServerToolArguments::boolean(arguments.value("muted"_L1));
                 if (!muted) {
                     *error = u"muted must be true or false"_s;
                     return QJsonObject();
@@ -270,7 +271,7 @@ Action moveStreamAction(AudioBackend *backend)
         .readState = readState(backend,
                                cache,
                                [](const AudioState &state, const QJsonObject &arguments, QString *error) {
-                                   const qint64 index = ToolHelpers::integerArgument(arguments.value("stream"_L1)).value_or(-1);
+                                   const qint64 index = McpProtocolServerToolArguments::integer(arguments.value("stream"_L1)).value_or(-1);
                                    for (const AudioStream &stream : state.streams) {
                                        if (static_cast<qint64>(stream.index) == index) {
                                            return QJsonObject{{u"stream"_s, index}, {u"device"_s, stream.device}};

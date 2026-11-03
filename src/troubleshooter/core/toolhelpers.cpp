@@ -80,31 +80,31 @@ McpProtocolTool ToolHelpers::createTool(const QString &name,
                                         const QStringList &required,
                                         bool openWorld)
 {
-    McpProtocolTool tool = McpProtocolServerTool::createTool(name, description, properties, required);
-    tool.setTitle(title);
-
-    // Missing annotations are considered as destructive by client: always set them
-    McpProtocolToolAnnotations annotations;
-    annotations.setTitle(title);
-    annotations.setOpenWorldHint(openWorld);
+    McpProtocolServerTool::ToolKind serverKind = McpProtocolServerTool::ToolKind::ReadOnly;
     switch (kind) {
     case ToolKind::Diagnostic:
-        annotations.setReadOnlyHint(true);
+        serverKind = McpProtocolServerTool::ToolKind::ReadOnly;
         break;
     case ToolKind::ReversibleAction:
-        annotations.setReadOnlyHint(false);
-        annotations.setDestructiveHint(false);
-        annotations.setIdempotentHint(true);
+        serverKind = McpProtocolServerTool::ToolKind::Modify;
         break;
     case ToolKind::DestructiveAction:
-        annotations.setReadOnlyHint(false);
-        annotations.setDestructiveHint(true);
+        serverKind = McpProtocolServerTool::ToolKind::Destructive;
         break;
+    }
+    McpProtocolTool tool = McpProtocolServerTool::createTool(name, title, description, serverKind, properties, required);
+
+    McpProtocolToolAnnotations annotations = tool.annotations().value();
+    annotations.setTitle(title);
+    annotations.setOpenWorldHint(openWorld);
+    // Action can be applied again with same arguments (and it can be undone)
+    if (kind == ToolKind::ReversibleAction) {
+        annotations.setIdempotentHint(true);
     }
     tool.setAnnotations(annotations);
 
     McpProtocolMeta meta;
-    meta.setMeta(QMap<QString, QJsonValue>{{McpProtocolCommonUtils::metaGroupName(), group.name}, {McpProtocolCommonUtils::metaGroupTitle(), group.title}});
+    McpProtocolCommonUtils::addToolMeta(meta, group.name, group.title);
     tool.setMeta(meta);
     return tool;
 }
@@ -136,47 +136,6 @@ void ToolHelpers::callTool(McpProtocolServerProtocolManager *manager,
         callback(errorResult(message));
     });
     handler(call);
-}
-
-std::optional<qint64> ToolHelpers::integerArgument(const QJsonValue &value)
-{
-    if (value.isDouble()) {
-        return value.toInteger();
-    }
-    if (value.isString()) {
-        bool ok = false;
-        const qint64 result = value.toString().trimmed().toLongLong(&ok);
-        if (ok) {
-            return result;
-        }
-    }
-    return std::nullopt;
-}
-
-std::optional<double> ToolHelpers::numberArgument(const QJsonValue &value)
-{
-    if (value.isDouble()) {
-        return value.toDouble();
-    }
-    if (value.isString()) {
-        bool ok = false;
-        const double result = value.toString().trimmed().toDouble(&ok);
-        if (ok) {
-            return result;
-        }
-    }
-    return std::nullopt;
-}
-
-std::optional<bool> ToolHelpers::booleanArgument(const QJsonValue &value)
-{
-    if (value.isBool()) {
-        return value.toBool();
-    }
-    if (const QString text = value.toString().trimmed().toLower(); text == "true"_L1 || text == "false"_L1) {
-        return text == "true"_L1;
-    }
-    return std::nullopt;
 }
 
 void ToolHelpers::finishWithError(McpProtocolServerToolCall *call, const QString &message)

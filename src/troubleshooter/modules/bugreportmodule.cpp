@@ -13,6 +13,7 @@
 #include <QJsonArray>
 #include <QRegularExpression>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerProtocolManager>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerToolArguments>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerToolCall>
 
 using namespace Qt::Literals::StringLiterals;
@@ -111,7 +112,7 @@ void BugReportModule::registerTools(McpProtocolServerProtocolManager *manager)
         [manager](McpProtocolServerToolCall *call) {
             auto request = std::make_shared<ReportRequest>();
             request->data.description = PrivacyFilter::instance()->restore(call->arguments().value(u"description"_s)).toString();
-            request->pid = ToolHelpers::integerArgument(call->arguments().value(u"pid"_s)).value_or(-1);
+            request->pid = McpProtocolServerToolArguments::integer(call->arguments().value(u"pid"_s)).value_or(-1);
 
             const auto finish = [call, request]() {
                 // Results of tools are filtered, description written by user is filtered too
