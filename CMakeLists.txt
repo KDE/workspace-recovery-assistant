@@ -237,6 +237,11 @@ if(WARNINGS_AS_ERRORS)
     add_compile_options(-Wno-error=deprecated-declarations)
 endif()
 
+if(ECM_VERSION VERSION_GREATER_EQUAL "6.33.0")
+    add_definitions(-DQT_LEAN_HEADERS=2)
+endif()
+add_definitions(-DQT_NO_JAVA_STYLE_ITERATORS)
+
 add_subdirectory(src)
 
 file(

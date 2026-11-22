@@ -9,6 +9,7 @@
 #include <QAbstractListModel>
 #include <QHash>
 #include <QPointer>
+#include <QVariantMap>
 #include <functional>
 
 class ConversationModel;
