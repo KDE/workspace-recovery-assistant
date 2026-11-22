@@ -4,8 +4,8 @@ cmake_minimum_required(VERSION 3.29.0)
 set(KDE_WORKSPACE_ASSIST_VERSION "0.3.0")
 project(kde-workspace-assist VERSION ${KDE_WORKSPACE_ASSIST_VERSION})
 
-if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    message(FATAL_ERROR "kde-workspace-assist only supports Linux for the moment.")
+if(NOT CMAKE_SYSTEM_NAME MATCHES "Linux|FreeBSD")
+    message(FATAL_ERROR "kde-workspace-assist only supports Linux and FreeBSD for the moment.")
 endif()
 
 # TODO: update it in each release version
