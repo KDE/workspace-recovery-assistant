@@ -23,6 +23,7 @@
 #include <TextAutoGenerateText/TextAutoGenerateTextInstancesManager>
 #include <TextAutoGenerateText/TextAutoGenerateTextInstancesManagerDialog>
 #include <TextAutoGenerateText/TextAutoGenerateTextPlugin>
+#include <TextAutoGenerateText/TextAutoGenerateTextPluginConfigure>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequestFormParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequestURLParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitResult>
@@ -441,11 +442,13 @@ QString ConversationManager::configureInstance(const QByteArray &instance)
             return;
         }
         mInstanceDialogVisible = true;
-        plugin->showConfigureDialog(nullptr);
-        mInstanceDialogVisible = false;
-        // Server URL can have changed
-        if (plugin) {
-            reloadEngine();
+        if (auto configureDialog = qobject_cast<TextAutoGenerateText::TextAutoGenerateTextPluginConfigure *>(plugin); configureDialog) {
+            configureDialog->showConfigureDialog(nullptr);
+            mInstanceDialogVisible = false;
+            // Server URL can have changed
+            if (plugin) {
+                reloadEngine();
+            }
         }
     });
     return {};
