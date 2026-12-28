@@ -1,0 +1,683 @@
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the workspace-recovery-assistant package.
+#
+# SPDX-FileCopyrightText: 2026 Yuri Chornoivan <yurchor@ukr.net>
+msgid ""
+msgstr ""
+"Project-Id-Version: workspace-recovery-assistant\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-27 01:07+0000\n"
+"PO-Revision-Date: 2026-12-27 21:24+0200\n"
+"Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
+"Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
+"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Lokalize 25.12.1\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Юрій Чорноіван"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "yurchor@ukr.net"
+
+#: daemon/assistant.cpp:62
+#, kde-format
+msgid ""
+"The assistant wanted to use \"%1\", but actions are disabled in settings."
+msgstr ""
+"Помічнику потрібно скористатися «%1», але дії було скасовано у параметрах."
+
+#: daemon/assistant.cpp:513
+#, kde-format
+msgid "- **%1**: not available (%2)"
+msgstr "- **%1**: не доступне (%2)"
+
+#: daemon/assistant.cpp:514
+#, kde-format
+msgid "- **%1**: %2"
+msgstr "- **%1**: %2"
+
+#: daemon/confirmationmanager.cpp:76
+#, kde-format
+msgctxt "@info display change"
+msgid "enable"
+msgstr "увімкнути"
+
+#: daemon/confirmationmanager.cpp:76
+#, kde-format
+msgctxt "@info display change"
+msgid "disable"
+msgstr "вимкнути"
+
+#: daemon/confirmationmanager.cpp:79
+#, kde-format
+msgctxt "@info display change"
+msgid "resolution %1"
+msgstr "роздільна здатність %1"
+
+#: daemon/confirmationmanager.cpp:82
+#, kde-format
+msgctxt "@info display change"
+msgid "refresh rate %1 Hz"
+msgstr "частота оновлення %1 Гц"
+
+#: daemon/confirmationmanager.cpp:85
+#, kde-format
+msgctxt "@info display change"
+msgid "scale %1"
+msgstr "масштаб %1"
+
+#: daemon/confirmationmanager.cpp:88
+#, kde-format
+msgctxt "@info display position not changed"
+msgid "unchanged"
+msgstr "без змін"
+
+#: daemon/confirmationmanager.cpp:90
+#, kde-format
+msgctxt "@info display change"
+msgid "position %1,%2"
+msgstr "позиція %1,%2"
+
+#: daemon/confirmationmanager.cpp:94
+#, kde-format
+msgctxt "@info separator of display changes"
+msgid ", "
+msgstr ", "
+
+#: daemon/confirmationmanager.cpp:100
+#, kde-format
+msgctxt "@info audio device"
+msgid "default device"
+msgstr "типовий пристрій"
+
+#: daemon/confirmationmanager.cpp:192
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Use %1 as default input"
+msgstr "Використати %1 як типовий вхід"
+
+#: daemon/confirmationmanager.cpp:193
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Use %1 as default output"
+msgstr "Використати %1 як типове виведення"
+
+#: daemon/confirmationmanager.cpp:196
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Set volume of %1 to %2%"
+msgstr "Встановити гучність для %1 у %2%"
+
+#: daemon/confirmationmanager.cpp:200
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Mute %1"
+msgstr "Вимкнути звук у %1"
+
+#: daemon/confirmationmanager.cpp:201
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Unmute %1"
+msgstr "Увімкнути звук у %1"
+
+#: daemon/confirmationmanager.cpp:205
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Change profile of %1 to %2"
+msgstr "Змінити профіль %1 на %2"
+
+#: daemon/confirmationmanager.cpp:208
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Move sound of stream %1 to %2"
+msgstr "Пересунути звук потоку %1 до %2"
+
+#: daemon/confirmationmanager.cpp:212
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Enable Wi-Fi"
+msgstr "Увімкнути Wi-Fi"
+
+#: daemon/confirmationmanager.cpp:212
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Disable Wi-Fi"
+msgstr "Вимкнути Wi-Fi"
+
+#: daemon/confirmationmanager.cpp:216
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Reconnect network connection %1"
+msgstr "Повторно з'єднати з'єднання мережі %1"
+
+#: daemon/confirmationmanager.cpp:219
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Set power profile to %1"
+msgstr "Встановити профіль живлення %1"
+
+#: daemon/confirmationmanager.cpp:222
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Restart Plasma shell: panels and desktop are reloaded"
+msgstr "Перезапустити оболонку Плазми: панелі і стільницю перезавантажено"
+
+#: daemon/confirmationmanager.cpp:226
+#, kde-format
+msgctxt "@info confirmation, %1 display, %2 changes"
+msgid ""
+"Change display %1: %2. You will be asked to keep the new settings, otherwise "
+"they are reverted."
+msgstr ""
+"Змінити дисплей %1: %2. Програма спитає, чи слід зберегти нові параметри, "
+"інакше буде відновлено початкові значення параметрів."
+
+#: daemon/confirmationmanager.cpp:231
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Undo change %1"
+msgstr "Скасувати зміну %1"
+
+#: daemon/confirmationmanager.cpp:234
+#, kde-format
+msgctxt "@info confirmation, %1 tool, %2 arguments"
+msgid "%1 with %2"
+msgstr "%1 з %2"
+
+#: daemon/conversationmanager.cpp:92
+#, kde-format
+msgid "Language model does not answer."
+msgstr "Мовна модель не відповідає."
+
+#: daemon/conversationmanager.cpp:250 daemon/conversationmanager.cpp:416
+#, kde-format
+msgid "No language model is configured."
+msgstr "Не налаштовано мовної моделі."
+
+#: daemon/conversationmanager.cpp:254
+#, kde-format
+msgid ""
+"Language model \"%1\" sends data to a remote server, it's not allowed. "
+"Select a local language model."
+msgstr ""
+"Мовна модель «%1» надсилає дані на віддалений сервер, це заборонено. "
+"Виберіть локальну мовну модель."
+
+#: daemon/conversationmanager.cpp:264
+#, kde-format
+msgid ""
+"No model is selected for language model \"%1\". Select one in its "
+"configuration."
+msgstr ""
+"Не вибрано моделі для мовної моделі «%1». Виберіть модель у налаштуваннях."
+
+#: daemon/conversationmanager.cpp:277
+#, kde-format
+msgid "Language model \"%1\" is not ready."
+msgstr "Мовна модель «%1» неготова."
+
+#: daemon/conversationmanager.cpp:387 daemon/conversationmanager.cpp:401
+#: daemon/conversationmanager.cpp:437
+#, kde-format
+msgid "Unknown language model."
+msgstr "Невідома мовна модель."
+
+#: daemon/conversationmanager.cpp:422
+#, kde-format
+msgid "Model \"%1\" is not installed."
+msgstr "Модель «%1» не встановлено."
+
+#: daemon/conversationmanager.cpp:460
+#, kde-format
+msgid "Language model can't be changed while assistant is answering."
+msgstr "Мовну модель не можна змінювати, доки помічник відповідає."
+
+#: daemon/conversationmanager.cpp:463
+#, kde-format
+msgid "Language model is being configured in another window."
+msgstr "Мовну модель налаштовують у іншому вікні."
+
+#: daemon/conversationmanager.cpp:594
+#, kde-format
+msgid "Message is empty."
+msgstr "Порожнє повідомлення."
+
+#: daemon/conversationmanager.cpp:597
+#, kde-format
+msgid "Conversation \"%1\" does not exist."
+msgstr "Спілкування «%1» не існує."
+
+#: daemon/conversationmanager.cpp:600
+#, kde-format
+msgid "Conversation is waiting for an answer."
+msgstr "Спілкування очікує на відповідь."
+
+#: daemon/main.cpp:25
+#, kde-format
+msgid "KDE Workspace Assist Daemon"
+msgstr "Фонова служба помічника робочого простору KDE"
+
+#: daemon/main.cpp:27
+#, kde-format
+msgid "Daemon which hosts KDE Workspace Assist conversations"
+msgstr ""
+"Фонова служба, яка зберігає спілкування помічника робочого простору KDE"
+
+#: daemon/main.cpp:29 troubleshooter/main.cpp:28
+#, kde-format
+msgid "Copyright © 2026 Laurent Montel"
+msgstr "© Laurent Montel <montel@kde.org>, 2026"
+
+#: daemon/main.cpp:30 troubleshooter/main.cpp:29
+#, kde-format
+msgctxt "@info:credit"
+msgid "Laurent Montel"
+msgstr "Laurent Montel"
+
+#: daemon/main.cpp:30 troubleshooter/main.cpp:29
+#, kde-format
+msgid "Maintainer"
+msgstr "Супровідник"
+
+#: troubleshooter/core/actions.cpp:145
+#, kde-format
+msgctxt "@info"
+msgid "Keep this change? %1"
+msgstr "Зберегти цю зміну? %1"
+
+#: troubleshooter/core/actions.cpp:199
+#, kde-format
+msgctxt "@info change"
+msgid "Reverted: %1"
+msgstr "Повернено: %1"
+
+#: troubleshooter/core/actions.cpp:439
+#, kde-format
+msgid "Undone: %1"
+msgstr "Скасовано: %1"
+
+#: troubleshooter/core/actions.cpp:446
+#, kde-format
+msgctxt "@title tools group"
+msgid "Changes"
+msgstr "Зміни"
+
+#: troubleshooter/core/actions.cpp:450
+#, kde-format
+msgctxt "@title tool"
+msgid "Changes"
+msgstr "Зміни"
+
+#: troubleshooter/core/actions.cpp:469
+#, kde-format
+msgctxt "@title tool"
+msgid "Undo Change"
+msgstr "Скасувати зміну"
+
+#: troubleshooter/main.cpp:24
+#, kde-format
+msgid "KDE Workspace Assist Troubleshooter"
+msgstr "Засіб допомоги у вирішенні проблем робочого простору KDE"
+
+#: troubleshooter/main.cpp:26
+#, kde-format
+msgid "MCP server to diagnose and fix KDE Plasma desktop"
+msgstr ""
+"Сервер MCP для діагностування і виправлення проблему у стільниці Плазми KDE"
+
+#: troubleshooter/modules/audioactions.cpp:131
+#, kde-format
+msgctxt "@info change"
+msgid "Default audio device: %1 → %2"
+msgstr "Типовий звуковий пристрій: %1 → %2"
+
+#: troubleshooter/modules/audioactions.cpp:170
+#, kde-format
+msgctxt "@info change"
+msgid "Volume of %1: %2% → %3%"
+msgstr "Гучність %1: %2% → %3%"
+
+#: troubleshooter/modules/audioactions.cpp:210
+#, kde-format
+msgctxt "@info change"
+msgid "%1 muted"
+msgstr "%1 вимкнено звук"
+
+#: troubleshooter/modules/audioactions.cpp:210
+#, kde-format
+msgctxt "@info change"
+msgid "%1 unmuted"
+msgstr "%1 увімкнено звук"
+
+#: troubleshooter/modules/audioactions.cpp:262
+#, kde-format
+msgctxt "@info change"
+msgid "Profile of %1: %2 → %3"
+msgstr "Профіль %1: %2 → %3"
+
+#: troubleshooter/modules/audioactions.cpp:307
+#, kde-format
+msgctxt "@info change"
+msgid "Sound of %1: %2 → %3"
+msgstr "Звук %1: %2 → %3"
+
+#: troubleshooter/modules/audioactions.cpp:318
+#: troubleshooter/modules/audiomodule.cpp:193
+#, kde-format
+msgctxt "@title tools group"
+msgid "Audio"
+msgstr "Звук"
+
+#: troubleshooter/modules/audioactions.cpp:328
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Default Audio Device"
+msgstr "Змінити типовий звуковий пристрій"
+
+#: troubleshooter/modules/audioactions.cpp:334
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Volume"
+msgstr "Змінити гучність"
+
+#: troubleshooter/modules/audioactions.cpp:342
+#, kde-format
+msgctxt "@title tool"
+msgid "Mute or Unmute"
+msgstr "Вимкнути/Увімкнути звук"
+
+#: troubleshooter/modules/audioactions.cpp:350
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Audio Card Profile"
+msgstr "Змінити профіль звукової картки"
+
+#: troubleshooter/modules/audioactions.cpp:357
+#, kde-format
+msgctxt "@title tool"
+msgid "Move Application Sound"
+msgstr "Пересунути звук програми"
+
+#: troubleshooter/modules/audiomodule.cpp:199
+#, kde-format
+msgctxt "@title tool"
+msgid "Audio Devices"
+msgstr "Звукові пристрої"
+
+#: troubleshooter/modules/audiomodule.cpp:223
+#, kde-format
+msgctxt "@title tool"
+msgid "Audio Cards"
+msgstr "Звукові картки"
+
+#: troubleshooter/modules/audiomodule.cpp:236
+#, kde-format
+msgctxt "@title tool"
+msgid "Audio Streams"
+msgstr "Аудіопотоки"
+
+#: troubleshooter/modules/bugreportmodule.cpp:97
+#: troubleshooter/modules/crashmodule.cpp:158
+#, kde-format
+msgctxt "@title tools group"
+msgid "Crashes"
+msgstr "Аварії"
+
+#: troubleshooter/modules/bugreportmodule.cpp:103
+#, kde-format
+msgctxt "@title tool"
+msgid "Prepare Bug Report"
+msgstr "Приготувати звіт щодо вади"
+
+#: troubleshooter/modules/crashmodule.cpp:164
+#, kde-format
+msgctxt "@title tool"
+msgid "Recent Crashes"
+msgstr "Нещодавні аварії"
+
+#: troubleshooter/modules/crashmodule.cpp:207
+#, kde-format
+msgctxt "@title tool"
+msgid "Crash Backtrace"
+msgstr "Зворотне трасування аварій"
+
+#: troubleshooter/modules/desktopmodule.cpp:175
+#: troubleshooter/modules/systemactions.cpp:96
+#, kde-format
+msgctxt "@title tools group"
+msgid "Desktop"
+msgstr "Стільниця"
+
+#: troubleshooter/modules/desktopmodule.cpp:180
+#, kde-format
+msgctxt "@title tool"
+msgid "Desktop Status"
+msgstr "Стан стільниці"
+
+#: troubleshooter/modules/displayactions.cpp:249
+#, kde-format
+msgctxt "@info display state"
+msgid "disabled"
+msgstr "вимкнено"
+
+#: troubleshooter/modules/displayactions.cpp:258
+#, kde-format
+msgctxt "@info display state, %1 mode, %2 scale percent, %3 and %4 position"
+msgid "%1, scale %2%, position %3,%4"
+msgstr "%1, масштаб %2%, позиція %3,%4"
+
+#: troubleshooter/modules/displayactions.cpp:304
+#, kde-format
+msgctxt "@info change, %1 output, %2 and %3 states"
+msgid "Display %1: %2 → %3"
+msgstr "Дисплей %1: %2 → %3"
+
+#: troubleshooter/modules/displayactions.cpp:315
+#: troubleshooter/modules/displaymodule.cpp:151
+#, kde-format
+msgctxt "@title tools group"
+msgid "Displays"
+msgstr "Дисплеї"
+
+#: troubleshooter/modules/displayactions.cpp:321
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Display Settings"
+msgstr "Змінити параметри дисплея"
+
+#: troubleshooter/modules/displaymodule.cpp:156
+#, kde-format
+msgctxt "@title tool"
+msgid "Displays"
+msgstr "Дисплеї"
+
+#: troubleshooter/modules/logmodule.cpp:136
+#, kde-format
+msgctxt "@title tools group"
+msgid "Logs"
+msgstr "Журнал"
+
+#: troubleshooter/modules/logmodule.cpp:142
+#, kde-format
+msgctxt "@title tool"
+msgid "System Logs"
+msgstr "Журнали системи"
+
+#: troubleshooter/modules/networkmodule.cpp:143
+#: troubleshooter/modules/systemactions.cpp:94
+#, kde-format
+msgctxt "@title tools group"
+msgid "Network"
+msgstr "Мережа"
+
+#: troubleshooter/modules/networkmodule.cpp:154
+#, kde-format
+msgctxt "@title tool"
+msgid "Network Status"
+msgstr "Стан мережі"
+
+#: troubleshooter/modules/networkmodule.cpp:174
+#, kde-format
+msgctxt "@title tool"
+msgid "Network Connections"
+msgstr "Мережні з'єднання"
+
+#: troubleshooter/modules/networkmodule.cpp:191
+#, kde-format
+msgctxt "@title tool"
+msgid "Check Connectivity"
+msgstr "Перевірити можливість з'єднання"
+
+#: troubleshooter/modules/powermodule.cpp:119
+#: troubleshooter/modules/systemactions.cpp:95
+#, kde-format
+msgctxt "@title tools group"
+msgid "Power"
+msgstr "Живлення"
+
+#: troubleshooter/modules/powermodule.cpp:123
+#, kde-format
+msgctxt "@title tool"
+msgid "Power Status"
+msgstr "Стан живлення"
+
+#: troubleshooter/modules/powermodule.cpp:148
+#, kde-format
+msgctxt "@title tool"
+msgid "Sleep Inhibitors"
+msgstr "Засоби призупинення присипляння"
+
+#: troubleshooter/modules/reportmodule.cpp:107
+#, kde-format
+msgctxt "@title tools group"
+msgid "Report"
+msgstr "Звіт"
+
+#: troubleshooter/modules/reportmodule.cpp:114
+#, kde-format
+msgctxt "@title tool"
+msgid "System Report"
+msgstr "Загальносистемний звіт"
+
+#: troubleshooter/modules/systemactions.cpp:48
+#, kde-format
+msgctxt "@info change"
+msgid "Wi-Fi enabled"
+msgstr "Wi-Fi увімкнено"
+
+#: troubleshooter/modules/systemactions.cpp:48
+#, kde-format
+msgctxt "@info change"
+msgid "Wi-Fi disabled"
+msgstr "Wi-Fi вимкнено"
+
+#: troubleshooter/modules/systemactions.cpp:83
+#, kde-format
+msgctxt "@info change"
+msgid "Power profile: %1 → %2"
+msgstr "Профіль живлення: %1 → %2"
+
+#: troubleshooter/modules/systemactions.cpp:100
+#, kde-format
+msgctxt "@title tool"
+msgid "Enable or Disable Wi-Fi"
+msgstr "Увімкнути або вимкнути Wi-Fi"
+
+#: troubleshooter/modules/systemactions.cpp:110
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Power Profile"
+msgstr "Змінити профіль живлення"
+
+#: troubleshooter/modules/systemactions.cpp:121
+#, kde-format
+msgctxt "@title tool"
+msgid "Reconnect Network"
+msgstr "Повторно з'єднатися з мережею"
+
+#: troubleshooter/modules/systemactions.cpp:140
+#, kde-format
+msgctxt "@info change"
+msgid "Connection %1 reconnected"
+msgstr "Повторне з'єднання для з'єднання %1"
+
+#: troubleshooter/modules/systemactions.cpp:148
+#, kde-format
+msgctxt "@title tool"
+msgid "Restart Plasma Shell"
+msgstr "Перезапустити оболонку Плазми"
+
+#: troubleshooter/modules/systemactions.cpp:162
+#, kde-format
+msgctxt "@info change"
+msgid "Plasma shell restarted"
+msgstr "Оболонку Плазми перезапущено"
+
+#: troubleshooter/modules/systemmodule.cpp:180
+#, kde-format
+msgctxt "@title tools group"
+msgid "System"
+msgstr "Система"
+
+#: troubleshooter/modules/systemmodule.cpp:185
+#, kde-format
+msgctxt "@title tool"
+msgid "System Information"
+msgstr "Дані щодо системи"
+
+#: troubleshooter/modules/systemmodule.cpp:205
+#, kde-format
+msgctxt "@title tool"
+msgid "Disk Usage"
+msgstr "Використання диска"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:60
+#, kde-format
+msgctxt "@title scenario"
+msgid "No Sound"
+msgstr "Без звуку"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:75
+#, kde-format
+msgctxt "@title scenario"
+msgid "External Screen"
+msgstr "Зовнішній екран"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:88
+#, kde-format
+msgctxt "@title scenario"
+msgid "Internet or Wi-Fi"
+msgstr "Інтернет або Wi-Fi"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:102
+#, kde-format
+msgctxt "@title scenario"
+msgid "Computer Does Not Sleep"
+msgstr "Комп'ютер не вдається приспати"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:113
+#, kde-format
+msgctxt "@title scenario"
+msgid "Application Crashes"
+msgstr "Аварійні завершення програм"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:125
+#, kde-format
+msgctxt "@title scenario"
+msgid "Desktop or Panel"
+msgstr "Стільниця або панель"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:140
+#, kde-format
+msgctxt "@title scenario"
+msgid "System Report"
+msgstr "Загальносистемний звіт"

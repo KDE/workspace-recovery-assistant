@@ -1,0 +1,511 @@
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the workspace-recovery-assistant package.
+#
+# SPDX-FileCopyrightText: 2026 Yuri Chornoivan <yurchor@ukr.net>
+msgid ""
+msgstr ""
+"Project-Id-Version: workspace-recovery-assistant\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-22 21:25+0000\n"
+"PO-Revision-Date: 2026-12-27 20:23+0200\n"
+"Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
+"Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
+"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Lokalize 25.12.1\n"
+
+#: assistapplet.cpp:351
+#, kde-format
+msgid "Keep the change made by the assistant?"
+msgstr "Зберегти зміну, яку було внесено помічником?"
+
+#: assistapplet.cpp:352 qml/ConfirmationCard.qml:75
+#, kde-format
+msgctxt "@action:button keep display settings"
+msgid "Keep"
+msgstr "Зберегти"
+
+#: assistapplet.cpp:356 qml/ConfirmationCard.qml:81
+#, kde-format
+msgctxt "@action:button restore previous display settings"
+msgid "Revert"
+msgstr "Повернути"
+
+#: assistapplet.cpp:363
+#, kde-format
+msgid "The assistant needs your confirmation"
+msgstr "Помічнику потрібне ваше підтвердження"
+
+#: assistapplet.cpp:364
+#, kde-format
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Відкрити"
+
+#: assistapplet.cpp:369 qml/ConfirmationCard.qml:101
+#, kde-format
+msgctxt "@action:button"
+msgid "Deny"
+msgstr "Відмовити"
+
+#: assistapplet.cpp:443
+#, kde-format
+msgid "Impossible to start a conversation: %1"
+msgstr "Не вдалося розпочати спілкування: %1"
+
+#: assistapplet.cpp:453
+#, kde-format
+msgid "No language model is available: quick diagnostic without assistant."
+msgstr "Немає доступних мовних моделей: швидка діагностика без помічника."
+
+#: assistapplet.cpp:574
+#, kde-format
+msgid "Assistant service stopped."
+msgstr "Службу помічника зупинено."
+
+#: qml/ChangesPage.qml:31 qml/ConversationPage.qml:26
+#: qml/LanguageModelPage.qml:44
+#, kde-format
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Назад"
+
+#: qml/ChangesPage.qml:41
+#, kde-format
+msgid "Changes Made by Assistant"
+msgstr "Зміни, які внесено Помічником"
+
+#: qml/ChangesPage.qml:85
+#, kde-format
+msgid "%1 — undone"
+msgstr "%1 — скасовано"
+
+#: qml/ChangesPage.qml:95
+#, kde-format
+msgctxt "@action:button"
+msgid "Undo"
+msgstr "Скасувати"
+
+#: qml/ChangesPage.qml:96
+#, kde-format
+msgid "Undo: %1"
+msgstr "Скасувати: %1"
+
+#: qml/ChangesPage.qml:107
+#, kde-format
+msgid "No change was made"
+msgstr "Змін не внесено"
+
+#: qml/ConfirmationCard.qml:53
+#, kde-format
+msgid "%1 — kept"
+msgstr "%1 — збережено"
+
+#: qml/ConfirmationCard.qml:56
+#, kde-format
+msgid "%1 — reverted"
+msgstr "%1 — скасовано"
+
+#: qml/ConfirmationCard.qml:58
+#, kde-format
+msgid ""
+"%2\n"
+"Previous settings are restored in 1 second."
+msgid_plural ""
+"%2\n"
+"Previous settings are restored in %1 seconds."
+msgstr[0] ""
+"%2\n"
+"Попередні значення параметрів буде відновлено за %1 секунду."
+msgstr[1] ""
+"%2\n"
+"Попередні значення параметрів буде відновлено за %1 секунди."
+msgstr[2] ""
+"%2\n"
+"Попередні значення параметрів буде відновлено за %1 секунд."
+msgstr[3] ""
+"%2\n"
+"Попередні значення параметрів буде відновлено за одну секунду."
+
+#: qml/ConfirmationCard.qml:61
+#, kde-format
+msgid "%1 — allowed"
+msgstr "%1 — дозволено"
+
+#: qml/ConfirmationCard.qml:64
+#, kde-format
+msgid "%1 — denied"
+msgstr "%1 — відмовлено"
+
+#: qml/ConfirmationCard.qml:66
+#, kde-format
+msgid ""
+"The assistant wants to: %1\n"
+"This can't be undone."
+msgstr ""
+"Помічник хоче виконати таке: %1\n"
+"Зміни не можна буде скасувати."
+
+#: qml/ConfirmationCard.qml:66
+#, kde-format
+msgid "The assistant wants to: %1"
+msgstr "Помічник хоче виконати таке: %1"
+
+#: qml/ConfirmationCard.qml:68
+#, kde-format
+msgid "Confirmation"
+msgstr "Підтвердження"
+
+#: qml/ConfirmationCard.qml:87
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow"
+msgstr "Дозволити"
+
+#: qml/ConfirmationCard.qml:94
+#, kde-format
+msgctxt "@action:button"
+msgid "Always Allow"
+msgstr "Завжди дозволяти"
+
+#: qml/ConfirmationCard.qml:95
+#, kde-format
+msgid "Don't ask again for this kind of change"
+msgstr "Більше не питати для змін такого типу"
+
+#: qml/ConversationPage.qml:39
+#, kde-format
+msgctxt "@action:button"
+msgid "Stop"
+msgstr "Зупинити"
+
+#: qml/ConversationPage.qml:142
+#, kde-format
+msgid "Answer of assistant"
+msgstr "Відповідь помічника"
+
+#: qml/ConversationPage.qml:197
+#, kde-format
+msgid "Assistant is answering"
+msgstr "Помічник відповідає"
+
+#: qml/ConversationPage.qml:208
+#, kde-format
+msgid "Answer…"
+msgstr "Відповісти…"
+
+#: qml/ConversationPage.qml:214
+#, kde-format
+msgid "Answer to assistant"
+msgstr "Відповісти помічнику"
+
+#: qml/HomePage.qml:35
+#, kde-format
+msgid "What is the problem?"
+msgstr "У чому проблема?"
+
+#: qml/HomePage.qml:41
+#, kde-format
+msgctxt "@action:button"
+msgid "Changes"
+msgstr "Зміни"
+
+#: qml/HomePage.qml:43
+#, kde-format
+msgid "Changes made by assistant"
+msgstr "Зміни, які внесено помічником"
+
+#: qml/HomePage.qml:50
+#, kde-format
+msgctxt "@action:button"
+msgid "Language Model"
+msgstr "Модель мови"
+
+#: qml/HomePage.qml:52
+#, kde-format
+msgid "Configure language model"
+msgstr "Налаштувати мовну модель"
+
+#: qml/HomePage.qml:64
+#, kde-format
+msgid ""
+"%1\n"
+"Scenarios still run a quick diagnostic without assistant. A local model can "
+"be installed with Ollama."
+msgstr ""
+"%1\n"
+"Сценарії все одно виконують швидку діагностику без участі помічника. "
+"Локальну модель можна встановити разом із Ollama."
+
+#: qml/HomePage.qml:70
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure Language Model…"
+msgstr "Налаштувати мовну модель…"
+
+#: qml/HomePage.qml:75 qml/LanguageModelPage.qml:221
+#, kde-format
+msgctxt "@action:button"
+msgid "Ollama Website"
+msgstr "Вебсайт Ollama"
+
+#: qml/HomePage.qml:114
+#, kde-format
+msgid "Allow assistant to change settings (after confirmation)"
+msgstr "Дозволити помічнику змінювати параметри (після підтвердження)"
+
+#: qml/HomePage.qml:125
+#, kde-format
+msgid "Describe your problem…"
+msgstr "Опишіть вашу проблему…"
+
+#: qml/HomePage.qml:128
+#, kde-format
+msgid "Describe your problem"
+msgstr "Опишіть вашу проблему"
+
+#: qml/HomePage.qml:145
+#, kde-format
+msgid "Recent Conversations"
+msgstr "Нещодавні спілкування"
+
+#: qml/HomePage.qml:150
+#, kde-format
+msgctxt "@action:button"
+msgid "Clear"
+msgstr "Очистити"
+
+#: qml/HomePage.qml:152
+#, kde-format
+msgid "Clear recent conversations"
+msgstr "Вилучити нещодавні спілкування"
+
+#: qml/LanguageModelPage.qml:54
+#, kde-format
+msgid "Language Model"
+msgstr "Модель мови"
+
+#: qml/LanguageModelPage.qml:79
+#, kde-format
+msgid "Remove language model \"%1\"?"
+msgstr "Вилучити мовну модель «%1»?"
+
+#: qml/LanguageModelPage.qml:84 qml/LanguageModelPage.qml:201
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Вилучити"
+
+#: qml/LanguageModelPage.qml:92
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: qml/LanguageModelPage.qml:117
+#, kde-format
+msgid "Instances"
+msgstr "Екземпляри"
+
+#: qml/LanguageModelPage.qml:122
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Instance…"
+msgstr "Додати екземпляр…"
+
+#: qml/LanguageModelPage.qml:123
+#, kde-format
+msgid "Add a language model (Ollama, llama.cpp, LM Studio…)"
+msgstr "Додати мовну модель (Ollama, llama.cpp, LM Studio…)"
+
+#: qml/LanguageModelPage.qml:177
+#, kde-format
+msgid "Remote server, not allowed"
+msgstr "Віддалений сервер, заборонено"
+
+#: qml/LanguageModelPage.qml:179
+#, kde-format
+msgid "Local"
+msgstr "Локальний"
+
+#: qml/LanguageModelPage.qml:179
+#, kde-format
+msgid "Remote server"
+msgstr "Віддалений сервер"
+
+#: qml/LanguageModelPage.qml:180
+#, kde-format
+msgctxt "location — model"
+msgid "%1 — %2"
+msgstr "%1 — %2"
+
+#: qml/LanguageModelPage.qml:191
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure"
+msgstr "Налаштувати"
+
+#: qml/LanguageModelPage.qml:193
+#, kde-format
+msgid "Configure %1"
+msgstr "Налаштувати %1"
+
+#: qml/LanguageModelPage.qml:194
+#, kde-format
+msgid "Configure server address and options"
+msgstr "Налаштувати адресу сервера і параметри"
+
+#: qml/LanguageModelPage.qml:203
+#, kde-format
+msgid "Remove %1"
+msgstr "Вилучити %1"
+
+#: qml/LanguageModelPage.qml:217
+#, kde-format
+msgid "No language model is configured"
+msgstr "Не налаштовано мовної моделі"
+
+#: qml/LanguageModelPage.qml:218
+#, kde-format
+msgid "Install a local language model like Ollama, then add an instance."
+msgstr ""
+"Встановіть локальну мовну модель, подібну до Ollama, потім додайте екземпляр."
+
+#: qml/LanguageModelPage.qml:233 qml/LanguageModelPage.qml:254
+#, kde-format
+msgid "Model"
+msgstr "Модель"
+
+#: qml/LanguageModelPage.qml:252
+#, kde-format
+msgid "Select a model…"
+msgstr "Виберіть модель…"
+
+#: qml/LanguageModelPage.qml:268
+#, kde-format
+msgid "Loading models…"
+msgstr "Завантаження моделей…"
+
+#: qml/LanguageModelPage.qml:269
+#, kde-format
+msgid ""
+"No model is available. Check that the server is running and that a model is "
+"installed (\"ollama pull\")."
+msgstr ""
+"Немає доступних моделей. Перевірте, чи запущено сервер і чи встановлено "
+"модель (\"ollama pull\")."
+
+#: qml/LanguageModelPage.qml:279
+#, kde-format
+msgid ""
+"Choose a model which supports tools, the assistant uses them to diagnose "
+"problems."
+msgstr ""
+"Виберіть модель, у якій передбачено підтримку інструментів, помічник "
+"використає їх для діагностування проблем."
+
+#: qml/main.qml:32
+#, kde-format
+msgid "KDE Workspace Assist"
+msgstr "Помічник робочого простору KDE"
+
+#: qml/main.qml:33
+#, kde-format
+msgid "Assistant is answering…"
+msgstr "Помічник відповідає…"
+
+#: qml/main.qml:33
+#, kde-format
+msgid "Diagnose and fix common problems"
+msgstr "Діагностувати і виправити типові проблеми"
+
+#: qml/ToolCallCard.qml:33
+#, kde-format
+msgctxt "@info tool is running"
+msgid "Running %1…"
+msgstr "Працює %1…"
+
+#: qml/ToolCallCard.qml:35
+#, kde-format
+msgctxt "@info tool failed"
+msgid "%1 failed"
+msgstr "Помилка %1"
+
+#: qml/ToolCallCard.qml:43
+#, kde-format
+msgctxt "@info:accessible"
+msgid "Tool %1, running"
+msgstr "Інструмент %1, запущено"
+
+#: qml/ToolCallCard.qml:45
+#, kde-format
+msgctxt "@info:accessible"
+msgid "Tool %1, failed"
+msgstr "Інструмент %1, помилка"
+
+#: qml/ToolCallCard.qml:47
+#, kde-format
+msgctxt "@info:accessible"
+msgid "Tool %1, finished"
+msgstr "Інструмент %1, завершено"
+
+#: qml/ToolCallCard.qml:50
+#, kde-format
+msgid "Hide details of tool call"
+msgstr "Приховати подробиці виклику інструменту"
+
+#: qml/ToolCallCard.qml:50
+#, kde-format
+msgid "Show details of tool call"
+msgstr "Показати подробиці виклику інструменту"
+
+#: qml/ToolCallCard.qml:68
+#, kde-format
+msgid "Arguments: %1"
+msgstr "Аргументи: %1"
+
+#: scenariomodel.cpp:20
+#, kde-format
+msgctxt "@action:button scenario"
+msgid "No Sound"
+msgstr "Без звуку"
+
+#: scenariomodel.cpp:26
+#, kde-format
+msgctxt "@action:button scenario"
+msgid "External Screen"
+msgstr "Зовнішній екран"
+
+#: scenariomodel.cpp:32
+#, kde-format
+msgctxt "@action:button scenario"
+msgid "Internet or Wi-Fi"
+msgstr "Інтернет або Wi-Fi"
+
+#: scenariomodel.cpp:38
+#, kde-format
+msgctxt "@action:button scenario"
+msgid "Computer Does Not Sleep"
+msgstr "Комп'ютер не вдається приспати"
+
+#: scenariomodel.cpp:44
+#, kde-format
+msgctxt "@action:button scenario"
+msgid "Application Crashes"
+msgstr "Аварійні завершення програм"
+
+#: scenariomodel.cpp:50
+#, kde-format
+msgctxt "@action:button scenario"
+msgid "Desktop or Panel"
+msgstr "Стільниця або панель"
+
+#: scenariomodel.cpp:56
+#, kde-format
+msgctxt "@action:button scenario"
+msgid "System Report"
+msgstr "Загальносистемний звіт"

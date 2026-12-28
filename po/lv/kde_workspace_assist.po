@@ -1,0 +1,682 @@
+# Latvian translations for workspace-recovery-assistant package.
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the workspace-recovery-assistant package.
+# Automatically generated, 2026.
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: workspace-recovery-assistant\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-27 01:07+0000\n"
+"PO-Revision-Date: 2026-12-27 17:20+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
+"2);\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Rihards Priedītis"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "rprieditis@gmail.com"
+
+#: daemon/assistant.cpp:62
+#, kde-format
+msgid ""
+"The assistant wanted to use \"%1\", but actions are disabled in settings."
+msgstr ""
+"Asistents vēlējās izmantot „%1“, bet darbības ir izslēgtas iestatījumos."
+
+#: daemon/assistant.cpp:513
+#, kde-format
+msgid "- **%1**: not available (%2)"
+msgstr "- **%1**: nav pieejams (%2)"
+
+#: daemon/assistant.cpp:514
+#, kde-format
+msgid "- **%1**: %2"
+msgstr "- **%1**: %2"
+
+#: daemon/confirmationmanager.cpp:76
+#, kde-format
+msgctxt "@info display change"
+msgid "enable"
+msgstr "ieslēgt"
+
+#: daemon/confirmationmanager.cpp:76
+#, kde-format
+msgctxt "@info display change"
+msgid "disable"
+msgstr "izslēgt"
+
+#: daemon/confirmationmanager.cpp:79
+#, kde-format
+msgctxt "@info display change"
+msgid "resolution %1"
+msgstr "izšķirtspēja %1"
+
+#: daemon/confirmationmanager.cpp:82
+#, kde-format
+msgctxt "@info display change"
+msgid "refresh rate %1 Hz"
+msgstr "atsvaidzināšanas biežums %1 Hz"
+
+#: daemon/confirmationmanager.cpp:85
+#, kde-format
+msgctxt "@info display change"
+msgid "scale %1"
+msgstr "mērogs %1"
+
+#: daemon/confirmationmanager.cpp:88
+#, kde-format
+msgctxt "@info display position not changed"
+msgid "unchanged"
+msgstr "bez izmaiņām"
+
+#: daemon/confirmationmanager.cpp:90
+#, kde-format
+msgctxt "@info display change"
+msgid "position %1,%2"
+msgstr "pozīcija %1,%2"
+
+#: daemon/confirmationmanager.cpp:94
+#, kde-format
+msgctxt "@info separator of display changes"
+msgid ", "
+msgstr ", "
+
+#: daemon/confirmationmanager.cpp:100
+#, kde-format
+msgctxt "@info audio device"
+msgid "default device"
+msgstr "noklusējuma ierīce"
+
+#: daemon/confirmationmanager.cpp:192
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Use %1 as default input"
+msgstr "Izmantot „%1“ kā noklusējuma ievadi"
+
+#: daemon/confirmationmanager.cpp:193
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Use %1 as default output"
+msgstr "Izmantot „%1“ kā noklusējuma izvadi"
+
+#: daemon/confirmationmanager.cpp:196
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Set volume of %1 to %2%"
+msgstr "Iestatīt „%1“ skaļumu uz %2%"
+
+#: daemon/confirmationmanager.cpp:200
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Mute %1"
+msgstr "Apklusināt „%1“"
+
+#: daemon/confirmationmanager.cpp:201
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Unmute %1"
+msgstr "Atjaunot „%1“ skaņu"
+
+#: daemon/confirmationmanager.cpp:205
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Change profile of %1 to %2"
+msgstr "Mainīt „%1“ profilu uz „%2“"
+
+#: daemon/confirmationmanager.cpp:208
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Move sound of stream %1 to %2"
+msgstr "Pārvietot straumes „%1“ skaņu uz „%2“"
+
+#: daemon/confirmationmanager.cpp:212
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Enable Wi-Fi"
+msgstr "Ieslēgt „Wi-Fi“"
+
+#: daemon/confirmationmanager.cpp:212
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Disable Wi-Fi"
+msgstr "Izslēgt „Wi-Fi“"
+
+#: daemon/confirmationmanager.cpp:216
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Reconnect network connection %1"
+msgstr "No jauna izveidot tīkla savienojumu „%1“"
+
+#: daemon/confirmationmanager.cpp:219
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Set power profile to %1"
+msgstr "Iestatīt jaudas profilu „%1“"
+
+#: daemon/confirmationmanager.cpp:222
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Restart Plasma shell: panels and desktop are reloaded"
+msgstr "Pārstartēt „Plasma“ čaulu: paneļi un darbvirsma tiks ielādēti no jauna"
+
+#: daemon/confirmationmanager.cpp:226
+#, kde-format
+msgctxt "@info confirmation, %1 display, %2 changes"
+msgid ""
+"Change display %1: %2. You will be asked to keep the new settings, otherwise "
+"they are reverted."
+msgstr ""
+"Mainīt displeju „%1“: %2. Jums tiks jautāts, vai paturēt jaunos "
+"iestatījumus, citādi tiks atgriezti iepriekšējie."
+
+#: daemon/confirmationmanager.cpp:231
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Undo change %1"
+msgstr "Atsaukt izmaiņu „%1“"
+
+#: daemon/confirmationmanager.cpp:234
+#, kde-format
+msgctxt "@info confirmation, %1 tool, %2 arguments"
+msgid "%1 with %2"
+msgstr "%1 ar argumentiem %2"
+
+#: daemon/conversationmanager.cpp:92
+#, kde-format
+msgid "Language model does not answer."
+msgstr "Valodas modelis neatbild."
+
+#: daemon/conversationmanager.cpp:250 daemon/conversationmanager.cpp:416
+#, kde-format
+msgid "No language model is configured."
+msgstr "Nav konfigurēts neviens valodas modelis."
+
+#: daemon/conversationmanager.cpp:254
+#, kde-format
+msgid ""
+"Language model \"%1\" sends data to a remote server, it's not allowed. "
+"Select a local language model."
+msgstr ""
+"Valodas modelis „%1“ sūta datus attālam serverim, un tas nav atļauts. "
+"Izvēlieties vietējo valodas modeli."
+
+#: daemon/conversationmanager.cpp:264
+#, kde-format
+msgid ""
+"No model is selected for language model \"%1\". Select one in its "
+"configuration."
+msgstr ""
+"Valodas modelim „%1“ nav izvēlēts modelis. Izvēlieties to konfigurācijā."
+
+#: daemon/conversationmanager.cpp:277
+#, kde-format
+msgid "Language model \"%1\" is not ready."
+msgstr "Valodas modelis „%1“ nav gatavs."
+
+#: daemon/conversationmanager.cpp:387 daemon/conversationmanager.cpp:401
+#: daemon/conversationmanager.cpp:437
+#, kde-format
+msgid "Unknown language model."
+msgstr "Nezināms valodas modelis."
+
+#: daemon/conversationmanager.cpp:422
+#, kde-format
+msgid "Model \"%1\" is not installed."
+msgstr "Modelis „%1“ nav instalēts."
+
+#: daemon/conversationmanager.cpp:460
+#, kde-format
+msgid "Language model can't be changed while assistant is answering."
+msgstr "Valodas modeli nevar mainīt, kamēr asistents atbild."
+
+#: daemon/conversationmanager.cpp:463
+#, kde-format
+msgid "Language model is being configured in another window."
+msgstr "Valodas modelis pašlaik tiek konfigurēts citā logā."
+
+#: daemon/conversationmanager.cpp:594
+#, kde-format
+msgid "Message is empty."
+msgstr "Ziņojums ir tukšs."
+
+#: daemon/conversationmanager.cpp:597
+#, kde-format
+msgid "Conversation \"%1\" does not exist."
+msgstr "Saruna „%1“ neeksistē."
+
+#: daemon/conversationmanager.cpp:600
+#, kde-format
+msgid "Conversation is waiting for an answer."
+msgstr "Saruna gaida atbildi."
+
+#: daemon/main.cpp:25
+#, kde-format
+msgid "KDE Workspace Assist Daemon"
+msgstr "„KDE Workspace Assist“ dēmons"
+
+#: daemon/main.cpp:27
+#, kde-format
+msgid "Daemon which hosts KDE Workspace Assist conversations"
+msgstr "Dēmons, kas uztur „KDE Workspace Assist“ sarunas"
+
+#: daemon/main.cpp:29 troubleshooter/main.cpp:28
+#, kde-format
+msgid "Copyright © 2026 Laurent Montel"
+msgstr "Autortiesības © 2026 Laurent Montel"
+
+#: daemon/main.cpp:30 troubleshooter/main.cpp:29
+#, kde-format
+msgctxt "@info:credit"
+msgid "Laurent Montel"
+msgstr "Laurent Montel"
+
+#: daemon/main.cpp:30 troubleshooter/main.cpp:29
+#, kde-format
+msgid "Maintainer"
+msgstr "Uzturētājs"
+
+#: troubleshooter/core/actions.cpp:145
+#, kde-format
+msgctxt "@info"
+msgid "Keep this change? %1"
+msgstr "Vai paturēt šo izmaiņu? %1"
+
+#: troubleshooter/core/actions.cpp:199
+#, kde-format
+msgctxt "@info change"
+msgid "Reverted: %1"
+msgstr "Atgriezts iepriekšējais stāvoklis: %1"
+
+#: troubleshooter/core/actions.cpp:439
+#, kde-format
+msgid "Undone: %1"
+msgstr "Atsaukta izmaiņa: %1"
+
+#: troubleshooter/core/actions.cpp:446
+#, kde-format
+msgctxt "@title tools group"
+msgid "Changes"
+msgstr "Izmaiņas"
+
+#: troubleshooter/core/actions.cpp:450
+#, kde-format
+msgctxt "@title tool"
+msgid "Changes"
+msgstr "Izmaiņas"
+
+#: troubleshooter/core/actions.cpp:469
+#, kde-format
+msgctxt "@title tool"
+msgid "Undo Change"
+msgstr "Atsaukt izmaiņu"
+
+#: troubleshooter/main.cpp:24
+#, kde-format
+msgid "KDE Workspace Assist Troubleshooter"
+msgstr "„KDE Workspace Assist“ problēmu risinātājs"
+
+#: troubleshooter/main.cpp:26
+#, kde-format
+msgid "MCP server to diagnose and fix KDE Plasma desktop"
+msgstr "MCP serveris KDE „Plasma“ darbvirsmas diagnosticēšanai un labošanai"
+
+#: troubleshooter/modules/audioactions.cpp:131
+#, kde-format
+msgctxt "@info change"
+msgid "Default audio device: %1 → %2"
+msgstr "Noklusējuma audio ierīce: %1 → %2"
+
+#: troubleshooter/modules/audioactions.cpp:170
+#, kde-format
+msgctxt "@info change"
+msgid "Volume of %1: %2% → %3%"
+msgstr "„%1“ skaļums: %2% → %3%"
+
+#: troubleshooter/modules/audioactions.cpp:210
+#, kde-format
+msgctxt "@info change"
+msgid "%1 muted"
+msgstr "„%1“ apklusināts"
+
+#: troubleshooter/modules/audioactions.cpp:210
+#, kde-format
+msgctxt "@info change"
+msgid "%1 unmuted"
+msgstr "„%1“ skaņa atjaunota"
+
+#: troubleshooter/modules/audioactions.cpp:262
+#, kde-format
+msgctxt "@info change"
+msgid "Profile of %1: %2 → %3"
+msgstr "„%1“ profils: %2 → %3"
+
+#: troubleshooter/modules/audioactions.cpp:307
+#, kde-format
+msgctxt "@info change"
+msgid "Sound of %1: %2 → %3"
+msgstr "„%1“ skaņa: %2 → %3"
+
+#: troubleshooter/modules/audioactions.cpp:318
+#: troubleshooter/modules/audiomodule.cpp:193
+#, kde-format
+msgctxt "@title tools group"
+msgid "Audio"
+msgstr "Audio"
+
+#: troubleshooter/modules/audioactions.cpp:328
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Default Audio Device"
+msgstr "Mainīt noklusējuma audio ierīci"
+
+#: troubleshooter/modules/audioactions.cpp:334
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Volume"
+msgstr "Mainīt skaļumu"
+
+#: troubleshooter/modules/audioactions.cpp:342
+#, kde-format
+msgctxt "@title tool"
+msgid "Mute or Unmute"
+msgstr "Apklusināt vai atjaunot skaņu"
+
+#: troubleshooter/modules/audioactions.cpp:350
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Audio Card Profile"
+msgstr "Mainīt skaņas kartes profilu"
+
+#: troubleshooter/modules/audioactions.cpp:357
+#, kde-format
+msgctxt "@title tool"
+msgid "Move Application Sound"
+msgstr "Pārvietot lietotnes skaņu"
+
+#: troubleshooter/modules/audiomodule.cpp:199
+#, kde-format
+msgctxt "@title tool"
+msgid "Audio Devices"
+msgstr "Audio ierīces"
+
+#: troubleshooter/modules/audiomodule.cpp:223
+#, kde-format
+msgctxt "@title tool"
+msgid "Audio Cards"
+msgstr "Skaņas kartes"
+
+#: troubleshooter/modules/audiomodule.cpp:236
+#, kde-format
+msgctxt "@title tool"
+msgid "Audio Streams"
+msgstr "Audio straumes"
+
+#: troubleshooter/modules/bugreportmodule.cpp:97
+#: troubleshooter/modules/crashmodule.cpp:158
+#, kde-format
+msgctxt "@title tools group"
+msgid "Crashes"
+msgstr "Avārijas"
+
+#: troubleshooter/modules/bugreportmodule.cpp:103
+#, kde-format
+msgctxt "@title tool"
+msgid "Prepare Bug Report"
+msgstr "Sagatavot kļūdas ziņojumu"
+
+#: troubleshooter/modules/crashmodule.cpp:164
+#, kde-format
+msgctxt "@title tool"
+msgid "Recent Crashes"
+msgstr "Nesenās avārijas"
+
+#: troubleshooter/modules/crashmodule.cpp:207
+#, kde-format
+msgctxt "@title tool"
+msgid "Crash Backtrace"
+msgstr "Avārijas atpakaļceļš"
+
+#: troubleshooter/modules/desktopmodule.cpp:175
+#: troubleshooter/modules/systemactions.cpp:96
+#, kde-format
+msgctxt "@title tools group"
+msgid "Desktop"
+msgstr "Darbvirsma"
+
+#: troubleshooter/modules/desktopmodule.cpp:180
+#, kde-format
+msgctxt "@title tool"
+msgid "Desktop Status"
+msgstr "Darbvirsmas stāvoklis"
+
+#: troubleshooter/modules/displayactions.cpp:249
+#, kde-format
+msgctxt "@info display state"
+msgid "disabled"
+msgstr "izslēgts"
+
+#: troubleshooter/modules/displayactions.cpp:258
+#, kde-format
+msgctxt "@info display state, %1 mode, %2 scale percent, %3 and %4 position"
+msgid "%1, scale %2%, position %3,%4"
+msgstr "%1, mērogs %2%, pozīcija %3,%4"
+
+#: troubleshooter/modules/displayactions.cpp:304
+#, kde-format
+msgctxt "@info change, %1 output, %2 and %3 states"
+msgid "Display %1: %2 → %3"
+msgstr "Displejs „%1“: %2 → %3"
+
+#: troubleshooter/modules/displayactions.cpp:315
+#: troubleshooter/modules/displaymodule.cpp:151
+#, kde-format
+msgctxt "@title tools group"
+msgid "Displays"
+msgstr "Displeji"
+
+#: troubleshooter/modules/displayactions.cpp:321
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Display Settings"
+msgstr "Mainīt displeja iestatījumus"
+
+#: troubleshooter/modules/displaymodule.cpp:156
+#, kde-format
+msgctxt "@title tool"
+msgid "Displays"
+msgstr "Displeji"
+
+#: troubleshooter/modules/logmodule.cpp:136
+#, kde-format
+msgctxt "@title tools group"
+msgid "Logs"
+msgstr "Žurnāli"
+
+#: troubleshooter/modules/logmodule.cpp:142
+#, kde-format
+msgctxt "@title tool"
+msgid "System Logs"
+msgstr "Sistēmas žurnāli"
+
+#: troubleshooter/modules/networkmodule.cpp:143
+#: troubleshooter/modules/systemactions.cpp:94
+#, kde-format
+msgctxt "@title tools group"
+msgid "Network"
+msgstr "Tīkls"
+
+#: troubleshooter/modules/networkmodule.cpp:154
+#, kde-format
+msgctxt "@title tool"
+msgid "Network Status"
+msgstr "Tīkla stāvoklis"
+
+#: troubleshooter/modules/networkmodule.cpp:174
+#, kde-format
+msgctxt "@title tool"
+msgid "Network Connections"
+msgstr "Tīkla savienojumi"
+
+#: troubleshooter/modules/networkmodule.cpp:191
+#, kde-format
+msgctxt "@title tool"
+msgid "Check Connectivity"
+msgstr "Pārbaudīt savienojamību"
+
+#: troubleshooter/modules/powermodule.cpp:119
+#: troubleshooter/modules/systemactions.cpp:95
+#, kde-format
+msgctxt "@title tools group"
+msgid "Power"
+msgstr "Energokontrole"
+
+#: troubleshooter/modules/powermodule.cpp:123
+#, kde-format
+msgctxt "@title tool"
+msgid "Power Status"
+msgstr "Energokontroles stāvoklis"
+
+#: troubleshooter/modules/powermodule.cpp:148
+#, kde-format
+msgctxt "@title tool"
+msgid "Sleep Inhibitors"
+msgstr "Iesnaudināšanas kavētāji"
+
+#: troubleshooter/modules/reportmodule.cpp:107
+#, kde-format
+msgctxt "@title tools group"
+msgid "Report"
+msgstr "Atskaite"
+
+#: troubleshooter/modules/reportmodule.cpp:114
+#, kde-format
+msgctxt "@title tool"
+msgid "System Report"
+msgstr "Sistēmas atskaite"
+
+#: troubleshooter/modules/systemactions.cpp:48
+#, kde-format
+msgctxt "@info change"
+msgid "Wi-Fi enabled"
+msgstr "„Wi-Fi“ ieslēgts"
+
+#: troubleshooter/modules/systemactions.cpp:48
+#, kde-format
+msgctxt "@info change"
+msgid "Wi-Fi disabled"
+msgstr "„Wi-Fi“ izslēgts"
+
+#: troubleshooter/modules/systemactions.cpp:83
+#, kde-format
+msgctxt "@info change"
+msgid "Power profile: %1 → %2"
+msgstr "Jaudas profils: %1 → %2"
+
+#: troubleshooter/modules/systemactions.cpp:100
+#, kde-format
+msgctxt "@title tool"
+msgid "Enable or Disable Wi-Fi"
+msgstr "Ieslēgt vai izslēgt „Wi-Fi“"
+
+#: troubleshooter/modules/systemactions.cpp:110
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Power Profile"
+msgstr "Mainīt jaudas profilu"
+
+#: troubleshooter/modules/systemactions.cpp:121
+#, kde-format
+msgctxt "@title tool"
+msgid "Reconnect Network"
+msgstr "No jauna izveidot tīkla savienojumu"
+
+#: troubleshooter/modules/systemactions.cpp:140
+#, kde-format
+msgctxt "@info change"
+msgid "Connection %1 reconnected"
+msgstr "Savienojums „%1“ izveidots no jauna"
+
+#: troubleshooter/modules/systemactions.cpp:148
+#, kde-format
+msgctxt "@title tool"
+msgid "Restart Plasma Shell"
+msgstr "Pārstartēt „Plasma“ čaulu"
+
+#: troubleshooter/modules/systemactions.cpp:162
+#, kde-format
+msgctxt "@info change"
+msgid "Plasma shell restarted"
+msgstr "„Plasma“ čaula pārstartēta"
+
+#: troubleshooter/modules/systemmodule.cpp:180
+#, kde-format
+msgctxt "@title tools group"
+msgid "System"
+msgstr "Sistēma"
+
+#: troubleshooter/modules/systemmodule.cpp:185
+#, kde-format
+msgctxt "@title tool"
+msgid "System Information"
+msgstr "Sistēmas informācija"
+
+#: troubleshooter/modules/systemmodule.cpp:205
+#, kde-format
+msgctxt "@title tool"
+msgid "Disk Usage"
+msgstr "Diska lietojums"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:60
+#, kde-format
+msgctxt "@title scenario"
+msgid "No Sound"
+msgstr "Nav skaņas"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:75
+#, kde-format
+msgctxt "@title scenario"
+msgid "External Screen"
+msgstr "Ārējais ekrāns"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:88
+#, kde-format
+msgctxt "@title scenario"
+msgid "Internet or Wi-Fi"
+msgstr "Internets vai „Wi-Fi“"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:102
+#, kde-format
+msgctxt "@title scenario"
+msgid "Computer Does Not Sleep"
+msgstr "Dators netiek iesnaudināts"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:113
+#, kde-format
+msgctxt "@title scenario"
+msgid "Application Crashes"
+msgstr "Lietotņu avārijas"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:125
+#, kde-format
+msgctxt "@title scenario"
+msgid "Desktop or Panel"
+msgstr "Darbvirsma vai panelis"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:140
+#, kde-format
+msgctxt "@title scenario"
+msgid "System Report"
+msgstr "Sistēmas atskaite"

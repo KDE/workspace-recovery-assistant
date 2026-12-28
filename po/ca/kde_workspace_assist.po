@@ -1,0 +1,687 @@
+# Translation of kde_workspace_assist.po to Catalan
+# Copyright (C) 2026 This_file_is_part_of_KDE
+# This file is distributed under the license LGPL version 2.1 or
+# version 3 or later versions approved by the membership of KDE e.V.
+#
+# SPDX-FileCopyrightText: 2026 Josep M. Ferrer <txemaq@gmail.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: workspace-recovery-assistant\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-27 01:07+0000\n"
+"PO-Revision-Date: 2026-12-27 22:16+0100\n"
+"Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
+"Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Lokalize 25.04.0\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Josep M. Ferrer"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "txemaq@gmail.com"
+
+#: daemon/assistant.cpp:62
+#, kde-format
+msgid ""
+"The assistant wanted to use \"%1\", but actions are disabled in settings."
+msgstr ""
+"L'assistent volia utilitzar «%1», però les accions estan desactivades a la "
+"configuració."
+
+#: daemon/assistant.cpp:513
+#, kde-format
+msgid "- **%1**: not available (%2)"
+msgstr "- **%1**: no disponible (%2)"
+
+#: daemon/assistant.cpp:514
+#, kde-format
+msgid "- **%1**: %2"
+msgstr "- **%1**: %2"
+
+#: daemon/confirmationmanager.cpp:76
+#, kde-format
+msgctxt "@info display change"
+msgid "enable"
+msgstr "activa"
+
+#: daemon/confirmationmanager.cpp:76
+#, kde-format
+msgctxt "@info display change"
+msgid "disable"
+msgstr "desactiva"
+
+#: daemon/confirmationmanager.cpp:79
+#, kde-format
+msgctxt "@info display change"
+msgid "resolution %1"
+msgstr "resolució %1"
+
+#: daemon/confirmationmanager.cpp:82
+#, kde-format
+msgctxt "@info display change"
+msgid "refresh rate %1 Hz"
+msgstr "freqüència d'actualització %1 Hz"
+
+#: daemon/confirmationmanager.cpp:85
+#, kde-format
+msgctxt "@info display change"
+msgid "scale %1"
+msgstr "escala %1"
+
+#: daemon/confirmationmanager.cpp:88
+#, kde-format
+msgctxt "@info display position not changed"
+msgid "unchanged"
+msgstr "sense canvis"
+
+#: daemon/confirmationmanager.cpp:90
+#, kde-format
+msgctxt "@info display change"
+msgid "position %1,%2"
+msgstr "posició %1,%2"
+
+#: daemon/confirmationmanager.cpp:94
+#, kde-format
+msgctxt "@info separator of display changes"
+msgid ", "
+msgstr ", "
+
+#: daemon/confirmationmanager.cpp:100
+#, kde-format
+msgctxt "@info audio device"
+msgid "default device"
+msgstr "dispositiu predeterminat"
+
+#: daemon/confirmationmanager.cpp:192
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Use %1 as default input"
+msgstr "Usa %1 com a entrada predeterminada"
+
+#: daemon/confirmationmanager.cpp:193
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Use %1 as default output"
+msgstr "Usa %1 com a sortida predeterminada"
+
+#: daemon/confirmationmanager.cpp:196
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Set volume of %1 to %2%"
+msgstr "Estableix el volum de %1 a %2%"
+
+#: daemon/confirmationmanager.cpp:200
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Mute %1"
+msgstr "Silencia %1"
+
+#: daemon/confirmationmanager.cpp:201
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Unmute %1"
+msgstr "Activa el so de %1"
+
+#: daemon/confirmationmanager.cpp:205
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Change profile of %1 to %2"
+msgstr "Canvia el perfil de %1 a %2"
+
+#: daemon/confirmationmanager.cpp:208
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Move sound of stream %1 to %2"
+msgstr "Mou el so del flux %1 a %2"
+
+#: daemon/confirmationmanager.cpp:212
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Enable Wi-Fi"
+msgstr "Activa la Wi-Fi"
+
+#: daemon/confirmationmanager.cpp:212
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Disable Wi-Fi"
+msgstr "Desactiva la Wi-Fi"
+
+#: daemon/confirmationmanager.cpp:216
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Reconnect network connection %1"
+msgstr "Reconnecta la connexió %1 de xarxa"
+
+#: daemon/confirmationmanager.cpp:219
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Set power profile to %1"
+msgstr "Estableix el perfil d'energia a %1"
+
+#: daemon/confirmationmanager.cpp:222
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Restart Plasma shell: panels and desktop are reloaded"
+msgstr ""
+"Reinicia l'intèrpret d'ordres del Plasma: els plafons i l'escriptori es "
+"tornen a carregar"
+
+#: daemon/confirmationmanager.cpp:226
+#, kde-format
+msgctxt "@info confirmation, %1 display, %2 changes"
+msgid ""
+"Change display %1: %2. You will be asked to keep the new settings, otherwise "
+"they are reverted."
+msgstr ""
+"Canvia la pantalla %1: %2. Se us demanarà que mantingueu la nova "
+"configuració, en cas contrari es revertiran."
+
+#: daemon/confirmationmanager.cpp:231
+#, kde-format
+msgctxt "@info confirmation"
+msgid "Undo change %1"
+msgstr "Desfés el canvi %1"
+
+#: daemon/confirmationmanager.cpp:234
+#, kde-format
+msgctxt "@info confirmation, %1 tool, %2 arguments"
+msgid "%1 with %2"
+msgstr "%1 amb %2"
+
+#: daemon/conversationmanager.cpp:92
+#, kde-format
+msgid "Language model does not answer."
+msgstr "El model de llenguatge no respon."
+
+#: daemon/conversationmanager.cpp:250 daemon/conversationmanager.cpp:416
+#, kde-format
+msgid "No language model is configured."
+msgstr "No s'ha configurat cap model de llenguatge."
+
+#: daemon/conversationmanager.cpp:254
+#, kde-format
+msgid ""
+"Language model \"%1\" sends data to a remote server, it's not allowed. "
+"Select a local language model."
+msgstr ""
+"El model de llenguatge «%1» envia dades a un servidor remot, no està permès. "
+"Seleccioneu un model de llenguatge local."
+
+#: daemon/conversationmanager.cpp:264
+#, kde-format
+msgid ""
+"No model is selected for language model \"%1\". Select one in its "
+"configuration."
+msgstr ""
+"No s'ha seleccionat cap model per al model de llenguatge «%1». Seleccioneu-"
+"ne un en la seva configuració."
+
+#: daemon/conversationmanager.cpp:277
+#, kde-format
+msgid "Language model \"%1\" is not ready."
+msgstr "El model de llenguatge «%1» no està preparat."
+
+#: daemon/conversationmanager.cpp:387 daemon/conversationmanager.cpp:401
+#: daemon/conversationmanager.cpp:437
+#, kde-format
+msgid "Unknown language model."
+msgstr "Model de llenguatge desconegut."
+
+#: daemon/conversationmanager.cpp:422
+#, kde-format
+msgid "Model \"%1\" is not installed."
+msgstr "El model «%1» no està instal·lat."
+
+#: daemon/conversationmanager.cpp:460
+#, kde-format
+msgid "Language model can't be changed while assistant is answering."
+msgstr "El model de llenguatge no es pot canviar mentre l'assistent respon."
+
+#: daemon/conversationmanager.cpp:463
+#, kde-format
+msgid "Language model is being configured in another window."
+msgstr "El model de llenguatge s'està configurant en una altra finestra."
+
+#: daemon/conversationmanager.cpp:594
+#, kde-format
+msgid "Message is empty."
+msgstr "El missatge està buit."
+
+#: daemon/conversationmanager.cpp:597
+#, kde-format
+msgid "Conversation \"%1\" does not exist."
+msgstr "La conversa «%1» no existeix."
+
+#: daemon/conversationmanager.cpp:600
+#, kde-format
+msgid "Conversation is waiting for an answer."
+msgstr "La conversa està esperant una resposta."
+
+#: daemon/main.cpp:25
+#, kde-format
+msgid "KDE Workspace Assist Daemon"
+msgstr "Dimoni d'assistència de l'espai de treball de KDE"
+
+#: daemon/main.cpp:27
+#, kde-format
+msgid "Daemon which hosts KDE Workspace Assist conversations"
+msgstr ""
+"Dimoni que allotja les converses de l'assistent de l'espai de treball de KDE"
+
+#: daemon/main.cpp:29 troubleshooter/main.cpp:28
+#, kde-format
+msgid "Copyright © 2026 Laurent Montel"
+msgstr "Copyright © 2026 Laurent Montel"
+
+#: daemon/main.cpp:30 troubleshooter/main.cpp:29
+#, kde-format
+msgctxt "@info:credit"
+msgid "Laurent Montel"
+msgstr "Laurent Montel"
+
+#: daemon/main.cpp:30 troubleshooter/main.cpp:29
+#, kde-format
+msgid "Maintainer"
+msgstr "Mantenidor"
+
+#: troubleshooter/core/actions.cpp:145
+#, kde-format
+msgctxt "@info"
+msgid "Keep this change? %1"
+msgstr "Mantinc aquest canvi? %1"
+
+#: troubleshooter/core/actions.cpp:199
+#, kde-format
+msgctxt "@info change"
+msgid "Reverted: %1"
+msgstr "S'ha revertit: %1"
+
+#: troubleshooter/core/actions.cpp:439
+#, kde-format
+msgid "Undone: %1"
+msgstr "Desfet: %1"
+
+#: troubleshooter/core/actions.cpp:446
+#, kde-format
+msgctxt "@title tools group"
+msgid "Changes"
+msgstr "Canvis"
+
+#: troubleshooter/core/actions.cpp:450
+#, kde-format
+msgctxt "@title tool"
+msgid "Changes"
+msgstr "Canvis"
+
+#: troubleshooter/core/actions.cpp:469
+#, kde-format
+msgctxt "@title tool"
+msgid "Undo Change"
+msgstr "Desfés el canvi"
+
+#: troubleshooter/main.cpp:24
+#, kde-format
+msgid "KDE Workspace Assist Troubleshooter"
+msgstr "Resolució de problemes de l'assistent de l'espai de treball de KDE"
+
+#: troubleshooter/main.cpp:26
+#, kde-format
+msgid "MCP server to diagnose and fix KDE Plasma desktop"
+msgstr "Servidor MCP per a diagnosticar i corregir l'escriptori Plasma de KDE"
+
+#: troubleshooter/modules/audioactions.cpp:131
+#, kde-format
+msgctxt "@info change"
+msgid "Default audio device: %1 → %2"
+msgstr "Dispositiu d'àudio predeterminat: %1 → %2"
+
+#: troubleshooter/modules/audioactions.cpp:170
+#, kde-format
+msgctxt "@info change"
+msgid "Volume of %1: %2% → %3%"
+msgstr "Volum de %1: %2% → %3%"
+
+#: troubleshooter/modules/audioactions.cpp:210
+#, kde-format
+msgctxt "@info change"
+msgid "%1 muted"
+msgstr "%1 silenciat"
+
+#: troubleshooter/modules/audioactions.cpp:210
+#, kde-format
+msgctxt "@info change"
+msgid "%1 unmuted"
+msgstr "%1 ha deixat d'estar silenciat"
+
+#: troubleshooter/modules/audioactions.cpp:262
+#, kde-format
+msgctxt "@info change"
+msgid "Profile of %1: %2 → %3"
+msgstr "Perfil de %1: %2 → %3"
+
+#: troubleshooter/modules/audioactions.cpp:307
+#, kde-format
+msgctxt "@info change"
+msgid "Sound of %1: %2 → %3"
+msgstr "So de %1: %2 → %3"
+
+#: troubleshooter/modules/audioactions.cpp:318
+#: troubleshooter/modules/audiomodule.cpp:193
+#, kde-format
+msgctxt "@title tools group"
+msgid "Audio"
+msgstr "Àudio"
+
+#: troubleshooter/modules/audioactions.cpp:328
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Default Audio Device"
+msgstr "Canvia el dispositiu d'àudio predeterminat"
+
+#: troubleshooter/modules/audioactions.cpp:334
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Volume"
+msgstr "Canvia el volum"
+
+#: troubleshooter/modules/audioactions.cpp:342
+#, kde-format
+msgctxt "@title tool"
+msgid "Mute or Unmute"
+msgstr "Silencia o activa el so"
+
+#: troubleshooter/modules/audioactions.cpp:350
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Audio Card Profile"
+msgstr "Canvia el perfil de la targeta d'àudio"
+
+#: troubleshooter/modules/audioactions.cpp:357
+#, kde-format
+msgctxt "@title tool"
+msgid "Move Application Sound"
+msgstr "Mou el so d'aplicació"
+
+#: troubleshooter/modules/audiomodule.cpp:199
+#, kde-format
+msgctxt "@title tool"
+msgid "Audio Devices"
+msgstr "Dispositius d'àudio"
+
+#: troubleshooter/modules/audiomodule.cpp:223
+#, kde-format
+msgctxt "@title tool"
+msgid "Audio Cards"
+msgstr "Targetes d'àudio"
+
+#: troubleshooter/modules/audiomodule.cpp:236
+#, kde-format
+msgctxt "@title tool"
+msgid "Audio Streams"
+msgstr "Fluxos d'àudio"
+
+#: troubleshooter/modules/bugreportmodule.cpp:97
+#: troubleshooter/modules/crashmodule.cpp:158
+#, kde-format
+msgctxt "@title tools group"
+msgid "Crashes"
+msgstr "Fallades"
+
+#: troubleshooter/modules/bugreportmodule.cpp:103
+#, kde-format
+msgctxt "@title tool"
+msgid "Prepare Bug Report"
+msgstr "Prepara un informe d'error"
+
+#: troubleshooter/modules/crashmodule.cpp:164
+#, kde-format
+msgctxt "@title tool"
+msgid "Recent Crashes"
+msgstr "Fallades recents"
+
+#: troubleshooter/modules/crashmodule.cpp:207
+#, kde-format
+msgctxt "@title tool"
+msgid "Crash Backtrace"
+msgstr "Traça inversa de fallada"
+
+#: troubleshooter/modules/desktopmodule.cpp:175
+#: troubleshooter/modules/systemactions.cpp:96
+#, kde-format
+msgctxt "@title tools group"
+msgid "Desktop"
+msgstr "Escriptori"
+
+#: troubleshooter/modules/desktopmodule.cpp:180
+#, kde-format
+msgctxt "@title tool"
+msgid "Desktop Status"
+msgstr "Estat de l'escriptori"
+
+#: troubleshooter/modules/displayactions.cpp:249
+#, kde-format
+msgctxt "@info display state"
+msgid "disabled"
+msgstr "desactivat"
+
+#: troubleshooter/modules/displayactions.cpp:258
+#, kde-format
+msgctxt "@info display state, %1 mode, %2 scale percent, %3 and %4 position"
+msgid "%1, scale %2%, position %3,%4"
+msgstr "%1, escala %2%, posició %3,%4"
+
+#: troubleshooter/modules/displayactions.cpp:304
+#, kde-format
+msgctxt "@info change, %1 output, %2 and %3 states"
+msgid "Display %1: %2 → %3"
+msgstr "Pantalla %1: %2 → %3"
+
+#: troubleshooter/modules/displayactions.cpp:315
+#: troubleshooter/modules/displaymodule.cpp:151
+#, kde-format
+msgctxt "@title tools group"
+msgid "Displays"
+msgstr "Pantalles"
+
+#: troubleshooter/modules/displayactions.cpp:321
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Display Settings"
+msgstr "Canvia la configuració de la pantalla"
+
+#: troubleshooter/modules/displaymodule.cpp:156
+#, kde-format
+msgctxt "@title tool"
+msgid "Displays"
+msgstr "Pantalles"
+
+#: troubleshooter/modules/logmodule.cpp:136
+#, kde-format
+msgctxt "@title tools group"
+msgid "Logs"
+msgstr "Registres"
+
+#: troubleshooter/modules/logmodule.cpp:142
+#, kde-format
+msgctxt "@title tool"
+msgid "System Logs"
+msgstr "Registres del sistema"
+
+#: troubleshooter/modules/networkmodule.cpp:143
+#: troubleshooter/modules/systemactions.cpp:94
+#, kde-format
+msgctxt "@title tools group"
+msgid "Network"
+msgstr "Xarxa"
+
+#: troubleshooter/modules/networkmodule.cpp:154
+#, kde-format
+msgctxt "@title tool"
+msgid "Network Status"
+msgstr "Estat de la xarxa"
+
+#: troubleshooter/modules/networkmodule.cpp:174
+#, kde-format
+msgctxt "@title tool"
+msgid "Network Connections"
+msgstr "Connexions de la xarxa"
+
+#: troubleshooter/modules/networkmodule.cpp:191
+#, kde-format
+msgctxt "@title tool"
+msgid "Check Connectivity"
+msgstr "Comprova la connectivitat"
+
+#: troubleshooter/modules/powermodule.cpp:119
+#: troubleshooter/modules/systemactions.cpp:95
+#, kde-format
+msgctxt "@title tools group"
+msgid "Power"
+msgstr "Energia"
+
+#: troubleshooter/modules/powermodule.cpp:123
+#, kde-format
+msgctxt "@title tool"
+msgid "Power Status"
+msgstr "Estat de l'energia"
+
+#: troubleshooter/modules/powermodule.cpp:148
+#, kde-format
+msgctxt "@title tool"
+msgid "Sleep Inhibitors"
+msgstr "Inhibidors de suspensió"
+
+#: troubleshooter/modules/reportmodule.cpp:107
+#, kde-format
+msgctxt "@title tools group"
+msgid "Report"
+msgstr "Informe"
+
+#: troubleshooter/modules/reportmodule.cpp:114
+#, kde-format
+msgctxt "@title tool"
+msgid "System Report"
+msgstr "Informe del sistema"
+
+#: troubleshooter/modules/systemactions.cpp:48
+#, kde-format
+msgctxt "@info change"
+msgid "Wi-Fi enabled"
+msgstr "Wi-Fi activada"
+
+#: troubleshooter/modules/systemactions.cpp:48
+#, kde-format
+msgctxt "@info change"
+msgid "Wi-Fi disabled"
+msgstr "Wi-Fi desactivada"
+
+#: troubleshooter/modules/systemactions.cpp:83
+#, kde-format
+msgctxt "@info change"
+msgid "Power profile: %1 → %2"
+msgstr "Perfil d'energia: %1 → %2"
+
+#: troubleshooter/modules/systemactions.cpp:100
+#, kde-format
+msgctxt "@title tool"
+msgid "Enable or Disable Wi-Fi"
+msgstr "Activa o desactiva la Wi-Fi"
+
+#: troubleshooter/modules/systemactions.cpp:110
+#, kde-format
+msgctxt "@title tool"
+msgid "Change Power Profile"
+msgstr "Canvia el perfil d'energia"
+
+#: troubleshooter/modules/systemactions.cpp:121
+#, kde-format
+msgctxt "@title tool"
+msgid "Reconnect Network"
+msgstr "Reconnecta la xarxa"
+
+#: troubleshooter/modules/systemactions.cpp:140
+#, kde-format
+msgctxt "@info change"
+msgid "Connection %1 reconnected"
+msgstr "Connexió %1 reconnectada"
+
+#: troubleshooter/modules/systemactions.cpp:148
+#, kde-format
+msgctxt "@title tool"
+msgid "Restart Plasma Shell"
+msgstr "Reinicia l'intèrpret d'ordres del Plasma"
+
+#: troubleshooter/modules/systemactions.cpp:162
+#, kde-format
+msgctxt "@info change"
+msgid "Plasma shell restarted"
+msgstr "S'ha reiniciat l'intèrpret d'ordres del Plasma"
+
+#: troubleshooter/modules/systemmodule.cpp:180
+#, kde-format
+msgctxt "@title tools group"
+msgid "System"
+msgstr "Sistema"
+
+#: troubleshooter/modules/systemmodule.cpp:185
+#, kde-format
+msgctxt "@title tool"
+msgid "System Information"
+msgstr "Informació del sistema"
+
+#: troubleshooter/modules/systemmodule.cpp:205
+#, kde-format
+msgctxt "@title tool"
+msgid "Disk Usage"
+msgstr "Ús del disc"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:60
+#, kde-format
+msgctxt "@title scenario"
+msgid "No Sound"
+msgstr "Sense so"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:75
+#, kde-format
+msgctxt "@title scenario"
+msgid "External Screen"
+msgstr "Pantalla externa"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:88
+#, kde-format
+msgctxt "@title scenario"
+msgid "Internet or Wi-Fi"
+msgstr "Internet o Wi-Fi"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:102
+#, kde-format
+msgctxt "@title scenario"
+msgid "Computer Does Not Sleep"
+msgstr "L'ordinador no se suspèn"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:113
+#, kde-format
+msgctxt "@title scenario"
+msgid "Application Crashes"
+msgstr "Fallades d'aplicació"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:125
+#, kde-format
+msgctxt "@title scenario"
+msgid "Desktop or Panel"
+msgstr "Escriptori o plafó"
+
+#: troubleshooter/prompts/scenarioprompts.cpp:140
+#, kde-format
+msgctxt "@title scenario"
+msgid "System Report"
+msgstr "Informe del sistema"
