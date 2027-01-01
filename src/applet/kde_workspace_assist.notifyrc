@@ -3,6 +3,7 @@
 [Global]
 IconName=help-browser
 Name=KDE Workspace Assist
+Name[ar]=مساعد مساحة عمل كيدي
 Name[ca]=Assistent de l'espai de treball de KDE
 Name[cs]=Asistent pracovního prostředí KDE
 Name[es]=Asistente del espacio de trabajo de KDE
@@ -14,7 +15,9 @@ Name[sl]=KDE Workspace Assist
 Name[tr]=KDE Çalışma Alanı Yardımcısı
 Name[uk]=Помічник робочого простору KDE
 Name[uz]=KDE Iş maydoni yordamçisi
+Name[zh_CN]=KDE 工作区智能助理
 Comment=Assistant to diagnose and fix problems
+Comment[ar]=مساعد لتشخيص المشكلات وإصلاحها
 Comment[ca]=Assistent per diagnosticar i solucionar problemes
 Comment[cs]=Asistent pro diagnostiku a řešení problémů
 Comment[es]=Asistente para diagnosticar y solucionar problemas
@@ -26,9 +29,11 @@ Comment[sl]=Pomočnik za diagnosticiranje in odpravljanje težav
 Comment[tr]=Sorunları tanılamak ve çözmek için bir yardımcı
 Comment[uk]=Помічник у діагностуванні і виправленні проблем
 Comment[uz]=Muammolarni diagnostika qiliş va tuzatiş yordamçisi
+Comment[zh_CN]=诊断和修复系统问题的智能助理
 
 [Event/confirmationRequested]
 Name=Confirmation requested
+Name[ar]=طُلبت الموافقة
 Name[ca]=S'ha sol·licitat confirmació
 Name[cs]=Požadováno potvrzení
 Name[es]=Confirmación solicitada
@@ -40,7 +45,9 @@ Name[sl]=Zahtevana je potrditev
 Name[tr]=Onay İsteniyor
 Name[uk]=Потрібне підтвердження
 Name[uz]=Tasdiqlaş söraldi
+Name[zh_CN]=请求用户确认
 Comment=The assistant needs a confirmation to change the system
+Comment[ar]=يحتاج المساعد إلى موافقة لتغيير النظام
 Comment[ca]=L'assistent necessita una confirmació per canviar el sistema
 Comment[cs]=Asistent potřebuje potvrzení, aby mohl provést změnu v systému
 Comment[es]=El asistente necesita confirmación para cambiar el sistema
@@ -52,5 +59,6 @@ Comment[sl]=Pomočnik potrebuje potrditev za spremembo sistema
 Comment[tr]=Sistemi değiştirmek için bu yardımcının onayınıza gereksinimi var
 Comment[uk]=Помічнику потрібне підтвердження для внесення змін до системи
 Comment[uz]=Tizimni özgartiriş uçun yordamçiga tasdiqlaş kerak
+Comment[zh_CN]=智能助理需要用户确认以更改系统设置
 Action=Popup
 Urgency=Critical

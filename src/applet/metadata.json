@@ -4,6 +4,7 @@
             {
                 "Email": "montel@kde.org",
                 "Name": "Laurent Montel",
+                "Name[ar]": "لوران مونتال",
                 "Name[ca]": "Laurent Montel",
                 "Name[cs]": "Laurent Montel",
                 "Name[es]": "Laurent Montel",
@@ -14,11 +15,13 @@
                 "Name[sl]": "Laurent Montel",
                 "Name[tr]": "Laurent Montel",
                 "Name[uk]": "Laurent Montel",
-                "Name[uz]": "Laurent Montel"
+                "Name[uz]": "Laurent Montel",
+                "Name[zh_CN]": "Laurent Montel"
             }
         ],
         "Category": "System Information",
         "Description": "Diagnose and fix common problems on Plasma desktop",
+        "Description[ar]": "تشخيص المشكلات الشائعة في سطح مكتب بلازما وإصلاحها",
         "Description[ca]": "Diagnostica i corregeix problemes habituals a l'escriptori Plasma",
         "Description[cs]": "Diagnostika a řešení běžných problémů na pracovní ploše Plasma",
         "Description[es]": "Diagnosticar y solucionar problemas comunes en el escritorio Plasma",
@@ -30,10 +33,12 @@
         "Description[tr]": "Plasma Masaüstü’ndeki sıkça görülen sorunları tanılayın ve çözün",
         "Description[uk]": "Діагностика і виправлення типових проблем у стільниці Плазми",
         "Description[uz]": "Plasma iş stolidagi umumiy muammolarni diagnostika qiliş va tuzatiş",
+        "Description[zh_CN]": "诊断并修复 Plasma 桌面环境的常见问题",
         "EnabledByDefault": false,
         "Icon": "help-browser",
         "License": "GPL",
         "Name": "KDE Workspace Assist",
+        "Name[ar]": "مساعد مساحة عمل كيدي",
         "Name[ca]": "Assistent de l'espai de treball de KDE",
         "Name[cs]": "Asistent pracovního prostředí KDE",
         "Name[es]": "Asistente del espacio de trabajo de KDE",
@@ -45,6 +50,7 @@
         "Name[tr]": "KDE Çalışma Alanı Yardımcısı",
         "Name[uk]": "Помічник робочого простору KDE",
         "Name[uz]": "KDE Iş maydoni yordamçisi",
+        "Name[zh_CN]": "KDE 工作区智能助理",
         "Website": "https://invent.kde.org/mlaurent/kde-workspace-assist"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
