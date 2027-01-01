@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Laurent Montel <montel@kde.org>
+# SPDX-FileCopyrightText: 2026-2027 Laurent Montel <montel@kde.org>
 # SPDX-License-Identifier: BSD-3-Clause
 cmake_minimum_required(VERSION 3.29.0)
 set(KDE_WORKSPACE_ASSIST_VERSION "0.3.0")

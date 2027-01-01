@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
 # SPDX-License-Identifier: BSD-3-Clause
-# SPDX-FileCopyrightText: 2026 Laurent Montel <montel@kde.org>
+# SPDX-FileCopyrightText: 2026-2027 Laurent Montel <montel@kde.org>
 
 # applet has its own translation domain (see applet/Messages.sh)
 $XGETTEXT $(find . -path ./applet -prune -o \( -name "*.cpp" -o -name "*.h" \) -print) -o "$podir"/kde_workspace_assist.pot

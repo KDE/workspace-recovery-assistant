@@ -18,17 +18,17 @@ SPDX-License-Identifier = "CC0-1.0"
 [[annotations]]
 path = ["README.md"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Laurent Montel <montel@kde.org>"
+SPDX-FileCopyrightText = "2026-2027 Laurent Montel <montel@kde.org>"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
 path = ["src/applet/metadata.json"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Laurent Montel <montel@kde.org>"
+SPDX-FileCopyrightText = "2026-2027 Laurent Montel <montel@kde.org>"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
 path = ["CMakePresets.json"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Laurent Montel <montel@kde.org>"
+SPDX-FileCopyrightText = "2026-2027 Laurent Montel <montel@kde.org>"
 SPDX-License-Identifier = "BSD-3-Clause"
