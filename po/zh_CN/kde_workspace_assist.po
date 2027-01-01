@@ -21,154 +21,154 @@ msgstr ""
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
-msgstr ""
+msgstr "Tyson Tan"
 
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
-msgstr ""
+msgstr "tds00@qq.com"
 
 #: daemon/assistant.cpp:62
 #, kde-format
 msgid ""
 "The assistant wanted to use \"%1\", but actions are disabled in settings."
-msgstr ""
+msgstr "智能助理想要使用“%1”，但此操作已在设置中禁用。"
 
 #: daemon/assistant.cpp:513
 #, kde-format
 msgid "- **%1**: not available (%2)"
-msgstr ""
+msgstr "- **%1**：不可用 (%2)"
 
 #: daemon/assistant.cpp:514
 #, kde-format
 msgid "- **%1**: %2"
-msgstr ""
+msgstr "- **%1**：%2"
 
 #: daemon/confirmationmanager.cpp:76
 #, kde-format
 msgctxt "@info display change"
 msgid "enable"
-msgstr ""
+msgstr "启用"
 
 #: daemon/confirmationmanager.cpp:76
 #, kde-format
 msgctxt "@info display change"
 msgid "disable"
-msgstr ""
+msgstr "禁用"
 
 #: daemon/confirmationmanager.cpp:79
 #, kde-format
 msgctxt "@info display change"
 msgid "resolution %1"
-msgstr ""
+msgstr "分辨率 %1"
 
 #: daemon/confirmationmanager.cpp:82
 #, kde-format
 msgctxt "@info display change"
 msgid "refresh rate %1 Hz"
-msgstr ""
+msgstr "刷新率 %1 Hz"
 
 #: daemon/confirmationmanager.cpp:85
 #, kde-format
 msgctxt "@info display change"
 msgid "scale %1"
-msgstr ""
+msgstr "缩放 %1"
 
 #: daemon/confirmationmanager.cpp:88
 #, kde-format
 msgctxt "@info display position not changed"
 msgid "unchanged"
-msgstr ""
+msgstr "未更改"
 
 #: daemon/confirmationmanager.cpp:90
 #, kde-format
 msgctxt "@info display change"
 msgid "position %1,%2"
-msgstr ""
+msgstr "位置 %1,%2"
 
 #: daemon/confirmationmanager.cpp:94
 #, kde-format
 msgctxt "@info separator of display changes"
 msgid ", "
-msgstr ""
+msgstr "，"
 
 #: daemon/confirmationmanager.cpp:100
 #, kde-format
 msgctxt "@info audio device"
 msgid "default device"
-msgstr ""
+msgstr "默认设备"
 
 #: daemon/confirmationmanager.cpp:192
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Use %1 as default input"
-msgstr ""
+msgstr "使用 %1 作为默认输入"
 
 #: daemon/confirmationmanager.cpp:193
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Use %1 as default output"
-msgstr ""
+msgstr "使用 %1 作为默认输出"
 
 #: daemon/confirmationmanager.cpp:196
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Set volume of %1 to %2%"
-msgstr ""
+msgstr "设置 %1 的音量为 %2%"
 
 #: daemon/confirmationmanager.cpp:200
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Mute %1"
-msgstr ""
+msgstr "静音 %1"
 
 #: daemon/confirmationmanager.cpp:201
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Unmute %1"
-msgstr ""
+msgstr "取消静音 %1"
 
 #: daemon/confirmationmanager.cpp:205
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Change profile of %1 to %2"
-msgstr ""
+msgstr "更改 %1 的配置方案为 %2"
 
 #: daemon/confirmationmanager.cpp:208
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Move sound of stream %1 to %2"
-msgstr ""
+msgstr "移动流 %1 的声音到 %2"
 
 #: daemon/confirmationmanager.cpp:212
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Enable Wi-Fi"
-msgstr ""
+msgstr "启用 Wi-Fi"
 
 #: daemon/confirmationmanager.cpp:212
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Disable Wi-Fi"
-msgstr ""
+msgstr "禁用 Wi-Fi"
 
 #: daemon/confirmationmanager.cpp:216
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Reconnect network connection %1"
-msgstr ""
+msgstr "重新连接网络 %1"
 
 #: daemon/confirmationmanager.cpp:219
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Set power profile to %1"
-msgstr ""
+msgstr "设置电源配置方案为 %1"
 
 #: daemon/confirmationmanager.cpp:222
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Restart Plasma shell: panels and desktop are reloaded"
-msgstr ""
+msgstr "重启 Plasma shell：面板和桌面已重新加载"
 
 #: daemon/confirmationmanager.cpp:226
 #, kde-format
@@ -177,28 +177,30 @@ msgid ""
 "Change display %1: %2. You will be asked to keep the new settings, otherwise "
 "they are reverted."
 msgstr ""
+"更改显示器 %1：%2。系统将询问您是否保留新的设置，如果不保留，它们将被回退到原"
+"本设置。"
 
 #: daemon/confirmationmanager.cpp:231
 #, kde-format
 msgctxt "@info confirmation"
 msgid "Undo change %1"
-msgstr ""
+msgstr "撤销更改 %1"
 
 #: daemon/confirmationmanager.cpp:234
 #, kde-format
 msgctxt "@info confirmation, %1 tool, %2 arguments"
 msgid "%1 with %2"
-msgstr ""
+msgstr "%1 使用 %2"
 
 #: daemon/conversationmanager.cpp:92
 #, kde-format
 msgid "Language model does not answer."
-msgstr ""
+msgstr "大语言模型没有回答。"
 
 #: daemon/conversationmanager.cpp:250 daemon/conversationmanager.cpp:416
 #, kde-format
 msgid "No language model is configured."
-msgstr ""
+msgstr "没有配置大语言模型."
 
 #: daemon/conversationmanager.cpp:254
 #, kde-format
@@ -206,470 +208,471 @@ msgid ""
 "Language model \"%1\" sends data to a remote server, it's not allowed. "
 "Select a local language model."
 msgstr ""
+"大语言模型“%1”会发送数据到远程服务器，此操作不被允许。请选择一个本地模型。"
 
 #: daemon/conversationmanager.cpp:264
 #, kde-format
 msgid ""
 "No model is selected for language model \"%1\". Select one in its "
 "configuration."
-msgstr ""
+msgstr "没有为大语言模型“%1”选择模型。请在其配置中选择一个。"
 
 #: daemon/conversationmanager.cpp:277
 #, kde-format
 msgid "Language model \"%1\" is not ready."
-msgstr ""
+msgstr "大语言模型“%1”尚未就绪。"
 
 #: daemon/conversationmanager.cpp:387 daemon/conversationmanager.cpp:401
 #: daemon/conversationmanager.cpp:437
 #, kde-format
 msgid "Unknown language model."
-msgstr ""
+msgstr "未知大语言模型。"
 
 #: daemon/conversationmanager.cpp:422
 #, kde-format
 msgid "Model \"%1\" is not installed."
-msgstr ""
+msgstr "模型“%1”没有安装。"
 
 #: daemon/conversationmanager.cpp:460
 #, kde-format
 msgid "Language model can't be changed while assistant is answering."
-msgstr ""
+msgstr "智能助理回答期间不能更改大语言模型。"
 
 #: daemon/conversationmanager.cpp:463
 #, kde-format
 msgid "Language model is being configured in another window."
-msgstr ""
+msgstr "此大语言模型正在被另一个窗口配置。"
 
 #: daemon/conversationmanager.cpp:594
 #, kde-format
 msgid "Message is empty."
-msgstr ""
+msgstr "消息为空。"
 
 #: daemon/conversationmanager.cpp:597
 #, kde-format
 msgid "Conversation \"%1\" does not exist."
-msgstr ""
+msgstr "对话“%1”不存在。"
 
 #: daemon/conversationmanager.cpp:600
 #, kde-format
 msgid "Conversation is waiting for an answer."
-msgstr ""
+msgstr "对话正在等待回答。"
 
 #: daemon/main.cpp:25
 #, kde-format
 msgid "KDE Workspace Assist Daemon"
-msgstr ""
+msgstr "KDE 工作区智能助理守护进程"
 
 #: daemon/main.cpp:27
 #, kde-format
 msgid "Daemon which hosts KDE Workspace Assist conversations"
-msgstr ""
+msgstr "用于托管 KDE 工作区智能助理对话的守护进程"
 
 #: daemon/main.cpp:29 troubleshooter/main.cpp:28
 #, kde-format
 msgid "Copyright © 2026 Laurent Montel"
-msgstr ""
+msgstr "Copyright © 2026 Laurent Montel"
 
 #: daemon/main.cpp:30 troubleshooter/main.cpp:29
 #, kde-format
 msgctxt "@info:credit"
 msgid "Laurent Montel"
-msgstr ""
+msgstr "Laurent Montel"
 
 #: daemon/main.cpp:30 troubleshooter/main.cpp:29
 #, kde-format
 msgid "Maintainer"
-msgstr ""
+msgstr "维护者"
 
 #: troubleshooter/core/actions.cpp:145
 #, kde-format
 msgctxt "@info"
 msgid "Keep this change? %1"
-msgstr ""
+msgstr "保持此更改？%1"
 
 #: troubleshooter/core/actions.cpp:199
 #, kde-format
 msgctxt "@info change"
 msgid "Reverted: %1"
-msgstr ""
+msgstr "已回退：%1"
 
 #: troubleshooter/core/actions.cpp:439
 #, kde-format
 msgid "Undone: %1"
-msgstr ""
+msgstr "已撤销：%1"
 
 #: troubleshooter/core/actions.cpp:446
 #, kde-format
 msgctxt "@title tools group"
 msgid "Changes"
-msgstr ""
+msgstr "更改"
 
 #: troubleshooter/core/actions.cpp:450
 #, kde-format
 msgctxt "@title tool"
 msgid "Changes"
-msgstr ""
+msgstr "更改"
 
 #: troubleshooter/core/actions.cpp:469
 #, kde-format
 msgctxt "@title tool"
 msgid "Undo Change"
-msgstr ""
+msgstr "撤销更改"
 
 #: troubleshooter/main.cpp:24
 #, kde-format
 msgid "KDE Workspace Assist Troubleshooter"
-msgstr ""
+msgstr "KDE 工作区智能助理疑难解答工具"
 
 #: troubleshooter/main.cpp:26
 #, kde-format
 msgid "MCP server to diagnose and fix KDE Plasma desktop"
-msgstr ""
+msgstr "用于诊断和修复 KDE Plasma 桌面的 MCP 服务器"
 
 #: troubleshooter/modules/audioactions.cpp:131
 #, kde-format
 msgctxt "@info change"
 msgid "Default audio device: %1 → %2"
-msgstr ""
+msgstr "默认音频设备：%1 → %2"
 
 #: troubleshooter/modules/audioactions.cpp:170
 #, kde-format
 msgctxt "@info change"
 msgid "Volume of %1: %2% → %3%"
-msgstr ""
+msgstr "%1 的音量：%2% → %3%"
 
 #: troubleshooter/modules/audioactions.cpp:210
 #, kde-format
 msgctxt "@info change"
 msgid "%1 muted"
-msgstr ""
+msgstr "%1 已静音"
 
 #: troubleshooter/modules/audioactions.cpp:210
 #, kde-format
 msgctxt "@info change"
 msgid "%1 unmuted"
-msgstr ""
+msgstr "%1 已取消静音"
 
 #: troubleshooter/modules/audioactions.cpp:262
 #, kde-format
 msgctxt "@info change"
 msgid "Profile of %1: %2 → %3"
-msgstr ""
+msgstr "%1 的配置方案：%2 → %3"
 
 #: troubleshooter/modules/audioactions.cpp:307
 #, kde-format
 msgctxt "@info change"
 msgid "Sound of %1: %2 → %3"
-msgstr ""
+msgstr "%1 的声音：%2 → %3"
 
 #: troubleshooter/modules/audioactions.cpp:318
 #: troubleshooter/modules/audiomodule.cpp:193
 #, kde-format
 msgctxt "@title tools group"
 msgid "Audio"
-msgstr ""
+msgstr "音频"
 
 #: troubleshooter/modules/audioactions.cpp:328
 #, kde-format
 msgctxt "@title tool"
 msgid "Change Default Audio Device"
-msgstr ""
+msgstr "更改默认音频设备"
 
 #: troubleshooter/modules/audioactions.cpp:334
 #, kde-format
 msgctxt "@title tool"
 msgid "Change Volume"
-msgstr ""
+msgstr "更改音量"
 
 #: troubleshooter/modules/audioactions.cpp:342
 #, kde-format
 msgctxt "@title tool"
 msgid "Mute or Unmute"
-msgstr ""
+msgstr "静音或取消静音"
 
 #: troubleshooter/modules/audioactions.cpp:350
 #, kde-format
 msgctxt "@title tool"
 msgid "Change Audio Card Profile"
-msgstr ""
+msgstr "更改声卡配置方案"
 
 #: troubleshooter/modules/audioactions.cpp:357
 #, kde-format
 msgctxt "@title tool"
 msgid "Move Application Sound"
-msgstr ""
+msgstr "移动应用程序声音"
 
 #: troubleshooter/modules/audiomodule.cpp:199
 #, kde-format
 msgctxt "@title tool"
 msgid "Audio Devices"
-msgstr ""
+msgstr "音频设备"
 
 #: troubleshooter/modules/audiomodule.cpp:223
 #, kde-format
 msgctxt "@title tool"
 msgid "Audio Cards"
-msgstr ""
+msgstr "声卡"
 
 #: troubleshooter/modules/audiomodule.cpp:236
 #, kde-format
 msgctxt "@title tool"
 msgid "Audio Streams"
-msgstr ""
+msgstr "音频流"
 
 #: troubleshooter/modules/bugreportmodule.cpp:97
 #: troubleshooter/modules/crashmodule.cpp:158
 #, kde-format
 msgctxt "@title tools group"
 msgid "Crashes"
-msgstr ""
+msgstr "崩溃"
 
 #: troubleshooter/modules/bugreportmodule.cpp:103
 #, kde-format
 msgctxt "@title tool"
 msgid "Prepare Bug Report"
-msgstr ""
+msgstr "准备程序缺陷报告"
 
 #: troubleshooter/modules/crashmodule.cpp:164
 #, kde-format
 msgctxt "@title tool"
 msgid "Recent Crashes"
-msgstr ""
+msgstr "最近崩溃"
 
 #: troubleshooter/modules/crashmodule.cpp:207
 #, kde-format
 msgctxt "@title tool"
 msgid "Crash Backtrace"
-msgstr ""
+msgstr "崩溃回溯跟踪"
 
 #: troubleshooter/modules/desktopmodule.cpp:175
 #: troubleshooter/modules/systemactions.cpp:96
 #, kde-format
 msgctxt "@title tools group"
 msgid "Desktop"
-msgstr ""
+msgstr "桌面"
 
 #: troubleshooter/modules/desktopmodule.cpp:180
 #, kde-format
 msgctxt "@title tool"
 msgid "Desktop Status"
-msgstr ""
+msgstr "桌面状态"
 
 #: troubleshooter/modules/displayactions.cpp:249
 #, kde-format
 msgctxt "@info display state"
 msgid "disabled"
-msgstr ""
+msgstr "已禁用"
 
 #: troubleshooter/modules/displayactions.cpp:258
 #, kde-format
 msgctxt "@info display state, %1 mode, %2 scale percent, %3 and %4 position"
 msgid "%1, scale %2%, position %3,%4"
-msgstr ""
+msgstr "%1，缩放 %2%，位置 %3,%4"
 
 #: troubleshooter/modules/displayactions.cpp:304
 #, kde-format
 msgctxt "@info change, %1 output, %2 and %3 states"
 msgid "Display %1: %2 → %3"
-msgstr ""
+msgstr "显示器 %1：%2 → %3"
 
 #: troubleshooter/modules/displayactions.cpp:315
 #: troubleshooter/modules/displaymodule.cpp:151
 #, kde-format
 msgctxt "@title tools group"
 msgid "Displays"
-msgstr ""
+msgstr "显示器"
 
 #: troubleshooter/modules/displayactions.cpp:321
 #, kde-format
 msgctxt "@title tool"
 msgid "Change Display Settings"
-msgstr ""
+msgstr "更改显示器设置"
 
 #: troubleshooter/modules/displaymodule.cpp:156
 #, kde-format
 msgctxt "@title tool"
 msgid "Displays"
-msgstr ""
+msgstr "显示器"
 
 #: troubleshooter/modules/logmodule.cpp:136
 #, kde-format
 msgctxt "@title tools group"
 msgid "Logs"
-msgstr ""
+msgstr "日志"
 
 #: troubleshooter/modules/logmodule.cpp:142
 #, kde-format
 msgctxt "@title tool"
 msgid "System Logs"
-msgstr ""
+msgstr "系统日志"
 
 #: troubleshooter/modules/networkmodule.cpp:143
 #: troubleshooter/modules/systemactions.cpp:94
 #, kde-format
 msgctxt "@title tools group"
 msgid "Network"
-msgstr ""
+msgstr "网络"
 
 #: troubleshooter/modules/networkmodule.cpp:154
 #, kde-format
 msgctxt "@title tool"
 msgid "Network Status"
-msgstr ""
+msgstr "网络状态"
 
 #: troubleshooter/modules/networkmodule.cpp:174
 #, kde-format
 msgctxt "@title tool"
 msgid "Network Connections"
-msgstr ""
+msgstr "网络连接"
 
 #: troubleshooter/modules/networkmodule.cpp:191
 #, kde-format
 msgctxt "@title tool"
 msgid "Check Connectivity"
-msgstr ""
+msgstr "检查网络连通状态"
 
 #: troubleshooter/modules/powermodule.cpp:119
 #: troubleshooter/modules/systemactions.cpp:95
 #, kde-format
 msgctxt "@title tools group"
 msgid "Power"
-msgstr ""
+msgstr "电源"
 
 #: troubleshooter/modules/powermodule.cpp:123
 #, kde-format
 msgctxt "@title tool"
 msgid "Power Status"
-msgstr ""
+msgstr "电源状态"
 
 #: troubleshooter/modules/powermodule.cpp:148
 #, kde-format
 msgctxt "@title tool"
 msgid "Sleep Inhibitors"
-msgstr ""
+msgstr "睡眠抑制"
 
 #: troubleshooter/modules/reportmodule.cpp:107
 #, kde-format
 msgctxt "@title tools group"
 msgid "Report"
-msgstr ""
+msgstr "报告"
 
 #: troubleshooter/modules/reportmodule.cpp:114
 #, kde-format
 msgctxt "@title tool"
 msgid "System Report"
-msgstr ""
+msgstr "系统报告"
 
 #: troubleshooter/modules/systemactions.cpp:48
 #, kde-format
 msgctxt "@info change"
 msgid "Wi-Fi enabled"
-msgstr ""
+msgstr "Wi-Fi 已启用"
 
 #: troubleshooter/modules/systemactions.cpp:48
 #, kde-format
 msgctxt "@info change"
 msgid "Wi-Fi disabled"
-msgstr ""
+msgstr "Wi-Fi 已禁用"
 
 #: troubleshooter/modules/systemactions.cpp:83
 #, kde-format
 msgctxt "@info change"
 msgid "Power profile: %1 → %2"
-msgstr ""
+msgstr "电源配置方案：%1 → %2"
 
 #: troubleshooter/modules/systemactions.cpp:100
 #, kde-format
 msgctxt "@title tool"
 msgid "Enable or Disable Wi-Fi"
-msgstr ""
+msgstr "启用或禁用 Wi-Fi"
 
 #: troubleshooter/modules/systemactions.cpp:110
 #, kde-format
 msgctxt "@title tool"
 msgid "Change Power Profile"
-msgstr ""
+msgstr "更改电源配置方案"
 
 #: troubleshooter/modules/systemactions.cpp:121
 #, kde-format
 msgctxt "@title tool"
 msgid "Reconnect Network"
-msgstr ""
+msgstr "重新连接网络"
 
 #: troubleshooter/modules/systemactions.cpp:140
 #, kde-format
 msgctxt "@info change"
 msgid "Connection %1 reconnected"
-msgstr ""
+msgstr "连接 %1 已重新连接"
 
 #: troubleshooter/modules/systemactions.cpp:148
 #, kde-format
 msgctxt "@title tool"
 msgid "Restart Plasma Shell"
-msgstr ""
+msgstr "重新启动 Plasma Shell"
 
 #: troubleshooter/modules/systemactions.cpp:162
 #, kde-format
 msgctxt "@info change"
 msgid "Plasma shell restarted"
-msgstr ""
+msgstr "Plasma shell 已重启"
 
 #: troubleshooter/modules/systemmodule.cpp:180
 #, kde-format
 msgctxt "@title tools group"
 msgid "System"
-msgstr ""
+msgstr "系统"
 
 #: troubleshooter/modules/systemmodule.cpp:185
 #, kde-format
 msgctxt "@title tool"
 msgid "System Information"
-msgstr ""
+msgstr "系统信息"
 
 #: troubleshooter/modules/systemmodule.cpp:205
 #, kde-format
 msgctxt "@title tool"
 msgid "Disk Usage"
-msgstr ""
+msgstr "磁盘占用"
 
 #: troubleshooter/prompts/scenarioprompts.cpp:60
 #, kde-format
 msgctxt "@title scenario"
 msgid "No Sound"
-msgstr ""
+msgstr "无声音"
 
 #: troubleshooter/prompts/scenarioprompts.cpp:75
 #, kde-format
 msgctxt "@title scenario"
 msgid "External Screen"
-msgstr ""
+msgstr "外接屏幕"
 
 #: troubleshooter/prompts/scenarioprompts.cpp:88
 #, kde-format
 msgctxt "@title scenario"
 msgid "Internet or Wi-Fi"
-msgstr ""
+msgstr "互联网或 Wi-Fi"
 
 #: troubleshooter/prompts/scenarioprompts.cpp:102
 #, kde-format
 msgctxt "@title scenario"
 msgid "Computer Does Not Sleep"
-msgstr ""
+msgstr "计算机不睡眠"
 
 #: troubleshooter/prompts/scenarioprompts.cpp:113
 #, kde-format
 msgctxt "@title scenario"
 msgid "Application Crashes"
-msgstr ""
+msgstr "应用程序崩溃"
 
 #: troubleshooter/prompts/scenarioprompts.cpp:125
 #, kde-format
 msgctxt "@title scenario"
 msgid "Desktop or Panel"
-msgstr ""
+msgstr "桌面或面板"
 
 #: troubleshooter/prompts/scenarioprompts.cpp:140
 #, kde-format
 msgctxt "@title scenario"
 msgid "System Report"
-msgstr ""
+msgstr "系统报告"

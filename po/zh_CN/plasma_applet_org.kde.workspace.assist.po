@@ -21,94 +21,94 @@ msgstr ""
 #: assistapplet.cpp:351
 #, kde-format
 msgid "Keep the change made by the assistant?"
-msgstr ""
+msgstr "保留智能助理的更改？"
 
 #: assistapplet.cpp:352 qml/ConfirmationCard.qml:75
 #, kde-format
 msgctxt "@action:button keep display settings"
 msgid "Keep"
-msgstr ""
+msgstr "保持"
 
 #: assistapplet.cpp:356 qml/ConfirmationCard.qml:81
 #, kde-format
 msgctxt "@action:button restore previous display settings"
 msgid "Revert"
-msgstr ""
+msgstr "回退"
 
 #: assistapplet.cpp:363
 #, kde-format
 msgid "The assistant needs your confirmation"
-msgstr ""
+msgstr "智能助理请求用户确认"
 
 #: assistapplet.cpp:364
 #, kde-format
 msgctxt "@action:button"
 msgid "Open"
-msgstr ""
+msgstr "打开"
 
 #: assistapplet.cpp:369 qml/ConfirmationCard.qml:101
 #, kde-format
 msgctxt "@action:button"
 msgid "Deny"
-msgstr ""
+msgstr "拒绝"
 
 #: assistapplet.cpp:443
 #, kde-format
 msgid "Impossible to start a conversation: %1"
-msgstr ""
+msgstr "无法启动对话：%1"
 
 #: assistapplet.cpp:453
 #, kde-format
 msgid "No language model is available: quick diagnostic without assistant."
-msgstr ""
+msgstr "没有可用的大语言模型：执行无需智能助理的快速诊断。"
 
 #: assistapplet.cpp:574
 #, kde-format
 msgid "Assistant service stopped."
-msgstr ""
+msgstr "智能助理服务已停止。"
 
 #: qml/ChangesPage.qml:31 qml/ConversationPage.qml:26
 #: qml/LanguageModelPage.qml:44
 #, kde-format
 msgctxt "@action:button"
 msgid "Back"
-msgstr ""
+msgstr "返回"
 
 #: qml/ChangesPage.qml:41
 #, kde-format
 msgid "Changes Made by Assistant"
-msgstr ""
+msgstr "智能助理进行的更改"
 
 #: qml/ChangesPage.qml:85
 #, kde-format
 msgid "%1 — undone"
-msgstr ""
+msgstr "%1 — 已撤销"
 
 #: qml/ChangesPage.qml:95
 #, kde-format
 msgctxt "@action:button"
 msgid "Undo"
-msgstr ""
+msgstr "撤销"
 
 #: qml/ChangesPage.qml:96
 #, kde-format
 msgid "Undo: %1"
-msgstr ""
+msgstr "撤销：%1"
 
 #: qml/ChangesPage.qml:107
 #, kde-format
 msgid "No change was made"
-msgstr ""
+msgstr "没有进行任何更改。"
 
 #: qml/ConfirmationCard.qml:53
 #, kde-format
 msgid "%1 — kept"
-msgstr ""
+msgstr "%1 — 已保留"
 
 #: qml/ConfirmationCard.qml:56
 #, kde-format
 msgid "%1 — reverted"
-msgstr ""
+msgstr "%1 — 已回退"
 
 #: qml/ConfirmationCard.qml:58
 #, kde-format
@@ -119,16 +119,18 @@ msgid_plural ""
 "%2\n"
 "Previous settings are restored in %1 seconds."
 msgstr[0] ""
+"%2\n"
+"将在 %1 秒后回退到之前的设置。"
 
 #: qml/ConfirmationCard.qml:61
 #, kde-format
 msgid "%1 — allowed"
-msgstr ""
+msgstr "%1 — 已允许"
 
 #: qml/ConfirmationCard.qml:64
 #, kde-format
 msgid "%1 — denied"
-msgstr ""
+msgstr "%1 — 已拒绝"
 
 #: qml/ConfirmationCard.qml:66
 #, kde-format
@@ -136,86 +138,88 @@ msgid ""
 "The assistant wants to: %1\n"
 "This can't be undone."
 msgstr ""
+"智能助理想要进行操作：%1\n"
+"此操作无法撤销。"
 
 #: qml/ConfirmationCard.qml:66
 #, kde-format
 msgid "The assistant wants to: %1"
-msgstr ""
+msgstr "智能助理想要进行操作：%1"
 
 #: qml/ConfirmationCard.qml:68
 #, kde-format
 msgid "Confirmation"
-msgstr ""
+msgstr "请求确认"
 
 #: qml/ConfirmationCard.qml:87
 #, kde-format
 msgctxt "@action:button"
 msgid "Allow"
-msgstr ""
+msgstr "允许"
 
 #: qml/ConfirmationCard.qml:94
 #, kde-format
 msgctxt "@action:button"
 msgid "Always Allow"
-msgstr ""
+msgstr "总是允许"
 
 #: qml/ConfirmationCard.qml:95
 #, kde-format
 msgid "Don't ask again for this kind of change"
-msgstr ""
+msgstr "不要再次询问此类更改"
 
 #: qml/ConversationPage.qml:39
 #, kde-format
 msgctxt "@action:button"
 msgid "Stop"
-msgstr ""
+msgstr "停止"
 
 #: qml/ConversationPage.qml:142
 #, kde-format
 msgid "Answer of assistant"
-msgstr ""
+msgstr "智能助理的回答"
 
 #: qml/ConversationPage.qml:197
 #, kde-format
 msgid "Assistant is answering"
-msgstr ""
+msgstr "智能助理正在回答"
 
 #: qml/ConversationPage.qml:208
 #, kde-format
 msgid "Answer…"
-msgstr ""
+msgstr "回答…"
 
 #: qml/ConversationPage.qml:214
 #, kde-format
 msgid "Answer to assistant"
-msgstr ""
+msgstr "回答智能助理"
 
 #: qml/HomePage.qml:35
 #, kde-format
 msgid "What is the problem?"
-msgstr ""
+msgstr "您遇到了什么问题？"
 
 #: qml/HomePage.qml:41
 #, kde-format
 msgctxt "@action:button"
 msgid "Changes"
-msgstr ""
+msgstr "更改"
 
 #: qml/HomePage.qml:43
 #, kde-format
 msgid "Changes made by assistant"
-msgstr ""
+msgstr "智能助理进行的更改"
 
 #: qml/HomePage.qml:50
 #, kde-format
 msgctxt "@action:button"
 msgid "Language Model"
-msgstr ""
+msgstr "大语言模型"
 
 #: qml/HomePage.qml:52
 #, kde-format
 msgid "Configure language model"
-msgstr ""
+msgstr "配置大语言模型"
 
 #: qml/HomePage.qml:64
 #, kde-format
@@ -224,267 +228,269 @@ msgid ""
 "Scenarios still run a quick diagnostic without assistant. A local model can "
 "be installed with Ollama."
 msgstr ""
+"%1\n"
+"场景仍将执行无需智能助理的快速诊断。可以使用 Ollama 安装本地模型。"
 
 #: qml/HomePage.qml:70
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Language Model…"
-msgstr ""
+msgstr "配置大语言模型…"
 
 #: qml/HomePage.qml:75 qml/LanguageModelPage.qml:221
 #, kde-format
 msgctxt "@action:button"
 msgid "Ollama Website"
-msgstr ""
+msgstr "Ollama 网站"
 
 #: qml/HomePage.qml:114
 #, kde-format
 msgid "Allow assistant to change settings (after confirmation)"
-msgstr ""
+msgstr "允许智能助理更改设置 (用户确认后)"
 
 #: qml/HomePage.qml:125
 #, kde-format
 msgid "Describe your problem…"
-msgstr ""
+msgstr "请描述您的问题…"
 
 #: qml/HomePage.qml:128
 #, kde-format
 msgid "Describe your problem"
-msgstr ""
+msgstr "请描述您的问题"
 
 #: qml/HomePage.qml:145
 #, kde-format
 msgid "Recent Conversations"
-msgstr ""
+msgstr "最近对话"
 
 #: qml/HomePage.qml:150
 #, kde-format
 msgctxt "@action:button"
 msgid "Clear"
-msgstr ""
+msgstr "清除"
 
 #: qml/HomePage.qml:152
 #, kde-format
 msgid "Clear recent conversations"
-msgstr ""
+msgstr "清除最近对话"
 
 #: qml/LanguageModelPage.qml:54
 #, kde-format
 msgid "Language Model"
-msgstr ""
+msgstr "大语言模型"
 
 #: qml/LanguageModelPage.qml:79
 #, kde-format
 msgid "Remove language model \"%1\"?"
-msgstr ""
+msgstr "移除大语言模型“%1”？"
 
 #: qml/LanguageModelPage.qml:84 qml/LanguageModelPage.qml:201
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove"
-msgstr ""
+msgstr "移除"
 
 #: qml/LanguageModelPage.qml:92
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 #: qml/LanguageModelPage.qml:117
 #, kde-format
 msgid "Instances"
-msgstr ""
+msgstr "实例"
 
 #: qml/LanguageModelPage.qml:122
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Instance…"
-msgstr ""
+msgstr "添加实例…"
 
 #: qml/LanguageModelPage.qml:123
 #, kde-format
 msgid "Add a language model (Ollama, llama.cpp, LM Studio…)"
-msgstr ""
+msgstr "添加大语言模型 (Ollama、llama.cp、LM Studio 等)"
 
 #: qml/LanguageModelPage.qml:177
 #, kde-format
 msgid "Remote server, not allowed"
-msgstr ""
+msgstr "远程服务器，不允许"
 
 #: qml/LanguageModelPage.qml:179
 #, kde-format
 msgid "Local"
-msgstr ""
+msgstr "本地"
 
 #: qml/LanguageModelPage.qml:179
 #, kde-format
 msgid "Remote server"
-msgstr ""
+msgstr "远程服务器"
 
 #: qml/LanguageModelPage.qml:180
 #, kde-format
 msgctxt "location — model"
 msgid "%1 — %2"
-msgstr ""
+msgstr "%1 — %2"
 
 #: qml/LanguageModelPage.qml:191
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure"
-msgstr ""
+msgstr "配置"
 
 #: qml/LanguageModelPage.qml:193
 #, kde-format
 msgid "Configure %1"
-msgstr ""
+msgstr "配置 %1"
 
 #: qml/LanguageModelPage.qml:194
 #, kde-format
 msgid "Configure server address and options"
-msgstr ""
+msgstr "配置服务器地址和选项"
 
 #: qml/LanguageModelPage.qml:203
 #, kde-format
 msgid "Remove %1"
-msgstr ""
+msgstr "移除 %1"
 
 #: qml/LanguageModelPage.qml:217
 #, kde-format
 msgid "No language model is configured"
-msgstr ""
+msgstr "没有配置大语言模型"
 
 #: qml/LanguageModelPage.qml:218
 #, kde-format
 msgid "Install a local language model like Ollama, then add an instance."
-msgstr ""
+msgstr "安装本地大语言模型，如 Ollama，然后添加一个实例。"
 
 #: qml/LanguageModelPage.qml:233 qml/LanguageModelPage.qml:254
 #, kde-format
 msgid "Model"
-msgstr ""
+msgstr "模型"
 
 #: qml/LanguageModelPage.qml:252
 #, kde-format
 msgid "Select a model…"
-msgstr ""
+msgstr "选择模型…"
 
 #: qml/LanguageModelPage.qml:268
 #, kde-format
 msgid "Loading models…"
-msgstr ""
+msgstr "正在加载模型…"
 
 #: qml/LanguageModelPage.qml:269
 #, kde-format
 msgid ""
 "No model is available. Check that the server is running and that a model is "
 "installed (\"ollama pull\")."
-msgstr ""
+msgstr "没有可用的模型。请检查服务器正在运行并安装了大模型(“ollama pull”)。"
 
 #: qml/LanguageModelPage.qml:279
 #, kde-format
 msgid ""
 "Choose a model which supports tools, the assistant uses them to diagnose "
 "problems."
-msgstr ""
+msgstr "选择支持工具的模型，智能助理使用它们来诊断问题。"
 
 #: qml/main.qml:32
 #, kde-format
 msgid "KDE Workspace Assist"
-msgstr ""
+msgstr "KDE 工作区智能助理"
 
 #: qml/main.qml:33
 #, kde-format
 msgid "Assistant is answering…"
-msgstr ""
+msgstr "智能助理正在回答…"
 
 #: qml/main.qml:33
 #, kde-format
 msgid "Diagnose and fix common problems"
-msgstr ""
+msgstr "诊断和解决常见问题"
 
 #: qml/ToolCallCard.qml:33
 #, kde-format
 msgctxt "@info tool is running"
 msgid "Running %1…"
-msgstr ""
+msgstr "正在运行 %1…"
 
 #: qml/ToolCallCard.qml:35
 #, kde-format
 msgctxt "@info tool failed"
 msgid "%1 failed"
-msgstr ""
+msgstr "%1 已失败"
 
 #: qml/ToolCallCard.qml:43
 #, kde-format
 msgctxt "@info:accessible"
 msgid "Tool %1, running"
-msgstr ""
+msgstr "工具 %1，正在运行"
 
 #: qml/ToolCallCard.qml:45
 #, kde-format
 msgctxt "@info:accessible"
 msgid "Tool %1, failed"
-msgstr ""
+msgstr "工具 %1，已失败"
 
 #: qml/ToolCallCard.qml:47
 #, kde-format
 msgctxt "@info:accessible"
 msgid "Tool %1, finished"
-msgstr ""
+msgstr "工具 %1，已完成"
 
 #: qml/ToolCallCard.qml:50
 #, kde-format
 msgid "Hide details of tool call"
-msgstr ""
+msgstr "隐藏工具调用详情"
 
 #: qml/ToolCallCard.qml:50
 #, kde-format
 msgid "Show details of tool call"
-msgstr ""
+msgstr "显示工具调用详情"
 
 #: qml/ToolCallCard.qml:68
 #, kde-format
 msgid "Arguments: %1"
-msgstr ""
+msgstr "参数：%1"
 
 #: scenariomodel.cpp:20
 #, kde-format
 msgctxt "@action:button scenario"
 msgid "No Sound"
-msgstr ""
+msgstr "无声音"
 
 #: scenariomodel.cpp:26
 #, kde-format
 msgctxt "@action:button scenario"
 msgid "External Screen"
-msgstr ""
+msgstr "外接屏幕"
 
 #: scenariomodel.cpp:32
 #, kde-format
 msgctxt "@action:button scenario"
 msgid "Internet or Wi-Fi"
-msgstr ""
+msgstr "互联网或 Wi-Fi"
 
 #: scenariomodel.cpp:38
 #, kde-format
 msgctxt "@action:button scenario"
 msgid "Computer Does Not Sleep"
-msgstr ""
+msgstr "计算机不睡眠"
 
 #: scenariomodel.cpp:44
 #, kde-format
 msgctxt "@action:button scenario"
 msgid "Application Crashes"
-msgstr ""
+msgstr "应用程序崩溃"
 
 #: scenariomodel.cpp:50
 #, kde-format
 msgctxt "@action:button scenario"
 msgid "Desktop or Panel"
-msgstr ""
+msgstr "桌面或面板"
 
 #: scenariomodel.cpp:56
 #, kde-format
 msgctxt "@action:button scenario"
 msgid "System Report"
-msgstr ""
+msgstr "系统报告"
