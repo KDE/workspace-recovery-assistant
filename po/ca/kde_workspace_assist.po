@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: workspace-recovery-assistant\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:07+0000\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
 "PO-Revision-Date: 2026-12-27 22:16+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -278,8 +278,9 @@ msgstr ""
 "Dimoni que allotja les converses de l'assistent de l'espai de treball de KDE"
 
 #: daemon/main.cpp:29 troubleshooter/main.cpp:28
-#, kde-format
-msgid "Copyright © 2026 Laurent Montel"
+#, fuzzy, kde-format
+#| msgid "Copyright © 2026 Laurent Montel"
+msgid "Copyright © 2026-2027 Laurent Montel"
 msgstr "Copyright © 2026 Laurent Montel"
 
 #: daemon/main.cpp:30 troubleshooter/main.cpp:29

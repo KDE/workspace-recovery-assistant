@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: workspace-recovery-assistant\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:07+0000\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
 "PO-Revision-Date: 2026-12-31 10:36+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -270,8 +270,9 @@ msgid "Daemon which hosts KDE Workspace Assist conversations"
 msgstr "عفريت يستضيف محادثات مساعد مساحة عمل كيدي"
 
 #: daemon/main.cpp:29 troubleshooter/main.cpp:28
-#, kde-format
-msgid "Copyright © 2026 Laurent Montel"
+#, fuzzy, kde-format
+#| msgid "Copyright © 2026 Laurent Montel"
+msgid "Copyright © 2026-2027 Laurent Montel"
 msgstr "حقوق النشر © 2026 لوران مونتيل"
 
 #: daemon/main.cpp:30 troubleshooter/main.cpp:29
